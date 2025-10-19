@@ -1,0 +1,479 @@
+{% extends "base.html" %}
+
+{% block title %}{{ test.title }} - Адаптивный тест{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+            <div class="test-header">
+                <div class="test-icon mb-3">
+                    <i class="{{ test.icon }}"></i>
+                </div>
+                <h1 class="display-6 fw-bold mb-3 text-gradient">{{ test.title }}</h1>
+                <p class="lead">{{ test.description }}</p>
+                <div class="test-progress">
+                    <div class="progress-bar-container">
+                        <div class="progress-fill" id="progressBar"></div>
+                    </div>
+                    <span class="progress-text" id="progressText">Вопрос 1 из {{ test.questions|length }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Test Form -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <form method="POST" action="{{ url_for('submit_adaptive_test', test_id=test_id) }}" 
+                  class="test-form" id="testForm">
+                
+                {% for question in test.questions %}
+                <div class="question-card" data-question="{{ loop.index0 }}" 
+                     {% if loop.index0 == 0 %}style="display: block;"{% else %}style="display: none;"{% endif %}>
+                    
+                    <div class="question-header">
+                        <span class="question-number">{{ loop.index }}</span>
+                        <h3 class="question-text">{{ question.question }}</h3>
+                    </div>
+                    
+                    {% set question_index = loop.index0 %}
+                    {% set question_type = question.get('type', 'default') %}
+                    
+                    {% if question_type in ['horizontal_emoji', 'horizontal_scale', 'horizontal_mood', 'horizontal_clarity', 'scale_0_10', 'scale_1_10', 'scale_1_10_energy'] %}
+                    <!-- Horizontal layout for emotional test -->
+                    <div class="answers-horizontal">
+                        {% for answer in question.answers %}
+                        <label class="answer-horizontal">
+                            <input type="radio" 
+                                   name="question_{{ question_index }}" 
+                                   value="{{ loop.index0 }}" 
+                                   required>
+                            <div class="answer-pill">
+                                {% if answer.get('emoji') %}
+                                <span class="answer-emoji">{{ answer.emoji }}</span>
+                                {% endif %}
+                                <span class="answer-key">{{ answer.key_word }}</span>
+                            </div>
+                        </label>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <!-- Default vertical layout -->
+                    <div class="answers-grid">
+                        {% for answer in question.answers %}
+                        <label class="answer-option">
+                            <input type="radio" 
+                                   name="question_{{ question_index }}" 
+                                   value="{{ loop.index0 }}" 
+                                   required>
+                            <div class="answer-card">
+                                <span class="answer-text">{{ answer.text }}</span>
+                                <div class="answer-check">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                            </div>
+                        </label>
+                        {% endfor %}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+                <!-- Navigation Buttons -->
+                <div class="test-navigation">
+                    <button type="button" class="btn btn-secondary" id="prevBtn" 
+                            style="display: none;">
+                        <i class="fas fa-arrow-left me-2"></i>Назад
+                    </button>
+                    
+                    <button type="button" class="btn btn-neon" id="nextBtn">
+                        Далее<i class="fas fa-arrow-right ms-2"></i>
+                    </button>
+                    
+                    <button type="submit" class="btn btn-success" id="submitBtn" 
+                            style="display: none;">
+                        <i class="fas fa-check me-2"></i>Завершить тест
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Skip Button (only for emotional test if allowed) -->
+    {% if test_id == 'emotional_state' and can_skip %}
+    <div class="row justify-content-center mt-4">
+        <div class="col-lg-6 text-center">
+            <a href="{{ url_for('skip_emotional_test', test_id=test_id) }}" class="btn btn-outline-info">
+                <i class="fas fa-forward me-2"></i>Пропустить проверку
+            </a>
+            <p class="text-muted mt-2 small">
+                <i class="fas fa-clock me-1"></i>Вы проходили проверку менее 2 часов назад
+            </p>
+        </div>
+    </div>
+    {% endif %}
+    
+    <!-- Back to Tests -->
+    <div class="row justify-content-center mt-4">
+        <div class="col-lg-6 text-center">
+            <a href="{{ url_for('adaptive_tests') }}" class="btn btn-outline-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Вернуться к тестам
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+.test-header {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+}
+
+.test-icon i {
+    font-size: 4rem;
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.test-progress {
+    margin-top: 2rem;
+}
+
+.progress-bar-container {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: var(--neon-gradient);
+    transition: width 0.3s ease;
+    width: 0%;
+}
+
+.progress-text {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.9rem;
+}
+
+.question-card {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(236, 72, 153, 0.05));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.question-header {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.question-number {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--neon-gradient);
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.question-text {
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.answers-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+/* Horizontal layout for emotional test */
+.answers-horizontal {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 1.5rem;
+}
+
+.answer-horizontal {
+    cursor: pointer;
+    margin: 0;
+    flex: 0 1 auto;
+}
+
+.answer-horizontal input[type="radio"] {
+    display: none;
+}
+
+.answer-pill {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    padding: 1rem 1.25rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    min-width: 100px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.answer-emoji {
+    font-size: 2.5rem;
+    display: block;
+    line-height: 1;
+    filter: grayscale(30%);
+    transition: all 0.3s ease;
+}
+
+.answer-horizontal:hover .answer-pill {
+    background: rgba(99, 102, 241, 0.15);
+    border-color: var(--neon-blue);
+    transform: translateY(-3px);
+}
+
+.answer-horizontal:hover .answer-emoji {
+    filter: grayscale(0%);
+    transform: scale(1.1);
+}
+
+.answer-horizontal input[type="radio"]:checked + .answer-pill {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.3), rgba(236, 72, 153, 0.3));
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.6), 
+                0 0 50px rgba(236, 72, 153, 0.3);
+    transform: translateY(-5px) scale(1.05);
+}
+
+.answer-horizontal input[type="radio"]:checked + .answer-pill .answer-emoji {
+    filter: grayscale(0%);
+    transform: scale(1.2);
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+}
+
+.answer-key {
+    color: #fff;
+    font-size: 0.95rem;
+    font-weight: 600;
+    display: block;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+
+.answer-horizontal input[type="radio"]:checked + .answer-pill .answer-key {
+    font-weight: 700;
+    font-size: 1rem;
+    background: var(--neon-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+}
+
+/* Default vertical layout */
+.answer-option {
+    cursor: pointer;
+    margin: 0;
+}
+
+.answer-option input[type="radio"] {
+    display: none;
+}
+
+.answer-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.answer-option:hover .answer-card {
+    background: rgba(99, 102, 241, 0.1);
+    border-color: var(--neon-blue);
+}
+
+.answer-option input[type="radio"]:checked + .answer-card {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.2), rgba(236, 72, 153, 0.2));
+    border-color: var(--neon-purple);
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+}
+
+.answer-text {
+    color: #fff;
+    font-size: 1rem;
+    flex: 1;
+}
+
+.answer-check {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transition: all 0.3s ease;
+}
+
+.answer-option input[type="radio"]:checked + .answer-card .answer-check {
+    opacity: 1;
+    background: var(--neon-gradient);
+    border-color: transparent;
+}
+
+.answer-check i {
+    color: #fff;
+    font-size: 0.8rem;
+}
+
+.test-navigation {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+}
+
+.test-navigation .btn {
+    min-width: 150px;
+}
+
+@media (max-width: 768px) {
+    .answers-horizontal {
+        gap: 0.75rem;
+    }
+    
+    .answer-pill {
+        min-width: 85px;
+        padding: 0.75rem 1rem;
+    }
+    
+    .answer-emoji {
+        font-size: 2rem;
+    }
+    
+    .answer-key {
+        font-size: 0.85rem;
+    }
+    
+    .answer-horizontal input[type="radio"]:checked + .answer-pill .answer-key {
+        font-size: 0.9rem;
+    }
+    
+    .test-header {
+        padding: 1.5rem;
+    }
+    
+    .test-icon i {
+        font-size: 3rem;
+    }
+    
+    .question-card {
+        padding: 1.5rem;
+    }
+    
+    .question-text {
+        font-size: 1.1rem;
+    }
+    
+    .answer-card {
+        padding: 1rem;
+    }
+    
+    .test-navigation {
+        flex-direction: column;
+    }
+    
+    .test-navigation .btn {
+        width: 100%;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const form = document.getElementById('testForm');
+    const questions = document.querySelectorAll('.question-card');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const submitBtn = document.getElementById('submitBtn');
+    const progressBar = document.getElementById('progressBar');
+    const progressText = document.getElementById('progressText');
+    
+    let currentQuestion = 0;
+    const totalQuestions = questions.length;
+    
+    function showQuestion(index) {
+        questions.forEach((q, i) => {
+            q.style.display = i === index ? 'block' : 'none';
+        });
+        
+        // Update navigation buttons
+        prevBtn.style.display = index === 0 ? 'none' : 'inline-block';
+        nextBtn.style.display = index === totalQuestions - 1 ? 'none' : 'inline-block';
+        submitBtn.style.display = index === totalQuestions - 1 ? 'inline-block' : 'none';
+        
+        // Update progress
+        const progress = ((index + 1) / totalQuestions) * 100;
+        progressBar.style.width = progress + '%';
+        progressText.textContent = `Вопрос ${index + 1} из ${totalQuestions}`;
+        
+        // Scroll to top
+        window.scrollTo({top: 0, behavior: 'smooth'});
+    }
+    
+    nextBtn.addEventListener('click', function() {
+        const currentQuestionElement = questions[currentQuestion];
+        const radio = currentQuestionElement.querySelector('input[type="radio"]:checked');
+        
+        if (!radio) {
+            alert('Пожалуйста, выберите ответ');
+            return;
+        }
+        
+        if (currentQuestion < totalQuestions - 1) {
+            currentQuestion++;
+            showQuestion(currentQuestion);
+        }
+    });
+    
+    prevBtn.addEventListener('click', function() {
+        if (currentQuestion > 0) {
+            currentQuestion--;
+            showQuestion(currentQuestion);
+        }
+    });
+    
+    // Initialize
+    showQuestion(0);
+});
+</script>
+{% endblock %}

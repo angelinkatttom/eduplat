@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+
+{% block title %}Рейтинг - Виртуозо{% endblock %}
+
+{% block content %}
+<!-- Floating Particles Background -->
+<div class="particles-bg">
+    <div class="particle" style="left: 12%; width: 6px; height: 6px; animation-delay: 0.3s;"></div>
+    <div class="particle" style="left: 22%; width: 4px; height: 4px; animation-delay: 1.3s;"></div>
+    <div class="particle" style="left: 32%; width: 8px; height: 8px; animation-delay: 2.3s;"></div>
+    <div class="particle" style="left: 42%; width: 5px; height: 5px; animation-delay: 3.3s;"></div>
+    <div class="particle" style="left: 52%; width: 7px; height: 7px; animation-delay: 0.6s;"></div>
+    <div class="particle" style="left: 62%; width: 4px; height: 4px; animation-delay: 1.6s;"></div>
+    <div class="particle" style="left: 72%; width: 6px; height: 6px; animation-delay: 2.6s;"></div>
+    <div class="particle" style="left: 82%; width: 5px; height: 5px; animation-delay: 3.6s;"></div>
+</div>
+
+<div class="container py-5">
+    <!-- Header Section -->
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-10">
+            <h1 class="display-4 fw-bold mb-3 hero-text">
+                <span class="hero-emoji">🏆</span> Рейтинг друзей
+            </h1>
+            <p class="lead mb-4 float-up">
+                🥇 Соревнуйся с друзьями и становись лучшим!
+            </p>
+            <div class="d-flex justify-content-center gap-3 mb-4 float-up">
+                <a href="{{ url_for('social_dashboard') }}" class="btn btn-outline-primary">
+                    <i class="fas fa-users"></i> Социальная панель
+                </a>
+                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-home"></i> На главную
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Leaderboard -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="glass-effect p-4">
+                <h3 class="text-gradient mb-4 text-center">
+                    <i class="fas fa-medal"></i> Топ учеников
+                </h3>
+                
+                {% if leaderboard %}
+                    <div class="leaderboard-list">
+                        {% for entry in leaderboard %}
+                        <div class="leaderboard-item {% if entry.is_current_user %}current-user{% endif %} 
+                                    {% if entry.rank == 1 %}rank-gold{% elif entry.rank == 2 %}rank-silver{% elif entry.rank == 3 %}rank-bronze{% endif %}"
+                             data-rank="{{ entry.rank }}">
+                            <div class="d-flex align-items-center justify-content-between p-3">
+                                <div class="d-flex align-items-center">
+                                    <div class="rank-badge me-3">
+                                        {% if entry.rank == 1 %}
+                                            <i class="fas fa-crown text-warning fs-4"></i>
+                                        {% elif entry.rank == 2 %}
+                                            <i class="fas fa-medal text-info fs-4"></i>
+                                        {% elif entry.rank == 3 %}
+                                            <i class="fas fa-award text-warning fs-4"></i>
+                                        {% else %}
+                                            <span class="badge bg-secondary fs-6">#{{ entry.rank }}</span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="user-info">
+                                        <div class="fw-bold fs-5">
+                                            {{ entry.username }}
+                                            {% if entry.is_current_user %}
+                                                <span class="badge bg-primary ms-2">ВЫ</span>
+                                            {% endif %}
+                                        </div>
+                                        <div class="text-muted small">
+                                            <i class="fas fa-graduation-cap"></i> {{ entry.completed_topics }} уроков
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="user-stats text-end">
+                                    <div class="score fs-4 fw-bold text-gradient">
+                                        {{ entry.total_score }}
+                                    </div>
+                                    <div class="level">
+                                        <span class="badge 
+                                            {% if entry.level == 'Gold' %}bg-warning
+                                            {% elif entry.level == 'Silver' %}bg-info
+                                            {% else %}bg-secondary{% endif %}">
+                                            {{ entry.level }}
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-5">
+                        <i class="fas fa-users fa-3x mb-3"></i>
+                        <h4>Рейтинг пуст</h4>
+                        <p>Добавьте друзей, чтобы начать соревнование!</p>
+                        <a href="{{ url_for('social_dashboard') }}" class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i> Добавить друзей
+                        </a>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Achievement Stats -->
+            {% if leaderboard %}
+            <div class="glass-effect p-4 mt-4">
+                <h4 class="text-gradient mb-3">
+                    <i class="fas fa-chart-bar"></i> Статистика
+                </h4>
+                <div class="row text-center">
+                    <div class="col-md-4">
+                        <div class="stat-item">
+                            <div class="stat-value text-gradient fs-2 fw-bold">
+                                {{ leaderboard|length }}
+                            </div>
+                            <div class="stat-label text-muted">Участников</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-item">
+                            <div class="stat-value text-gradient fs-2 fw-bold">
+                                {{ leaderboard[0].total_score if leaderboard else 0 }}
+                            </div>
+                            <div class="stat-label text-muted">Лучший результат</div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="stat-item">
+                            <div class="stat-value text-gradient fs-2 fw-bold">
+                                {{ (leaderboard|map(attribute='total_score')|sum / leaderboard|length)|round|int if leaderboard else 0 }}
+                            </div>
+                            <div class="stat-label text-muted">Средний балл</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<!-- Leaderboard Styles -->
+<style>
+    .leaderboard-item {
+        background: rgba(255,255,255,0.05);
+        border-radius: 10px;
+        margin-bottom: 10px;
+        transition: all 0.3s ease;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .leaderboard-item:hover {
+        background: rgba(255,255,255,0.1);
+        transform: translateY(-2px);
+        box-shadow: 0 5px 15px rgba(100,255,218,0.2);
+    }
+    
+    .leaderboard-item.current-user {
+        border: 2px solid rgba(100,255,218,0.5);
+        background: rgba(100,255,218,0.1);
+    }
+    
+    .leaderboard-item.rank-gold::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: linear-gradient(to bottom, #ffd700, #ffed4e);
+    }
+    
+    .leaderboard-item.rank-silver::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: linear-gradient(to bottom, #c0c0c0, #e8e8e8);
+    }
+    
+    .leaderboard-item.rank-bronze::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 4px;
+        height: 100%;
+        background: linear-gradient(to bottom, #cd7f32, #daa520);
+    }
+    
+    .rank-badge {
+        min-width: 50px;
+        text-align: center;
+    }
+    
+    .stat-item {
+        padding: 1rem;
+        border-radius: 8px;
+        background: rgba(255,255,255,0.05);
+        margin: 0.5rem 0;
+        transition: all 0.3s ease;
+    }
+    
+    .stat-item:hover {
+        background: rgba(255,255,255,0.1);
+        transform: translateY(-2px);
+    }
+    
+    .stat-value {
+        background: linear-gradient(45deg, #64ffda, #00bcd4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+</style>
+{% endblock %}

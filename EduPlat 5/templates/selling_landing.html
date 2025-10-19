@@ -1,0 +1,5340 @@
+{% extends "base.html" %}
+
+{% block title %}Виртуозо — персонализированное обучение с ИИ-аватарами для детей{% endblock %}
+
+{% block head %}
+<meta name="description" content="Индивидуальные ИИ-наставники, микоуроки и геймификация. Персональные планы для ребёнка по всем школьным предметам.">
+<meta name="keywords" content="персонализированное обучение, ИИ-наставник, цифровые аватары, микоуроки, геймификация, обучение детей, индивидуальный план">
+<link rel="canonical" href="https://virtuoso.eduplat.com">
+
+<!-- Structured Data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Виртуозо",
+  "description": "Персонализированное обучение с ИИ-аватарами для детей",
+  "url": "https://virtuoso.eduplat.com",
+  "logo": "https://virtuoso.eduplat.com/static/images/logo.png",
+  "sameAs": [
+    "https://vk.com/virtuoso_edu",
+    "https://t.me/virtuoso_edu"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+7-800-555-0123",
+    "contactType": "customer service"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Виртуозо - Персонализированное обучение",
+  "description": "ИИ-наставники, микоуроки и геймификация для детей 7-17 лет",
+  "brand": {
+    "@type": "Brand",
+    "name": "Виртуозо"
+  },
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "RUB",
+    "availability": "https://schema.org/InStock",
+    "description": "Бесплатный 7-дневный тестовый период"
+  }
+}
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Как работает персонализация обучения?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "ИИ анализирует стиль обучения, концентрацию и эмоции ребёнка, создавая персональные микоуроки и задания."
+      }
+    },
+    {
+      "@type": "Question", 
+      "name": "Сколько времени занимает один урок?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Микоуроки длятся 5-12 минут для максимальной концентрации и быстрых побед."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Безопасны ли данные моего ребёнка?",
+      "acceptedAnswer": {
+        "@type": "Answer", 
+        "text": "Да, все данные защищены. Вы можете скачать, исправить или удалить информацию о ребёнке в любой момент."
+      }
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+<!-- Floating Particles Background -->
+<div class="particles-bg">
+    <div class="particle" style="left: 10%; width: 6px; height: 6px; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 20%; width: 4px; height: 4px; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 30%; width: 8px; height: 8px; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 40%; width: 5px; height: 5px; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 50%; width: 7px; height: 7px; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 60%; width: 4px; height: 4px; animation-delay: 5s;"></div>
+    <div class="particle" style="left: 70%; width: 6px; height: 6px; animation-delay: 1.5s;"></div>
+    <div class="particle" style="left: 80%; width: 5px; height: 5px; animation-delay: 2.5s;"></div>
+    <div class="particle" style="left: 90%; width: 7px; height: 7px; animation-delay: 3.5s;"></div>
+</div>
+
+<div class="container py-5">
+    <!-- Hero Section -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-12 col-lg-10 col-xl-8 text-center">
+            <h1 class="display-4 fw-bold mb-3 hero-text hero-title">
+                Виртуозо — персональный подход к обучению каждого ребенка с интерактивными цифровыми преподавателями
+            </h1>
+            <p class="lead mb-4 float-up">
+                Превращаем интерес вашего ребенка к экрану в интерес к <span class="highlight-knowledge">знаниям</span>
+            </p>
+            <div class="hero-cta mb-4">
+                <button class="btn btn-primary btn-lg me-3 mb-3" onclick="openOnboardingModal()">
+                    <i class="fas fa-rocket me-2"></i>Начать обучение
+                </button>
+                <button class="btn btn-outline-primary btn-lg mb-3" onclick="scrollToTest()">
+                    <i class="fas fa-brain me-2"></i>Пройти 5-минутный тест и получить персональный план
+                </button>
+            </div>
+            <div class="hero-problem-solution">
+                <div class="problem-section mb-4">
+                    <h4 class="text-center mb-3">Мы знаем, что:</h4>
+                    <p class="text-center lead">Ваш ребенок не любит учиться, ему больше нравится листать ТикТок, чем читать книги и делать задания, он легко теряет внимание, скучает на уроках, учителя жалуются, что он неусидчивый и плохо учится.</p>
+                </div>
+                
+                <div class="thesis-section mb-4">
+                    <h4 class="text-center text-primary mb-3">В школе просто не нашли подход к вашему ребенку.</h4>
+                </div>
+                
+                <div class="solution-section">
+                    <h4 class="text-center mb-3">Мы делаем не просто уроки.</h4>
+                    <p class="text-center lead">Мы - умный наставник, который видит, когда ребёнок устал, когда отвлекается, и что его мотивирует. И подстраивается под это в реальном времени.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Why We Are Different -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Почему мы?</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="why-card">
+                        <div class="why-icon">🎯</div>
+                        <h5>1. Четкая персонализация</h5>
+                        <p>Платформа выявляет подходящий ребенку тип преподавания, анализирует стиль обучения и психологические особенности, меняя подход к обучению</p>
+                        <button class="btn btn-outline-primary btn-sm mt-3" onclick="scrollToSection('personalization')">
+                            <i class="fas fa-arrow-down me-2"></i>Подробнее
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="why-card">
+                        <div class="why-icon">⚡</div>
+                        <h5>2. Микроуроки на 10-15 минут</h5>
+                        <p>Ровно столько, сколько ребёнок может удерживать внимание. Быстрая победа → мотивация → следующий урок. Как в играх</p>
+                        <button class="btn btn-outline-primary btn-sm mt-3" onclick="scrollToSection('micro-lessons')">
+                            <i class="fas fa-arrow-down me-2"></i>Подробнее
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="why-card">
+                        <div class="why-icon">👨‍🔬</div>
+                        <h5>3. Харизматичные цифровые аватары</h5>
+                        <p>Великие ученые. Ребёнок выбирает, с кем учиться. Харизматичные, дружелюбные — такие, каких не бывает в школе</p>
+                        <button class="btn btn-outline-primary btn-sm mt-3" onclick="scrollToSection('avatars')">
+                            <i class="fas fa-arrow-down me-2"></i>Подробнее
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="why-card">
+                        <div class="why-icon">🎮</div>
+                        <h5>4. Мотивация через игру</h5>
+                        <p>Геймификация превращает обучение в увлекательное приключение с квестами, достижениями и наградами</p>
+                        <button class="btn btn-outline-primary btn-sm mt-3" onclick="scrollToSection('gamification')">
+                            <i class="fas fa-arrow-down me-2"></i>Подробнее
+                        </button>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="why-card">
+                        <div class="why-icon">🛡️</div>
+                        <h5>5. Безопасность и качество</h5>
+                        <p>Сертифицированные методики, безопасная среда обучения и постоянный контроль качества образовательного процесса</p>
+                        <button class="btn btn-outline-primary btn-sm mt-3" onclick="scrollToSection('safety')">
+                            <i class="fas fa-arrow-down me-2"></i>Подробнее
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Selection -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Выберите учителя для вашего ребёнка</h2>
+            <div class="teacher-carousel-single">
+                <div class="teacher-navigation">
+                    <button class="nav-btn prev-btn" onclick="changeTeacher(-1)">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>
+                    
+                    <div class="teacher-display">
+                        <div class="teacher-card-single" id="teacherCard" onclick="playTeacherVideo(currentTeacher)">
+                            <div class="teacher-photo-placeholder">
+                                Фото Альберт Эйнштейн<br><small>Нажмите для разговора с аватаром</small>
+                            </div>
+                            <h5 id="teacherName">Альберт Эйнштейн</h5>
+                            <p id="teacherDescription">Гений физики, открывающий законы Вселенной</p>
+                            <button class="btn btn-outline-primary btn-sm">Попробовать аватара</button>
+                        </div>
+                    </div>
+                    
+                    <button class="nav-btn next-btn" onclick="changeTeacher(1)">
+                        <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- How Virtuoso Works -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Как работает Виртуозо</h2>
+            <div class="roadmap-container">
+                <div class="roadmap-step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h5>15-минутный игровой тест</h5>
+                        <p>Мы узнаем, каким должен быть идеальный учитель для ребенка, как ему легче всего воспринимать информацию, его интересы и эмоциональное состояние</p>
+                    </div>
+                </div>
+                <div class="roadmap-arrow">→</div>
+                <div class="roadmap-step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h5>Персональный портрет ребенка</h5>
+                        <p>ИИ создаёт уникальную структуру обучения: формат уроков, игровые механики, темп, мотивационную систему — всё под вашего ребёнка</p>
+                    </div>
+                </div>
+                <div class="roadmap-arrow">→</div>
+                <div class="roadmap-step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h5>Выбор аватара</h5>
+                        <p>Великий ученый будет рассказывать о истории, химии, биологии или о другом предмете сам, а ребенок всегда сможет задать ему вопрос</p>
+                    </div>
+                </div>
+                <div class="roadmap-arrow">→</div>
+                <div class="roadmap-step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h5>Ребенку нравится учиться с первого урока</h5>
+                        <p>Интерактивный аватар, геймифицированный задания, квесты. Ребёнок учится — и даже не замечает этого</p>
+                    </div>
+                </div>
+                <div class="roadmap-arrow">→</div>
+                <div class="roadmap-step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h5>Вы всё контролируете</h5>
+                        <p>Получайте отчет о прогрессе в обучении, эмоциональном и когнитивном состоянии вашего ребенка каждый неделю через наш тг бот</p>
+                    </div>
+                </div>
+                <div class="roadmap-arrow">→</div>
+                <div class="roadmap-step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h5>Углубляйте персонализацию</h5>
+                        <p>Раскрывайте потенциал платформы: проходите игровые тесты на психотип, особенности восприятия, темперамент и адаптируйте обучение ребенка еще глубже</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Teacher Test CTA -->
+    <div class="row mb-5">
+        <div class="col-12 text-center">
+            <button class="btn btn-primary btn-lg" onclick="scrollToTest()">
+                <i class="fas fa-user-graduate me-2"></i>Пройти короткий тест, чтобы узнать, какой преподаватель подойдет вашему ребенку
+            </button>
+        </div>
+    </div>
+
+    <!-- Detailed Sections -->
+    <div id="personalization" class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Четкая персонализация - залог эффективного образования</h2>
+            
+            <!-- Interactive Personalization Process -->
+            <div class="personalization-process">
+                <div class="process-timeline">
+                    <div class="timeline-step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Первичная диагностика</h4>
+                            <p class="step-time">3-5 минут</p>
+                            <p class="step-description">При регистрации ребёнок проходит игровой тест, который выявляет:</p>
+                            
+                            <div class="detailed-diagnostics">
+                                <div class="diagnostic-category">
+                                    <h5>🎭 Стиль преподавания</h5>
+                                    <div class="diagnostic-options">
+                                        <span class="option">Строгий и структурированный</span>
+                                        <span class="option">Мягкий и поддерживающий</span>
+                                        <span class="option">Харизматичный и эмоциональный</span>
+                                        <span class="option">Сдержанный</span>
+                                    </div>
+                                    <p class="category-description">Определяет, как аватар будет общаться с ребенком</p>
+                                </div>
+                                
+                                <div class="diagnostic-category">
+                                    <h5>👁️ Предпочитаемый стиль обучения</h5>
+                                    <div class="diagnostic-options">
+                                        <span class="option">Визуал (схемы, видео)</span>
+                                        <span class="option">Аудиал (подкасты, объяснения)</span>
+                                        <span class="option">Кинестетик (интерактив, эксперименты)</span>
+                                    </div>
+                                    <p class="category-description">Как ребенок лучше всего воспринимает информацию</p>
+                                </div>
+                                
+                                <div class="diagnostic-category">
+                                    <h5>🏆 Тип мотивации</h5>
+                                    <div class="diagnostic-options">
+                                        <span class="option">Соревнование</span>
+                                        <span class="option">Достижения</span>
+                                        <span class="option">Похвала</span>
+                                        <span class="option">Самостоятельность</span>
+                                    </div>
+                                    <p class="category-description">Что вдохновляет ребенка учиться</p>
+                                </div>
+                                
+                                <div class="diagnostic-category">
+                                    <h5>🎯 Стиль контроля</h5>
+                                    <div class="diagnostic-options">
+                                        <span class="option">Постоянная поддержка</span>
+                                        <span class="option">Автономные действия</span>
+                                    </div>
+                                    <p class="category-description">Нужна ли постоянная поддержка или ребенок предпочитает действовать автономно</p>
+                                </div>
+                                
+                                <div class="diagnostic-category">
+                                    <h5>🧠 Психотип</h5>
+                                    <div class="diagnostic-options">
+                                        <span class="option">Интроверт</span>
+                                        <span class="option">Экстраверт</span>
+                                        <span class="option">Аналитик</span>
+                                        <span class="option">Творец</span>
+                                    </div>
+                                    <p class="category-description">Определяет подход к общению и взаимодействию</p>
+                                </div>
+                                
+                                <div class="diagnostic-category">
+                                    <h5>⚡ Темперамент</h5>
+                                    <div class="diagnostic-options">
+                                        <span class="option">Холерик</span>
+                                        <span class="option">Сангвиник</span>
+                                        <span class="option">Флегматик</span>
+                                        <span class="option">Меланхолик</span>
+                                    </div>
+                                    <p class="temperament-note">Влияет на темп обучения и реакцию на нагрузку</p>
+                                </div>
+                            </div>
+                            
+                            <div class="research-stats">
+                                <div class="stat-item">
+                                    <span class="stat-number">+30%</span>
+                                    <span class="stat-label">усвоение материала</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">+25%</span>
+                                    <span class="stat-label">вовлеченность</span>
+                                </div>
+                            </div>
+                            <p class="research-note">Исследования показывают, что персонализация на основе стиля обучения повышает усвоение материала на 30% и вовлечённость — на 25%</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Алгоритмы подбирают стиль преподавания</h4>
+                            <p class="step-description">На основе портрета система определяет оптимальные параметры уроков:</p>
+                            
+                            <div class="algorithm-details">
+                                <div class="algorithm-param">
+                                    <div class="param-header">
+                                        <span class="param-icon">🎭</span>
+                                        <h5>Тон и характер цифрового наставника</h5>
+                                    </div>
+                                    <div class="param-options">
+                                        <span class="option">Более мягкий</span>
+                                        <span class="option">Энергичный</span>
+                                        <span class="option">Рациональный</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="algorithm-param">
+                                    <div class="param-header">
+                                        <span class="param-icon">⏱️</span>
+                                        <h5>Длительность урока и паузы</h5>
+                                    </div>
+                                    <p class="param-description">Подбирается индивидуально под способность к концентрации</p>
+                                </div>
+                                
+                                <div class="algorithm-param">
+                                    <div class="param-header">
+                                        <span class="param-icon">🎮</span>
+                                        <h5>Вид заданий</h5>
+                                    </div>
+                                    <div class="param-options">
+                                        <span class="option">Тест</span>
+                                        <span class="option">Мини-игра</span>
+                                        <span class="option">Логическая цепочка</span>
+                                        <span class="option">Творческая задача</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="algorithm-purpose">
+                                <div class="purpose-icon">🎯</div>
+                                <div class="purpose-text">
+                                    <h5>Зачем это нужно?</h5>
+                                    <p>Чтобы ребёнку было комфортно — и познавательно, и эмоционально.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step" data-step="3">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Ежедневная адаптация перед каждым уроком</h4>
+                            <p class="step-time">30 секунд</p>
+                            <p class="step-description">Перед началом урока ребёнок отвечает на 3-5 быстрых вопросов о текущем состоянии:</p>
+                            
+                            <div class="daily-questions-detailed">
+                                <div class="question-category">
+                                    <div class="question-header">
+                                        <span class="question-icon">😌</span>
+                                        <h5>Уровень тревожности</h5>
+                                    </div>
+                                    <div class="question-options">
+                                        <span class="option">Спокоен</span>
+                                        <span class="option">Взволнован</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="question-category">
+                                    <div class="question-header">
+                                        <span class="question-icon">⚡</span>
+                                        <h5>Желание учиться</h5>
+                                    </div>
+                                    <div class="question-options">
+                                        <span class="option">Полон энергии</span>
+                                        <span class="option">Устал</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="question-category">
+                                    <div class="question-header">
+                                        <span class="question-icon">🎯</span>
+                                        <h5>Концентрация</h5>
+                                    </div>
+                                    <div class="question-options">
+                                        <span class="option">Готов сосредоточиться</span>
+                                        <span class="option">Отвлекается</span>
+                                    </div>
+                                </div>
+                                
+                                <div class="question-category">
+                                    <div class="question-header">
+                                        <span class="question-icon">💪</span>
+                                        <h5>Физическая усталость</h5>
+                                    </div>
+                                    <div class="question-options">
+                                        <span class="option">Бодр</span>
+                                        <span class="option">Вял</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="adaptation-explanation">
+                                <h5>🔄 Зачем это нужно?</h5>
+                                <p>Система в реальном времени подстраивает урок под состояние ребёнка:</p>
+                                
+                                <div class="adaptation-scenarios">
+                                    <div class="scenario">
+                                        <div class="scenario-condition">Если ребёнок устал →</div>
+                                        <div class="scenario-action">
+                                            <ul>
+                                                <li>урок становится короче (5-7 минут вместо 10-12)</li>
+                                                <li>задания проще</li>
+                                                <li>больше визуальных элементов</li>
+                                                <li>убираются сложные логические задачи</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="scenario">
+                                        <div class="scenario-condition">Если тревожен →</div>
+                                        <div class="scenario-action">
+                                            <ul>
+                                                <li>добавляется поддерживающий тон аватара</li>
+                                                <li>убираются таймеры и стрессовые элементы</li>
+                                                <li>больше похвалы и поощрений</li>
+                                                <li>упрощается интерфейс</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="scenario">
+                                        <div class="scenario-condition">Если полон энергии →</div>
+                                        <div class="scenario-action">
+                                            <ul>
+                                                <li>урок усложняется</li>
+                                                <li>добавляются челленджи и бонусные задания</li>
+                                                <li>больше интерактивных элементов</li>
+                                                <li>вводятся соревновательные элементы</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="scenario">
+                                        <div class="scenario-condition">Если отвлекается →</div>
+                                        <div class="scenario-action">
+                                            <ul>
+                                                <li>больше игровых механик</li>
+                                                <li>интерактива и смены активностей</li>
+                                                <li>короткие перерывы каждые 3-5 минут</li>
+                                                <li>яркие визуальные стимулы</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step" data-step="4">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h4>Углублённая персонализация</h4>
+                            <p class="step-time">По желанию, раз в 2-3 месяца</p>
+                            <p class="step-description">Родители могут пройти расширенные тесты для ещё более точной настройки:</p>
+                            
+                            <div class="deep-analysis-detailed">
+                                <div class="analysis-category">
+                                    <div class="analysis-header">
+                                        <span class="analysis-icon">🧠</span>
+                                        <h5>Детальный психологический профиль</h5>
+                                    </div>
+                                    <p class="analysis-description">Глубокий анализ темперамента, эмоционального интеллекта, стрессоустойчивости</p>
+                                </div>
+                                
+                                <div class="analysis-category">
+                                    <div class="analysis-header">
+                                        <span class="analysis-icon">⚡</span>
+                                        <h5>Когнитивные способности</h5>
+                                    </div>
+                                    <div class="cognitive-details">
+                                        <div class="cognitive-item">
+                                            <span class="cognitive-icon">🏃‍♂️</span>
+                                            <span>Скорость обработки информации</span>
+                                        </div>
+                                        <div class="cognitive-item">
+                                            <span class="cognitive-icon">🧠</span>
+                                            <span>Тип памяти (визуальная, слуховая, моторная)</span>
+                                        </div>
+                                        <div class="cognitive-item">
+                                            <span class="cognitive-icon">🎯</span>
+                                            <span>Склонность к логике или творчеству</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="analysis-category">
+                                    <div class="analysis-header">
+                                        <span class="analysis-icon">👥</span>
+                                        <h5>Социальные предпочтения</h5>
+                                    </div>
+                                    <div class="social-options">
+                                        <span class="option">Любит работать в команде</span>
+                                        <span class="option">Предпочитает индивидуальные задания</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="deep-analysis-result">
+                                <div class="result-icon">🎯</div>
+                                <div class="result-text">
+                                    <h5>Результат: обучение становится всё точнее</h5>
+                                    <p>Платформа «учится понимать ребёнка» так же, как его понимает хороший наставник.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="timeline-step" data-step="5">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h4>Регулярные проверки знаний и обратная связь</h4>
+                            <p class="step-time">Каждые 1-2 недели</p>
+                            <p class="step-description">Платформа проводит вторичные тесты для:</p>
+                            
+                            <div class="check-items-detailed">
+                                <div class="check-category">
+                                    <div class="check-header">
+                                        <span class="check-icon">📊</span>
+                                        <h5>Проверки уровня знаний</h5>
+                                    </div>
+                                    <p class="check-description">Выявляет пробелы и сильные стороны</p>
+                                </div>
+                                
+                                <div class="check-category">
+                                    <div class="check-header">
+                                        <span class="check-icon">🔄</span>
+                                        <h5>Корректировки персонализации</h5>
+                                    </div>
+                                    <p class="check-description">Ребёнок растёт и меняется, профиль обновляется</p>
+                                </div>
+                                
+                                <div class="check-category">
+                                    <div class="check-header">
+                                        <span class="check-icon">👨‍👩‍👧‍👦</span>
+                                        <h5>Обратной связи родителей</h5>
+                                    </div>
+                                    <p class="check-description">Учитывает наблюдения: стал ли ребёнок спокойнее, увереннее, появился ли интерес к предмету</p>
+                                </div>
+                            </div>
+                            
+                            <div class="continuous-adaptation">
+                                <h5>🔄 Зачем это нужно?</h5>
+                                <p>Непрерывная адаптация гарантирует, что платформа всегда "в курсе" актуальных потребностей ребёнка. Если появились новые сложности (например, стресс из-за экзаменов) — система моментально подстраивается</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Data Protection Table -->
+                <div class="data-protection-section">
+                    <h3 class="text-center mb-4">Защита данных</h3>
+                    <div class="data-table">
+                        <div class="data-row header">
+                            <div class="data-cell">Тип данных</div>
+                            <div class="data-cell">Что включает</div>
+                            <div class="data-cell">Зачем нужно</div>
+                            <div class="data-cell">Как защищаем</div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-cell">Когнитивные</div>
+                            <div class="data-cell">тип мышления, стиль восприятия</div>
+                            <div class="data-cell">для подбора формата заданий</div>
+                            <div class="data-cell">храним в зашифрованном виде</div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-cell">Эмоциональные</div>
+                            <div class="data-cell">тревожность, усталость, концентрация</div>
+                            <div class="data-cell">для адаптации сложности урока</div>
+                            <div class="data-cell">данные доступны только родителю</div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-cell">Поведенческие</div>
+                            <div class="data-cell">время реакции, повторные попытки</div>
+                            <div class="data-cell">для настройки темпа</div>
+                            <div class="data-cell">не передаются третьим лицам</div>
+                        </div>
+                        <div class="data-row">
+                            <div class="data-cell">Учебные</div>
+                            <div class="data-cell">результаты тестов, динамика прогресса</div>
+                            <div class="data-cell">для построения карты развития</div>
+                            <div class="data-cell">можно удалить в любой момент</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Transparency Guarantees -->
+                <div class="transparency-guarantees">
+                    <h3 class="text-center mb-4">Гарантии прозрачности</h3>
+                    <div class="guarantees-grid">
+                        <div class="guarantee-item">
+                            <div class="guarantee-icon">👁️</div>
+                            <h5>Полная прозрачность</h5>
+                            <p>Родитель всегда видит, какие данные используются и зачем</p>
+                        </div>
+                        <div class="guarantee-item">
+                            <div class="guarantee-icon">📚</div>
+                            <h5>Сертифицированные методики</h5>
+                            <p>Все алгоритмы обучения основаны на сертифицированных методиках когнитивной психологии и образовательной аналитики</p>
+                        </div>
+                        <div class="guarantee-item">
+                            <div class="guarantee-icon">🔒</div>
+                            <h5>Контроль данных</h5>
+                            <p>Можно скрыть, изменить или удалить любые данные ребёнка</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Results Section -->
+                <div class="results-section">
+                    <h3 class="text-center mb-4">Результат персонализации</h3>
+                    <div class="results-grid">
+                        <div class="result-item">
+                            <div class="result-icon">⏱️</div>
+                            <h5>Свой темп</h5>
+                            <p>Ребёнок учится не быстрее и не медленнее, чем нужно именно ему</p>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-icon">👁️</div>
+                            <h5>Понятный способ</h5>
+                            <p>Материал подаётся визуально, на слух или через интерактив</p>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-icon">🔥</div>
+                            <h5>Высокая мотивация</h5>
+                            <p>Система знает, что вдохновляет вашего ребёнка</p>
+                        </div>
+                        <div class="result-item">
+                            <div class="result-icon">📊</div>
+                            <h5>Видимый прогресс</h5>
+                            <p>Вы видите результаты в реальном времени</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Section -->
+                <div class="personalization-cta text-center">
+                    <button class="btn btn-primary btn-lg" onclick="openOnboardingModal()">
+                        <i class="fas fa-user-graduate me-2"></i>Пройти первичный тест — узнать профиль ребёнка за 5 минут
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="micro-lessons" class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Микроуроки</h2>
+            <h3 class="text-center mb-4 text-primary">Учимся эффективно — коротко, интерактивно, без перегрузки</h3>
+            
+            <!-- Why Micro-lessons Section -->
+            <div class="micro-lessons-intro">
+                <h4 class="text-center mb-4">Почему именно микроуроки?</h4>
+                <div class="science-explanation">
+                    <div class="science-card">
+                        <div class="science-icon">🧠</div>
+                        <h5>Наука подтверждает</h5>
+                        <p>Детский мозг эффективно удерживает внимание на одной задаче <strong>10-15 минут</strong>. Длинные уроки вызывают когнитивную перегрузку, снижают концентрацию и убивают мотивацию.</p>
+                    </div>
+                    
+                    <div class="science-card">
+                        <div class="science-icon">⚡</div>
+                        <h5>Микрообучение решает проблему</h5>
+                        <p>Короткие блоки информации запоминаются лучше и не утомляют. <strong>Эффект быстрого дофамина</strong>: 10-15 минут урок с теорией от цепляющего аватара, интерактивное задание для закрепления и квиз.</p>
+                    </div>
+                    
+                    <div class="science-card highlight">
+                        <div class="science-icon">🎯</div>
+                        <h5>Итого: 20 минут чистого вовлечения</h5>
+                        <p>Отсутствие усталости и потери концентрации</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Algorithm Section -->
+            <div class="algorithm-section">
+                <h4 class="text-center mb-4">Алгоритм персонализации</h4>
+                <div class="algorithm-flow">
+                    <div class="flow-step">
+                        <div class="step-icon">📊</div>
+                        <h5>Оценка состояния</h5>
+                        <div class="state-examples">
+                            <div class="state-item">
+                                <span class="state-label">Энергия:</span>
+                                <span class="state-value high">высокая</span>
+                            </div>
+                            <div class="state-item">
+                                <span class="state-label">Усталость:</span>
+                                <span class="state-value low">низкая</span>
+                            </div>
+                            <div class="state-item">
+                                <span class="state-label">Концентрация:</span>
+                                <span class="state-value good">✓</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flow-arrow">→</div>
+                    
+                    <div class="flow-step">
+                        <div class="step-icon">🤖</div>
+                        <h5>ИИ-алгоритм</h5>
+                        <p>Анализирует данные метрик</p>
+                    </div>
+                    
+                    <div class="flow-arrow">→</div>
+                    
+                    <div class="flow-step result">
+                        <div class="step-icon">🎯</div>
+                        <h5>Персональная длина урока</h5>
+                        <div class="lesson-structure">
+                            <div class="lesson-part">
+                                <span class="part-name">Урок:</span>
+                                <span class="part-duration">15 мин + бонус</span>
+                            </div>
+                            <div class="lesson-part">
+                                <span class="part-name">Формат:</span>
+                                <span class="part-format">видео 7 мин + интерактив 5 мин + квиз 3 мин</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Data Optimization Section -->
+            <div class="data-optimization">
+                <h4 class="text-center mb-4">Какие данные используются для оптимизации</h4>
+                
+                <div class="data-categories">
+                    <div class="data-category">
+                        <div class="category-header">
+                            <div class="category-icon">👁️</div>
+                            <h5>1. Удержание в уроке (engagement tracking)</h5>
+                        </div>
+                        <p class="category-description">Платформа отслеживает:</p>
+                        <ul class="tracking-list">
+                            <li>В какие моменты ребёнок уходил с урока или отвлекался</li>
+                            <li>Где наблюдалось поверхностное вовлечение (например, перематывал видео)</li>
+                            <li>Какие форматы (видео/интерактив/текст) вызывают наибольший интерес</li>
+                        </ul>
+                        <div class="usage-info">
+                            <strong>Как используется:</strong> На основе этих данных алгоритм оптимизирует шаблоны уроков.
+                        </div>
+                    </div>
+                    
+                    <div class="data-category">
+                        <div class="category-header">
+                            <div class="category-icon">📊</div>
+                            <h5>2. Результаты практики и тестов</h5>
+                        </div>
+                        <p class="category-description">После каждого урока система анализирует:</p>
+                        <ul class="tracking-list">
+                            <li>Какие задания вызвали затруднения</li>
+                            <li>Что ребёнок освоил с первого раза, а что требует повторения</li>
+                            <li>Динамику роста знаний по конкретной теме</li>
+                        </ul>
+                        <div class="usage-info">
+                            <strong>Как используется:</strong> Формируется персональная очередь повторений
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Visual Structure -->
+            <div class="lesson-structure-visual">
+                <h4 class="text-center mb-4">Структура 20-минутного урока</h4>
+                <div class="structure-diagram">
+                    <div class="lesson-circle">
+                        <div class="circle-center">
+                            <div class="center-text">20 минут</div>
+                            <div class="center-subtitle">чистого вовлечения</div>
+                        </div>
+                        <div class="circle-segments">
+                            <div class="segment video-segment">
+                                <div class="segment-icon">🎥</div>
+                                <div class="segment-label">Видео</div>
+                                <div class="segment-duration">7 мин</div>
+                            </div>
+                            <div class="segment interactive-segment">
+                                <div class="segment-icon">🎮</div>
+                                <div class="segment-label">Интерактив</div>
+                                <div class="segment-duration">5 мин</div>
+                            </div>
+                            <div class="segment quiz-segment">
+                                <div class="segment-icon">❓</div>
+                                <div class="segment-label">Квиз</div>
+                                <div class="segment-duration">3 мин</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="avatars" class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Цифровые аватары</h2>
+            
+            <!-- Avatar Introduction -->
+            <div class="avatar-intro">
+                <div class="avatar-hero">
+                    <div class="avatar-character">
+                        <div class="character-icon">👨‍🔬</div>
+                        <div class="character-message">
+                            <p>"Я здесь, чтобы помочь тебе понять, а не судить."</p>
+                        </div>
+                    </div>
+                    <div class="fgos-badge">
+                        <span class="badge-icon">🧩</span>
+                        <span class="badge-text">Работает только в рамках программы ФГОС</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Safety Features -->
+            <div class="safety-features">
+                <div class="feature-card fgos-card">
+                    <div class="feature-number">1</div>
+                    <div class="feature-content">
+                        <div class="feature-header">
+                            <div class="feature-icon">📘</div>
+                            <h4>Работает только в рамках ФГОС</h4>
+                        </div>
+                        <p class="feature-description">Каждый урок строится на федеральной образовательной программе, утверждённой Минпросвещения.</p>
+                        <p class="feature-detail">Цифровой наставник не "придумывает" контент, а адаптирует существующий учебный материал — объясняя сложное понятным языком, подбирая примеры, темп и формат.</p>
+                        <div class="feature-highlight">
+                            <span class="highlight-icon">📘</span>
+                            <span class="highlight-text">То же знание, но в форме, которую ребёнок воспринимает с удовольствием.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card algorithm-card">
+                    <div class="feature-number">2</div>
+                    <div class="feature-content">
+                        <div class="feature-header">
+                            <div class="feature-icon">🤖</div>
+                            <h4>Безопасный алгоритм — не соцсеть</h4>
+                        </div>
+                        <p class="feature-description">Аватар не использует никаких манипулятивных механик вроде алгоритмов вовлечения из TikTok.</p>
+                        <div class="feature-details">
+                            <div class="detail-item">
+                                <span class="detail-icon">❌</span>
+                                <span>Не собирает лишних данных</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">❌</span>
+                                <span>Не анализирует эмоции ради рекламы</span>
+                            </div>
+                            <div class="detail-item">
+                                <span class="detail-icon">❌</span>
+                                <span>Не воздействует на психику ребёнка</span>
+                            </div>
+                        </div>
+                        <p class="feature-note">Все процессы происходят в закрытой системе под контролем педагогов и психологов.</p>
+                    </div>
+                </div>
+
+                <div class="feature-card control-card">
+                    <div class="feature-number">3</div>
+                    <div class="feature-content">
+                        <div class="feature-header">
+                            <div class="feature-icon">👩‍🏫</div>
+                            <h4>Контролируется педагогами и психологами</h4>
+                        </div>
+                        <p class="feature-description">Каждый сценарий взаимодействия проходит проверку специалистами:</p>
+                        <div class="specialists-list">
+                            <div class="specialist-item">
+                                <span class="specialist-icon">🧠</span>
+                                <span>детскими психологами</span>
+                            </div>
+                            <div class="specialist-item">
+                                <span class="specialist-icon">📚</span>
+                                <span>методистами</span>
+                            </div>
+                            <div class="specialist-item">
+                                <span class="specialist-icon">👨‍🏫</span>
+                                <span>педагогами с опытом работы в школах</span>
+                            </div>
+                        </div>
+                        <div class="feature-note">
+                            <span class="note-icon">⚙️</span>
+                            <span>Алгоритмы не учат — они лишь помогают учителю адаптировать материал под конкретного ребёнка.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card ethical-card">
+                    <div class="feature-number">4</div>
+                    <div class="feature-content">
+                        <div class="feature-header">
+                            <div class="feature-icon">💬</div>
+                            <h4>Этичная адаптация контента</h4>
+                        </div>
+                        <p class="feature-description">Цифровой наставник меняет только форму подачи, а не смысл:</p>
+                        <div class="adaptation-examples">
+                            <div class="example-item">
+                                <span class="example-icon">😰</span>
+                                <div class="example-text">
+                                    <strong>если ребёнку тяжело концентрироваться</strong> — объясняет короче и проще
+                                </div>
+                            </div>
+                            <div class="example-item">
+                                <span class="example-icon">😊</span>
+                                <div class="example-text">
+                                    <strong>если он увлечён</strong> — добавляет примеры, видео, мини-игры
+                                </div>
+                            </div>
+                            <div class="example-item">
+                                <span class="example-icon">😴</span>
+                                <div class="example-text">
+                                    <strong>если устал</strong> — предлагает паузу и поддержку
+                                </div>
+                            </div>
+                        </div>
+                        <div class="feature-highlight">
+                            <span class="highlight-icon">💡</span>
+                            <span class="highlight-text">Материал тот же, эмоции другие — доброжелательные и мотивирующие.</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-card security-card">
+                    <div class="feature-number">5</div>
+                    <div class="feature-content">
+                        <div class="feature-header">
+                            <div class="feature-icon">🔐</div>
+                            <h4>Полная защита данных</h4>
+                        </div>
+                        <p class="feature-description">Вся информация о ребёнке (психотип, прогресс, результаты) хранится в зашифрованном виде.</p>
+                        <div class="security-features">
+                            <div class="security-item">
+                                <span class="security-icon">👁️</span>
+                                <span>Родители могут в любой момент просмотреть, изменить или удалить данные</span>
+                            </div>
+                            <div class="security-item">
+                                <span class="security-icon">🚫</span>
+                                <span>Мы не передаём информацию третьим лицам</span>
+                            </div>
+                            <div class="security-item">
+                                <span class="security-icon">🎯</span>
+                                <span>Не используем её вне образовательных целей</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Final Message -->
+            <div class="final-message">
+                <div class="message-content">
+                    <h3>Ваш ребёнок учится в безопасной цифровой среде</h3>
+                    <p>Аватар помогает усвоить школьную программу проще и интереснее — без риска, без давления и без потери смысла.</p>
+                    <button class="cta-button">
+                        <span class="button-icon">🟢</span>
+                        <span class="button-text">Посмотреть, как это работает →</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="gamification" class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Геймификация</h2>
+            <div class="gamification-content">
+                <div class="gamification-subtitle">
+                    <h3>Не отвлекает от знаний — заставляет влюбиться в процесс</h3>
+                    <p>Психологически продуманные шаги, которые превращают "не хочу" в "давай еще"</p>
+                </div>
+            </div>
+            
+            <!-- Psychology and Research -->
+            <div class="psychology-research">
+                <h3 class="research-title">Почему это работает (психология и доверие):</h3>
+                
+                <div class="research-intro">
+                    <p>Исследования показывают, что геймификация:</p>
+                </div>
+                
+                <div class="research-stats">
+                    <div class="stat-item">
+                        <div class="stat-icon">📈</div>
+                        <div class="stat-content">
+                            <div class="stat-number">+68%</div>
+                            <div class="stat-description">увеличивает вовлечённость</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-icon">🎯</div>
+                        <div class="stat-content">
+                            <div class="stat-number">+54%</div>
+                            <div class="stat-description">повышает завершение курсов</div>
+                        </div>
+                    </div>
+                    
+                    <div class="stat-item">
+                        <div class="stat-icon">💪</div>
+                        <div class="stat-content">
+                            <div class="stat-number">+73%</div>
+                            <div class="stat-description">усиливает уверенность в своих знаниях</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="research-conclusion">
+                    <div class="conclusion-icon">⚙️</div>
+                    <div class="conclusion-text">
+                        <p>Потому что ребёнок получает радость не от коротких видео, а от роста.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="safety" class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Безопасность и качество</h2>
+            <h3 class="text-center mb-4 text-primary">"Качественное образование — на первом месте"</h3>
+            
+            <!-- FГОС Compliance -->
+            <div class="fgos-compliance">
+                <div class="compliance-card">
+                    <div class="compliance-icon">📚</div>
+                    <h4>Соответствие ФГОС</h4>
+                    <p>Виртуозо строго следует Федеральным государственным образовательным стандартам (ФГОС) — тем же требованиям, что и в обычной школе. Все темы, знания и компетенции полностью соответствуют официальной программе Минпросвещения.</p>
+                </div>
+            </div>
+
+            <!-- AI Capabilities -->
+            <div class="ai-capabilities">
+                <h4 class="text-center mb-4">Что делает искусственный интеллект:</h4>
+                <div class="capabilities-grid">
+                    <div class="capability-item">
+                        <div class="capability-icon">🎯</div>
+                        <p>Адаптирует формат подачи материала под особенности ребёнка (визуал/аудиал, быстрый/медленный темп)</p>
+                    </div>
+                    <div class="capability-item">
+                        <div class="capability-icon">💡</div>
+                        <p>Подбирает примеры и задания, которые интересны конкретному ребёнку</p>
+                    </div>
+                    <div class="capability-item">
+                        <div class="capability-icon">⚡</div>
+                        <p>Регулирует сложность и длительность урока в зависимости от концентрации и настроения</p>
+                    </div>
+                    <div class="capability-item">
+                        <div class="capability-icon">🎮</div>
+                        <p>Создаёт игровые механики для мотивации (квесты, награды, соревнования)</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Limitations -->
+            <div class="ai-limitations">
+                <h4 class="text-center mb-4">Что ИИ НЕ делает:</h4>
+                <div class="limitations-grid">
+                    <div class="limitation-item">
+                        <div class="limitation-icon">❌</div>
+                        <p>Не придумывает свою программу обучения</p>
+                    </div>
+                    <div class="limitation-item">
+                        <div class="limitation-icon">❌</div>
+                        <p>Не заменяет утверждённые учебные материалы</p>
+                    </div>
+                    <div class="limitation-item">
+                        <div class="limitation-icon">❌</div>
+                        <p>Не меняет последовательность тем и разделов по ФГОС</p>
+                    </div>
+                    <div class="limitation-item">
+                        <div class="limitation-icon">❌</div>
+                        <p>Не учит "по-своему" вместо проверенных методик</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Simple Explanation -->
+            <div class="simple-explanation">
+                <div class="explanation-card">
+                    <div class="explanation-icon">💬</div>
+                    <h4>Простыми словами:</h4>
+                    <p class="explanation-text">"ИИ — это как умный тьютор, который берёт официальный учебник и объясняет его так, чтобы именно ваш ребёнок понял и запомнил. Программа та же — подход индивидуальный."</p>
+                </div>
+            </div>
+
+            <!-- Visual Scheme -->
+            <div class="visual-scheme">
+                <h4 class="text-center mb-4">Как это работает</h4>
+                <div class="scheme-container">
+                    <div class="scheme-column">
+                        <div class="scheme-icon">📚</div>
+                        <h5>ФГОС — программа и содержание</h5>
+                        <p>Официальная программа Минпросвещения</p>
+                    </div>
+                    <div class="scheme-arrow">→</div>
+                    <div class="scheme-column">
+                        <div class="scheme-icon">🤖</div>
+                        <h5>ИИ — персонализация формата</h5>
+                        <p>Адаптация под особенности ребёнка</p>
+                    </div>
+                    <div class="scheme-arrow">→</div>
+                    <div class="scheme-column">
+                        <div class="scheme-icon">👦</div>
+                        <h5>Ребёнок — эффективное усвоение</h5>
+                        <p>Индивидуальный подход к обучению</p>
+                    </div>
+                </div>
+                <div class="scheme-note">
+                    <p>Все материалы разработаны педагогами и методистами. ИИ только адаптирует их под ребёнка.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Analytics -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h2 class="text-center mb-4">Аналитика и отчёты</h2>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="analytics-card" onclick="showAnalyticsDetails('progress')">
+                        <div class="analytics-icon">📈</div>
+                        <h5>Прогресс</h5>
+                        <p>Завершение уроков, средняя концентрация, слабые темы</p>
+                        <div class="analytics-details" id="progress-details">
+                            <h6>Как помочь ребёнку:</h6>
+                            <ol>
+                                <li>Повторяйте сложные темы</li>
+                                <li>Делайте перерывы каждые 15 минут</li>
+                                <li>Поощряйте за успехи</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="analytics-card" onclick="showAnalyticsDetails('engagement')">
+                        <div class="analytics-icon">💡</div>
+                        <h5>Вовлечённость</h5>
+                        <p>Уровень интереса, активность, мотивация</p>
+                        <div class="analytics-details" id="engagement-details">
+                            <h6>Как помочь ребёнку:</h6>
+                            <ol>
+                                <li>Выбирайте интересные темы</li>
+                                <li>Используйте игровые элементы</li>
+                                <li>Показывайте прогресс</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="analytics-card" onclick="showAnalyticsDetails('recommendations')">
+                        <div class="analytics-icon">🤖</div>
+                        <h5>Рекомендации ИИ</h5>
+                        <p>Персональные советы и план действий</p>
+                        <div class="analytics-details" id="recommendations-details">
+                            <h6>Как помочь ребёнку:</h6>
+                            <ol>
+                                <li>Следуйте рекомендациям ИИ</li>
+                                <li>Адаптируйте сложность</li>
+                                <li>Мониторьте эмоциональное состояние</li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <p class="text-muted">
+                    <i class="fas fa-chart-line me-2"></i>
+                    Прозрачная аналитика — вы всегда знаете, что ребёнок изучает и как продвигается
+                </p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Final CTA -->
+    <div class="row">
+        <div class="col-12 text-center">
+            <div class="final-cta">
+                <h2 class="mb-4">Готовы начать обучение?</h2>
+                <p class="lead mb-4">Пройдите 3-минутный тест и получите персональное предложение</p>
+                <button class="btn btn-primary btn-lg me-3 mb-3" onclick="openOnboardingModal()">
+                    <i class="fas fa-rocket me-2"></i>Начать обучение
+                </button>
+                <button class="btn btn-outline-primary btn-lg mb-3" onclick="scrollToTest()">
+                    <i class="fas fa-brain me-2"></i>Пройти 5-минутный тест и получить персональный план
+                </button>
+                <div class="cta-benefits mt-4">
+                    <small class="text-muted">
+                        <i class="fas fa-shield-alt me-2"></i>Бесплатный 7-дневный тестовый период
+                        <span class="mx-3">•</span>
+                        <i class="fas fa-lock me-2"></i>Защита данных и отмена в любой момент
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Onboarding Modal -->
+<div class="modal fade" id="onboardingModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Начать обучение</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <!-- Progress Indicator -->
+                <div class="progress-indicator mb-4">
+                    <div class="progress-step active" data-step="1">
+                        <div class="step-number">1</div>
+                        <div class="step-label">Родитель</div>
+                    </div>
+                    <div class="progress-line"></div>
+                    <div class="progress-step" data-step="2">
+                        <div class="step-number">2</div>
+                        <div class="step-label">Ребёнок</div>
+                    </div>
+                </div>
+
+                <!-- Page 1: Parent Information -->
+                <div id="page1" class="form-page">
+                    <h6 class="mb-4">Информация о родителе</h6>
+                    <form id="parentForm">
+                        <div class="mb-3">
+                            <label for="parentName" class="form-label">Имя родителя <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="parentName" required>
+                            <div class="invalid-feedback">Введите имя родителя</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="parentPhone" class="form-label">Телефон родителя <span class="text-danger">*</span></label>
+                            <input type="tel" class="form-control" id="parentPhone" placeholder="+7 (999) 123-45-67" maxlength="18" required>
+                            <div class="form-text">Введите номер в формате +7 (999) 123-45-67</div>
+                            <div class="invalid-feedback">Введите корректный номер телефона</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="parentEmail" class="form-label">Email родителя <span class="text-danger">*</span></label>
+                            <input type="email" class="form-control" id="parentEmail" placeholder="ivanov@mail.ru" required>
+                            <div class="form-text">Например: ivanov@mail.ru</div>
+                            <div class="invalid-feedback">Введите корректный email</div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Page 2: Child Information -->
+                <div id="page2" class="form-page" style="display: none;">
+                    <h6 class="mb-4">Информация о ребёнке</h6>
+                    <form id="childForm">
+                        <div class="mb-3">
+                            <label for="childName" class="form-label">Имя ребёнка <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="childName" required>
+                            <div class="invalid-feedback">Введите имя ребёнка</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="childClass" class="form-label">Класс <span class="text-danger">*</span></label>
+                            <select class="form-select" id="childClass" required>
+                                <option value="">Выберите класс ребёнка (5–11)</option>
+                                <option value="5">5 класс</option>
+                                <option value="6">6 класс</option>
+                                <option value="7">7 класс</option>
+                                <option value="8">8 класс</option>
+                                <option value="9">9 класс</option>
+                                <option value="10">10 класс</option>
+                                <option value="11">11 класс</option>
+                            </select>
+                            <div class="invalid-feedback">Выберите класс от 5 до 11</div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Предметы для изучения <span class="text-danger">*</span></label>
+                            <div class="subjects-selection">
+                                <div class="row">
+                                    <div class="col-md-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="subject_history" name="subjects" value="history">
+                                            <label class="form-check-label" for="subject_history">
+                                                📜 История
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="subject_math" name="subjects" value="math">
+                                            <label class="form-check-label" for="subject_math">
+                                                📐 Математика
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="subject_physics" name="subjects" value="physics">
+                                            <label class="form-check-label" for="subject_physics">
+                                                ⚡ Физика
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="subject_chemistry" name="subjects" value="chemistry">
+                                            <label class="form-check-label" for="subject_chemistry">
+                                                🧪 Химия
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="subject_biology" name="subjects" value="biology">
+                                            <label class="form-check-label" for="subject_biology">
+                                                🌱 Биология
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="subject_literature" name="subjects" value="literature">
+                                            <label class="form-check-label" for="subject_literature">
+                                                📚 Литература
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="subject_geography" name="subjects" value="geography">
+                                            <label class="form-check-label" for="subject_geography">
+                                                🌍 География
+                                            </label>
+                                        </div>
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="checkbox" id="subject_english" name="subjects" value="english">
+                                            <label class="form-check-label" for="subject_english">
+                                                🇬🇧 Английский язык
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="invalid-feedback">Пожалуйста, выберите хотя бы один предмет</div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="interests" class="form-label">Дополнительные увлечения</label>
+                            <div class="interests-container">
+                                <div class="interests-tags" id="interestsTags"></div>
+                                <input type="text" class="form-control" id="interestsInput" placeholder="Введите увлечение и нажмите Enter">
+                                <div class="form-text">Например: кей-поп, хоккей, рисование, программирование</div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Отношение к учёбе <span class="text-danger">*</span></label>
+                            <div class="attitude-scale">
+                                <div class="scale-option">
+                                    <input type="radio" class="form-check-input" name="learningAttitude" id="attitude1" value="1" required>
+                                    <label for="attitude1" class="form-check-label">
+                                        <span class="scale-number">1</span>
+                                        <span class="scale-text">Не нравится</span>
+                                    </label>
+                                </div>
+                                <div class="scale-option">
+                                    <input type="radio" class="form-check-input" name="learningAttitude" id="attitude2" value="2">
+                                    <label for="attitude2" class="form-check-label">
+                                        <span class="scale-number">2</span>
+                                        <span class="scale-text">Скорее не нравится</span>
+                                    </label>
+                                </div>
+                                <div class="scale-option">
+                                    <input type="radio" class="form-check-input" name="learningAttitude" id="attitude3" value="3">
+                                    <label for="attitude3" class="form-check-label">
+                                        <span class="scale-number">3</span>
+                                        <span class="scale-text">Нейтрально</span>
+                                    </label>
+                                </div>
+                                <div class="scale-option">
+                                    <input type="radio" class="form-check-input" name="learningAttitude" id="attitude4" value="4">
+                                    <label for="attitude4" class="form-check-label">
+                                        <span class="scale-number">4</span>
+                                        <span class="scale-text">Скорее нравится</span>
+                                    </label>
+                                </div>
+                                <div class="scale-option">
+                                    <input type="radio" class="form-check-input" name="learningAttitude" id="attitude5" value="5">
+                                    <label for="attitude5" class="form-check-label">
+                                        <span class="scale-number">5</span>
+                                        <span class="scale-text">Очень люблю</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="invalid-feedback">Выберите отношение к учёбе</div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Отмена</button>
+                <button type="button" class="btn btn-outline-secondary" id="skipButton" onclick="skipOnboarding()">Пропустить</button>
+                <button type="button" class="btn btn-primary" id="nextButton" onclick="nextPage()">Далее</button>
+                <button type="button" class="btn btn-primary" id="submitButton" onclick="submitOnboarding()" style="display: none;">Получить персональное предложение</button>
+                <div class="form-microcopy mt-2">
+                    <small class="text-muted">
+                        <i class="fas fa-shield-alt me-1"></i>Бесплатный 7-дневный тестовый период
+                        <span class="mx-2">•</span>
+                        <i class="fas fa-lock me-1"></i>Защита данных
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Success Modal -->
+<div class="modal fade" id="successModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Спасибо!</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <p><strong>Спасибо! Ваш логин и пароль отправлены на почту</strong></p>
+                <p>Сейчас ваш ребенок может пройти тест на комплексную оценку личности, после которой мы сможем начать формировать персональный подход обучения.</p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" onclick="startTest()">Пройти тест</button>
+                <button type="button" class="btn btn-success" onclick="viewCourses()">Ознакомиться с курсами</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Subject Modal -->
+<div class="modal fade" id="subjectModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="subjectModalTitle">Предмет</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body" id="subjectModalBody">
+                <!-- Content will be loaded dynamically -->
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Закрыть</button>
+                <button type="button" class="btn btn-primary" onclick="startSubject()">Начать изучение</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Dark Background Restored */
+body {
+    background: #0f0f23 !important;
+    color: #e5e7eb !important;
+}
+
+.container {
+    background: transparent;
+}
+
+/* Highlight knowledge word */
+.highlight-knowledge {
+    background: linear-gradient(135deg, #6366f1, #ec4899, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 700;
+    text-shadow: 0 0 10px rgba(99, 102, 241, 0.3);
+}
+
+/* Problem-Solution Section */
+.hero-problem-solution {
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    margin: 2rem 0;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.problem-section h4 {
+    color: #ec4899;
+    font-weight: 600;
+}
+
+.thesis-section h4 {
+    color: #6366f1;
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+.solution-section h4 {
+    color: #10b981;
+    font-weight: 600;
+}
+
+.solution-section p {
+    color: #e5e7eb;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Teacher Selection Styles - Single Carousel */
+.teacher-carousel-single {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Detail Cards Styles */
+.detail-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.detail-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(99, 102, 241, 0.5);
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+}
+
+.detail-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.detail-card h5 {
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.detail-card p {
+    color: #d1d5db;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Personalization Process Styles */
+.personalization-process {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.process-timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.timeline-step {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.timeline-step:hover {
+    transform: translateY(-5px);
+    border-color: rgba(99, 102, 241, 0.5);
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+}
+
+.timeline-step.active {
+    border-color: #6366f1;
+    background: rgba(99, 102, 241, 0.1);
+}
+
+.step-number {
+    position: absolute;
+    top: -15px;
+    left: 30px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+.step-content h4 {
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+    font-size: 1.5rem;
+}
+
+.step-time {
+    color: #10b981;
+    font-weight: 600;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.step-details, .algorithm-params, .daily-questions, .deep-analysis, .check-items {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.diagnostic-item, .param-item, .question-item, .analysis-item, .check-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.diagnostic-item:hover, .param-item:hover, .question-item:hover, .analysis-item:hover, .check-item:hover {
+    background: rgba(99, 102, 241, 0.1);
+    transform: translateX(5px);
+}
+
+.diagnostic-icon, .param-icon, .question-icon, .analysis-icon, .check-icon {
+    font-size: 1.2rem;
+}
+
+.research-stats {
+    display: flex;
+    gap: 2rem;
+    justify-content: center;
+    margin-top: 1rem;
+}
+
+.stat-item {
+    text-align: center;
+    padding: 1rem;
+    background: rgba(16, 185, 129, 0.1);
+    border-radius: 15px;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: bold;
+    color: #10b981;
+    margin-bottom: 0.5rem;
+}
+
+.stat-label {
+    color: #d1d5db;
+    font-size: 0.9rem;
+}
+
+/* Data Protection Table */
+.data-protection-section {
+    margin: 3rem 0;
+}
+
+.data-table {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.data-row {
+    display: grid;
+    grid-template-columns: 1fr 2fr 2fr 2fr;
+    gap: 1rem;
+    padding: 1rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.data-row.header {
+    background: rgba(99, 102, 241, 0.1);
+    font-weight: bold;
+    color: #ffffff;
+}
+
+.data-row:not(.header) {
+    transition: background 0.3s ease;
+}
+
+.data-row:not(.header):hover {
+    background: rgba(99, 102, 241, 0.05);
+}
+
+.data-cell {
+    color: #d1d5db;
+    padding: 0.5rem;
+}
+
+.data-cell:first-child {
+    color: #6366f1;
+    font-weight: 600;
+}
+
+/* Results Section */
+.results-section {
+    margin: 3rem 0;
+}
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+}
+
+.result-item {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.result-item:hover {
+    transform: translateY(-5px);
+    border-color: rgba(99, 102, 241, 0.5);
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+}
+
+.result-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.result-item h5 {
+    color: #ffffff;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.result-item p {
+    color: #d1d5db;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* CTA Section */
+.personalization-cta {
+    margin-top: 3rem;
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+    border-radius: 20px;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+/* Detailed Diagnostics Styles */
+.step-description {
+    color: #d1d5db;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+}
+
+.detailed-diagnostics {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.diagnostic-category {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.diagnostic-category h5 {
+    color: #ffffff;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.diagnostic-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.option {
+    background: rgba(99, 102, 241, 0.1);
+    color: #a5b4fc;
+    padding: 0.4rem 0.8rem;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    transition: all 0.3s ease;
+}
+
+.option:hover {
+    background: rgba(99, 102, 241, 0.2);
+    transform: translateY(-2px);
+}
+
+.temperament-note {
+    color: #9ca3af;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+
+.category-description {
+    color: #9ca3af;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+    font-style: italic;
+}
+
+.research-note {
+    color: #10b981;
+    font-size: 0.9rem;
+    text-align: center;
+    margin-top: 1rem;
+    font-weight: 500;
+}
+
+/* Algorithm Details Styles */
+.algorithm-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.algorithm-param {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.param-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.param-header h5 {
+    color: #ffffff;
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.param-description {
+    color: #d1d5db;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.algorithm-purpose {
+    background: rgba(16, 185, 129, 0.1);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.purpose-icon {
+    font-size: 2rem;
+}
+
+.purpose-text h5 {
+    color: #10b981;
+    margin-bottom: 0.5rem;
+}
+
+.purpose-text p {
+    color: #d1d5db;
+    margin: 0;
+}
+
+/* Daily Questions Detailed Styles */
+.daily-questions-detailed {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.question-category {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.question-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.question-header h5 {
+    color: #ffffff;
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.adaptation-explanation {
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: 15px;
+    padding: 2rem;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    margin-top: 2rem;
+}
+
+.adaptation-explanation h5 {
+    color: #6366f1;
+    margin-bottom: 1rem;
+}
+
+.adaptation-scenarios {
+    display: grid;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.scenario {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 1rem;
+    border-left: 4px solid #6366f1;
+}
+
+.scenario-condition {
+    color: #fbbf24;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.scenario-action {
+    color: #d1d5db;
+}
+
+.scenario-action ul {
+    margin: 0.5rem 0 0 1rem;
+    padding: 0;
+}
+
+.scenario-action li {
+    margin-bottom: 0.3rem;
+    color: #d1d5db;
+}
+
+/* Deep Analysis Detailed Styles */
+.deep-analysis-detailed {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.analysis-category {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.analysis-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.analysis-header h5 {
+    color: #ffffff;
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.analysis-description {
+    color: #d1d5db;
+    margin: 0;
+}
+
+.cognitive-details {
+    display: grid;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.cognitive-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+}
+
+.cognitive-icon {
+    font-size: 1.2rem;
+}
+
+.social-options {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+
+.deep-analysis-result {
+    background: rgba(16, 185, 129, 0.1);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.result-icon {
+    font-size: 2rem;
+}
+
+.result-text h5 {
+    color: #10b981;
+    margin-bottom: 0.5rem;
+}
+
+.result-text p {
+    color: #d1d5db;
+    margin: 0;
+}
+
+/* Check Items Detailed Styles */
+.check-items-detailed {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.check-category {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.check-header {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.check-header h5 {
+    color: #ffffff;
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+.check-description {
+    color: #d1d5db;
+    margin: 0;
+}
+
+.continuous-adaptation {
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: 15px;
+    padding: 2rem;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    margin-top: 2rem;
+}
+
+.continuous-adaptation h5 {
+    color: #6366f1;
+    margin-bottom: 1rem;
+}
+
+.continuous-adaptation p {
+    color: #d1d5db;
+    margin: 0;
+}
+
+/* Transparency Guarantees Styles */
+.transparency-guarantees {
+    margin: 3rem 0;
+}
+
+.guarantees-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.guarantee-item {
+    text-align: center;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.guarantee-item:hover {
+    transform: translateY(-5px);
+    border-color: rgba(99, 102, 241, 0.5);
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+}
+
+.guarantee-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.guarantee-item h5 {
+    color: #ffffff;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.guarantee-item p {
+    color: #d1d5db;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Micro-lessons Styles */
+.micro-lessons-intro {
+    margin-bottom: 3rem;
+}
+
+.science-explanation {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.science-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.science-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(99, 102, 241, 0.5);
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+}
+
+.science-card.highlight {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.science-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.science-card h5 {
+    color: #ffffff;
+    margin-bottom: 1rem;
+    font-size: 1.3rem;
+}
+
+.science-card p {
+    color: #d1d5db;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Algorithm Section */
+.algorithm-section {
+    margin: 3rem 0;
+    padding: 2rem;
+    background: rgba(99, 102, 241, 0.05);
+    border-radius: 20px;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.algorithm-flow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+}
+
+.flow-step {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    text-align: center;
+    min-width: 200px;
+    transition: all 0.3s ease;
+}
+
+.flow-step:hover {
+    transform: translateY(-3px);
+    border-color: rgba(99, 102, 241, 0.5);
+}
+
+.flow-step.result {
+    background: rgba(16, 185, 129, 0.1);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+
+.step-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.flow-step h5 {
+    color: #ffffff;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.flow-step p {
+    color: #d1d5db;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.flow-arrow {
+    font-size: 2rem;
+    color: #6366f1;
+    font-weight: bold;
+}
+
+.state-examples {
+    margin-top: 1rem;
+}
+
+.state-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+}
+
+.state-label {
+    color: #d1d5db;
+    font-size: 0.9rem;
+}
+
+.state-value {
+    font-weight: bold;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+}
+
+.state-value.high {
+    color: #10b981;
+    background: rgba(16, 185, 129, 0.2);
+}
+
+.state-value.low {
+    color: #f59e0b;
+    background: rgba(245, 158, 11, 0.2);
+}
+
+.state-value.good {
+    color: #10b981;
+    background: rgba(16, 185, 129, 0.2);
+}
+
+.lesson-structure {
+    margin-top: 1rem;
+}
+
+.lesson-part {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    margin-bottom: 0.5rem;
+}
+
+.part-name {
+    color: #d1d5db;
+    font-size: 0.9rem;
+}
+
+.part-duration, .part-format {
+    color: #10b981;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+/* Data Optimization */
+.data-optimization {
+    margin: 3rem 0;
+}
+
+.data-categories {
+    display: grid;
+    gap: 2rem;
+}
+
+.data-category {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.data-category:hover {
+    transform: translateY(-3px);
+    border-color: rgba(99, 102, 241, 0.5);
+}
+
+.category-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.category-icon {
+    font-size: 2rem;
+}
+
+.category-header h5 {
+    color: #ffffff;
+    margin: 0;
+    font-size: 1.2rem;
+}
+
+.category-description {
+    color: #d1d5db;
+    margin-bottom: 1rem;
+    font-style: italic;
+}
+
+.tracking-list {
+    margin: 1rem 0;
+    padding-left: 1.5rem;
+}
+
+.tracking-list li {
+    color: #d1d5db;
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
+.usage-info {
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-top: 1rem;
+    border-left: 4px solid #6366f1;
+}
+
+.usage-info strong {
+    color: #6366f1;
+}
+
+/* Visual Structure */
+.lesson-structure-visual {
+    margin: 3rem 0;
+    padding: 2rem;
+    background: rgba(16, 185, 129, 0.05);
+    border-radius: 20px;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+}
+
+.structure-diagram {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 2rem;
+}
+
+.lesson-circle {
+    position: relative;
+    width: 300px;
+    height: 300px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+    border: 3px solid rgba(99, 102, 241, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.circle-center {
+    text-align: center;
+    z-index: 10;
+}
+
+.center-text {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+}
+
+.center-subtitle {
+    font-size: 0.9rem;
+    color: #d1d5db;
+}
+
+.circle-segments {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+}
+
+.segment {
+    position: absolute;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.8rem;
+    transition: all 0.3s ease;
+}
+
+.segment:hover {
+    transform: scale(1.1);
+}
+
+.video-segment {
+    background: rgba(239, 68, 68, 0.8);
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.interactive-segment {
+    background: rgba(16, 185, 129, 0.8);
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.quiz-segment {
+    background: rgba(245, 158, 11, 0.8);
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.segment-icon {
+    font-size: 1.2rem;
+    margin-bottom: 0.2rem;
+}
+
+.segment-label {
+    color: #ffffff;
+    font-weight: bold;
+    font-size: 0.7rem;
+}
+
+.segment-duration {
+    color: #ffffff;
+    font-size: 0.6rem;
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .algorithm-flow {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .flow-arrow {
+        transform: rotate(90deg);
+    }
+    
+    .lesson-circle {
+        width: 250px;
+        height: 250px;
+    }
+    
+    .segment {
+        width: 50px;
+        height: 50px;
+        font-size: 0.7rem;
+    }
+}
+
+/* Safety and Quality Styles */
+.fgos-compliance {
+    margin: 3rem 0;
+}
+
+.compliance-card {
+    background: rgba(16, 185, 129, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.compliance-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(16, 185, 129, 0.2);
+}
+
+.compliance-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.compliance-card h4 {
+    color: #10b981;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.compliance-card p {
+    color: #d1d5db;
+    line-height: 1.6;
+    margin: 0;
+    font-size: 1.1rem;
+}
+
+/* AI Capabilities */
+.ai-capabilities {
+    margin: 3rem 0;
+}
+
+.capabilities-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.capability-item {
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: all 0.3s ease;
+}
+
+.capability-item:hover {
+    transform: translateY(-3px);
+    border-color: rgba(99, 102, 241, 0.5);
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+}
+
+.capability-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.capability-item p {
+    color: #d1d5db;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* AI Limitations */
+.ai-limitations {
+    margin: 3rem 0;
+}
+
+.limitations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+}
+
+.limitation-item {
+    background: rgba(239, 68, 68, 0.1);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 1px solid rgba(239, 68, 68, 0.3);
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: all 0.3s ease;
+}
+
+.limitation-item:hover {
+    transform: translateY(-3px);
+    border-color: rgba(239, 68, 68, 0.5);
+    box-shadow: 0 10px 30px rgba(239, 68, 68, 0.2);
+}
+
+.limitation-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.limitation-item p {
+    color: #d1d5db;
+    margin: 0;
+    line-height: 1.6;
+}
+
+/* Simple Explanation */
+.simple-explanation {
+    margin: 3rem 0;
+}
+
+.explanation-card {
+    background: rgba(139, 92, 246, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.explanation-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(139, 92, 246, 0.2);
+}
+
+.explanation-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.explanation-card h4 {
+    color: #8b5cf6;
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+}
+
+.explanation-text {
+    color: #d1d5db;
+    line-height: 1.6;
+    margin: 0;
+    font-size: 1.1rem;
+    font-style: italic;
+}
+
+/* Visual Scheme */
+.visual-scheme {
+    margin: 3rem 0;
+    padding: 2rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.scheme-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+}
+
+.scheme-column {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    min-width: 200px;
+    transition: all 0.3s ease;
+}
+
+.scheme-column:hover {
+    transform: translateY(-5px);
+    border-color: rgba(99, 102, 241, 0.5);
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+}
+
+.scheme-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.scheme-column h5 {
+    color: #ffffff;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.scheme-column p {
+    color: #d1d5db;
+    margin: 0;
+    font-size: 0.9rem;
+}
+
+.scheme-arrow {
+    font-size: 2rem;
+    color: #6366f1;
+    font-weight: bold;
+}
+
+.scheme-note {
+    text-align: center;
+    padding: 1rem;
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: 10px;
+    border-left: 4px solid #6366f1;
+}
+
+.scheme-note p {
+    color: #d1d5db;
+    margin: 0;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .scheme-container {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .scheme-arrow {
+        transform: rotate(90deg);
+    }
+    
+    .capabilities-grid, .limitations-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Digital Avatars Styles */
+.avatar-intro {
+    margin: 3rem 0;
+}
+
+.avatar-hero {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+    border-radius: 25px;
+    padding: 3rem;
+    text-align: center;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.avatar-character {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.character-icon {
+    font-size: 4rem;
+    animation: wave 2s ease-in-out infinite;
+}
+
+@keyframes wave {
+    0%, 100% { transform: rotate(0deg); }
+    25% { transform: rotate(10deg); }
+    75% { transform: rotate(-10deg); }
+}
+
+.character-message {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 1.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+.character-message p {
+    color: #ffffff;
+    font-size: 1.2rem;
+    font-style: italic;
+    margin: 0;
+    font-weight: 500;
+}
+
+.fgos-badge {
+    background: rgba(16, 185, 129, 0.2);
+    border-radius: 15px;
+    padding: 1rem 2rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.badge-icon {
+    font-size: 1.5rem;
+}
+
+.badge-text {
+    color: #10b981;
+    font-weight: 600;
+    font-size: 1.1rem;
+}
+
+/* Safety Features */
+.safety-features {
+    margin: 3rem 0;
+}
+
+.feature-card {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    position: relative;
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+.feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+}
+
+.feature-number {
+    position: absolute;
+    top: -15px;
+    right: 30px;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.4);
+}
+
+.feature-content {
+    margin-top: 1rem;
+}
+
+.feature-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+}
+
+.feature-header h4 {
+    color: #ffffff;
+    margin: 0;
+    font-size: 1.4rem;
+}
+
+.feature-description {
+    color: #d1d5db;
+    font-size: 1.1rem;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+}
+
+.feature-detail {
+    color: #a1a1aa;
+    font-size: 1rem;
+    line-height: 1.5;
+    margin-bottom: 1.5rem;
+    font-style: italic;
+}
+
+.feature-highlight {
+    background: rgba(16, 185, 129, 0.1);
+    border-radius: 10px;
+    padding: 1rem;
+    border-left: 4px solid #10b981;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.highlight-icon {
+    font-size: 1.2rem;
+}
+
+.highlight-text {
+    color: #10b981;
+    font-weight: 500;
+}
+
+/* Feature Details */
+.feature-details {
+    display: grid;
+    gap: 0.8rem;
+    margin: 1rem 0;
+}
+
+.detail-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.detail-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+}
+
+.detail-icon {
+    font-size: 1.2rem;
+    color: #ef4444;
+}
+
+.detail-item span:last-child {
+    color: #d1d5db;
+}
+
+.feature-note {
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: 8px;
+    padding: 1rem;
+    margin-top: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    border-left: 4px solid #6366f1;
+}
+
+.note-icon {
+    font-size: 1.2rem;
+}
+
+.feature-note span:last-child {
+    color: #6366f1;
+    font-weight: 500;
+}
+
+/* Specialists List */
+.specialists-list {
+    display: grid;
+    gap: 0.8rem;
+    margin: 1rem 0;
+}
+
+.specialist-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem;
+    background: rgba(16, 185, 129, 0.1);
+    border-radius: 8px;
+    border-left: 4px solid #10b981;
+}
+
+.specialist-icon {
+    font-size: 1.2rem;
+}
+
+.specialist-item span:last-child {
+    color: #d1d5db;
+}
+
+/* Adaptation Examples */
+.adaptation-examples {
+    display: grid;
+    gap: 1rem;
+    margin: 1rem 0;
+}
+
+.example-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.example-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateX(5px);
+}
+
+.example-icon {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.example-text {
+    color: #d1d5db;
+    line-height: 1.5;
+}
+
+.example-text strong {
+    color: #ffffff;
+}
+
+/* Security Features */
+.security-features {
+    display: grid;
+    gap: 0.8rem;
+    margin: 1rem 0;
+}
+
+.security-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem;
+    background: rgba(16, 185, 129, 0.1);
+    border-radius: 8px;
+    border-left: 4px solid #10b981;
+}
+
+.security-icon {
+    font-size: 1.2rem;
+}
+
+.security-item span:last-child {
+    color: #d1d5db;
+}
+
+/* Final Message */
+.final-message {
+    margin: 3rem 0;
+    text-align: center;
+}
+
+.message-content {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(99, 102, 241, 0.1));
+    border-radius: 25px;
+    padding: 3rem;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.message-content h3 {
+    color: #10b981;
+    font-size: 1.8rem;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.message-content p {
+    color: #d1d5db;
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 2rem;
+}
+
+.cta-button {
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.cta-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.4);
+    background: linear-gradient(135deg, #059669, #047857);
+}
+
+.button-icon {
+    font-size: 1.2rem;
+}
+
+.button-text {
+    font-size: 1.1rem;
+}
+
+/* Gamification Styles */
+.gamification-content {
+    margin: 3rem 0;
+    text-align: center;
+}
+
+.gamification-subtitle {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.1));
+    border-radius: 25px;
+    padding: 3rem;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.gamification-subtitle::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #6366f1, #8b5cf6);
+}
+
+.gamification-subtitle h3 {
+    color: #ffffff;
+    font-size: 2rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    line-height: 1.3;
+}
+
+.gamification-subtitle p {
+    color: #d1d5db;
+    font-size: 1.3rem;
+    line-height: 1.6;
+    margin: 0;
+    font-style: italic;
+}
+
+@media (max-width: 768px) {
+    .gamification-subtitle {
+        padding: 2rem;
+    }
+    
+    .gamification-subtitle h3 {
+        font-size: 1.5rem;
+    }
+    
+    .gamification-subtitle p {
+        font-size: 1.1rem;
+    }
+}
+
+/* Psychology and Research Styles */
+.psychology-research {
+    margin: 3rem 0;
+    text-align: center;
+}
+
+.research-title {
+    color: #ffffff;
+    font-size: 1.8rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    text-align: left;
+}
+
+.research-intro {
+    margin-bottom: 2rem;
+}
+
+.research-intro p {
+    color: #d1d5db;
+    font-size: 1.2rem;
+    margin: 0;
+}
+
+.research-stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+    margin: 2rem 0;
+}
+
+.stat-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.stat-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.stat-icon {
+    font-size: 3rem;
+    flex-shrink: 0;
+}
+
+.stat-content {
+    text-align: left;
+}
+
+.stat-number {
+    color: #10b981;
+    font-size: 2.5rem;
+    font-weight: bold;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.stat-description {
+    color: #d1d5db;
+    font-size: 1.1rem;
+    line-height: 1.4;
+}
+
+.research-conclusion {
+    background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(99, 102, 241, 0.1));
+    border-radius: 20px;
+    padding: 2rem;
+    margin-top: 2rem;
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    text-align: left;
+}
+
+.conclusion-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.conclusion-text p {
+    color: #10b981;
+    font-size: 1.3rem;
+    font-weight: 500;
+    margin: 0;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+    .research-title {
+        font-size: 1.5rem;
+        text-align: center;
+    }
+    
+    .research-stats {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+    
+    .stat-item {
+        padding: 1.5rem;
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .stat-icon {
+        font-size: 2.5rem;
+    }
+    
+    .stat-content {
+        text-align: center;
+    }
+    
+    .stat-number {
+        font-size: 2rem;
+    }
+    
+    .stat-description {
+        font-size: 1rem;
+    }
+    
+    .research-conclusion {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem;
+    }
+    
+    .conclusion-text p {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .avatar-character {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .character-message {
+        padding: 1rem;
+    }
+    
+    .character-message p {
+        font-size: 1rem;
+    }
+    
+    .feature-card {
+        padding: 1.5rem;
+    }
+    
+    .feature-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+    }
+    
+    .message-content {
+        padding: 2rem;
+    }
+    
+    .message-content h3 {
+        font-size: 1.5rem;
+    }
+    
+    .message-content p {
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .data-row {
+        grid-template-columns: 1fr;
+        gap: 0.5rem;
+    }
+    
+    .data-cell {
+        padding: 0.25rem;
+    }
+    
+    .research-stats {
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    .step-details, .algorithm-params, .daily-questions, .deep-analysis, .check-items {
+        grid-template-columns: 1fr;
+    }
+}
+
+.teacher-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem;
+}
+
+.nav-btn {
+    background: rgba(99, 102, 241, 0.2);
+    border: 2px solid #6366f1;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6366f1;
+    font-size: 1.2rem;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.nav-btn:hover {
+    background: #6366f1;
+    color: #fff;
+    transform: scale(1.1);
+}
+
+.teacher-display {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+}
+
+.teacher-card-single {
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    min-width: 300px;
+    transition: all 0.3s ease;
+    animation: fadeIn 0.5s ease-in-out;
+    cursor: pointer;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.teacher-card-single:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 40px rgba(99, 102, 241, 0.3);
+    border-color: #6366f1;
+}
+
+.teacher-photo-placeholder {
+    width: 200px;
+    height: 250px;
+    border: 2px dashed #6366f1;
+    border-radius: 10px;
+    background: rgba(99, 102, 241, 0.05);
+    margin: 0 auto 1.5rem auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6366f1;
+    font-size: 0.9rem;
+    text-align: center;
+    padding: 1rem;
+    transition: all 0.3s ease;
+}
+
+.teacher-photo-placeholder:hover {
+    background: rgba(99, 102, 241, 0.1);
+    border-color: #4f46e5;
+    transform: scale(1.02);
+}
+
+.teacher-card-single h5 {
+    color: #fff;
+    margin-bottom: 1rem;
+    font-weight: 600;
+    font-size: 1.3rem;
+}
+
+.teacher-card-single p {
+    color: #a1a1aa;
+    font-size: 1rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+/* Hero Section */
+.hero-text {
+    background: linear-gradient(135deg, #6366f1, #ec4899, #f59e0b);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 800;
+}
+
+.hero-title {
+    text-align: center;
+    font-size: 2.5rem;
+    line-height: 1.2;
+    font-weight: 700;
+    background: linear-gradient(135deg, #6366f1, #ec4899, #f59e0b, #10b981);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradientShift 4s ease-in-out infinite;
+    text-shadow: 0 0 30px rgba(99, 102, 241, 0.3);
+}
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 1.8rem;
+        line-height: 1.3;
+    }
+}
+
+.hero-cta .btn {
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.hero-cta .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+}
+
+.hero-benefits {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.benefit-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 1rem;
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    border-radius: 12px;
+    font-size: 0.95rem;
+    color: #e5e7eb;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.benefit-item:hover {
+    background: rgba(99, 102, 241, 0.15);
+    border-color: rgba(99, 102, 241, 0.3);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(99, 102, 241, 0.2);
+}
+
+.benefit-item i {
+    font-size: 1.2rem;
+    margin-right: 0.75rem;
+    margin-top: 0.1rem;
+    flex-shrink: 0;
+}
+
+.benefit-item span {
+    line-height: 1.4;
+    font-weight: 500;
+}
+
+@media (max-width: 768px) {
+    .hero-benefits {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .benefit-item {
+        padding: 0.75rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* Avatar Selection Styles */
+.avatar-selection {
+    margin-top: 3rem;
+}
+
+.avatar-selection h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 2rem;
+}
+
+/* Test Section Styles */
+#test-section {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+    border-radius: 20px;
+    margin: 3rem 0;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.test-benefits {
+    margin-top: 2rem;
+}
+
+.test-benefit-item {
+    text-align: center;
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.test-benefit-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+}
+
+.test-benefit-item i {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.test-benefit-item h5 {
+    color: #ffffff;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.test-benefit-item p {
+    color: #e5e7eb;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Hero Visual */
+.hero-visual {
+    position: relative;
+    padding: 2rem;
+}
+
+.avatar-carousel {
+    position: relative;
+    height: 350px;
+    width: 100%;
+    max-width: 500px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(168, 85, 247, 0.1) 100%);
+    border: 1px solid rgba(99, 102, 241, 0.2);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
+}
+
+.avatar-card {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: translateX(100%);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    padding: 2rem;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    cursor: default;
+}
+
+.avatar-card.active {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.avatar-card.prev {
+    transform: translateX(-100%);
+}
+
+.avatar-card.next {
+    transform: translateX(100%);
+}
+
+.avatar-image {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+.avatar-name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.avatar-desc {
+    font-size: 1rem;
+    color: #e5e7eb;
+    text-align: center;
+    line-height: 1.4;
+    max-width: 300px;
+    font-weight: 400;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+}
+
+.avatar-navigation {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.nav-btn {
+    background: rgba(99, 102, 241, 0.2);
+    border: 1px solid rgba(99, 102, 241, 0.4);
+    border-radius: 50%;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #6366f1;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.nav-btn:hover {
+    background: rgba(99, 102, 241, 0.3);
+    border-color: #6366f1;
+    transform: scale(1.1);
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+
+.nav-btn:active {
+    transform: scale(0.95);
+}
+
+.avatar-carousel {
+    position: relative;
+    height: 200px;
+    overflow: hidden;
+}
+
+.avatar-card {
+    opacity: 0;
+    transform: translateX(20px);
+    transition: all 0.5s ease;
+    position: absolute;
+    width: 100%;
+    top: 0;
+    left: 0;
+}
+
+.avatar-card.active {
+    opacity: 1;
+    transform: translateX(0);
+    position: relative;
+}
+
+.avatar-name {
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.25rem;
+}
+
+.avatar-desc {
+    font-size: 0.9rem;
+    color: #a1a1aa;
+}
+
+
+
+
+/* Subject Grid */
+.subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.subject-card {
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.subject-card:hover {
+    background: rgba(99, 102, 241, 0.2);
+    border-color: #6366f1;
+    transform: translateY(-5px);
+}
+
+.subject-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.subject-name {
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+.subject-benefit {
+    font-size: 0.9rem;
+    color: #a1a1aa;
+}
+
+/* Selling Cards */
+.selling-card {
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    height: 100%;
+    transition: all 0.3s ease;
+}
+
+.selling-card:hover {
+    background: rgba(99, 102, 241, 0.2);
+    border-color: #6366f1;
+    transform: translateY(-5px);
+}
+
+.selling-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.selling-card h5 {
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.selling-card p {
+    color: #a1a1aa;
+    margin: 0;
+}
+
+/* Roadmap */
+.roadmap-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.roadmap-step {
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    min-width: 150px;
+    transition: all 0.3s ease;
+}
+
+.roadmap-step:hover {
+    background: rgba(99, 102, 241, 0.2);
+    border-color: #6366f1;
+    transform: translateY(-5px);
+}
+
+.step-number {
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    color: white;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin: 0 auto 1rem;
+}
+
+.roadmap-step h5 {
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+.roadmap-step p {
+    color: #a1a1aa;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.roadmap-arrow {
+    font-size: 1.5rem;
+    color: #6366f1;
+    font-weight: bold;
+}
+
+/* Plan Cards */
+.plan-card {
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 15px;
+    padding: 2rem;
+    height: 100%;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.plan-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+}
+
+.plan-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.plan-card h5 {
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.plan-card p {
+    color: #a1a1aa;
+    margin-bottom: 1.5rem;
+}
+
+.plan-features {
+    list-style: none;
+    padding: 0;
+    text-align: left;
+}
+
+.plan-features li {
+    color: #a1a1aa;
+    margin-bottom: 0.5rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.plan-features li:before {
+    content: "✓";
+    color: #10b981;
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+}
+
+/* Transparency Cards */
+.transparency-card {
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 15px;
+    padding: 2rem;
+    height: 100%;
+}
+
+.transparency-card h5 {
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.transparency-card ul {
+    color: #a1a1aa;
+    padding-left: 1.5rem;
+}
+
+.transparency-card li {
+    margin-bottom: 0.5rem;
+}
+
+/* Why Cards */
+.why-card {
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    height: 100%;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.why-card:hover {
+    background: rgba(99, 102, 241, 0.2);
+    border-color: #6366f1;
+    transform: translateY(-5px);
+}
+
+.why-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.why-card h5 {
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.why-card p {
+    color: #a1a1aa;
+    margin: 0;
+    flex-grow: 1;
+}
+
+.why-card .btn {
+    margin-top: auto;
+}
+
+.hover-effect {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.8);
+    padding: 1rem;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+}
+
+.why-card:hover .hover-effect {
+    transform: translateY(0);
+}
+
+.progress-bar {
+    background: rgba(255, 255, 255, 0.2);
+    height: 4px;
+    border-radius: 2px;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+}
+
+.progress-fill {
+    background: linear-gradient(90deg, #10b981, #34d399);
+    height: 100%;
+    transition: width 0.3s ease;
+}
+
+/* Gamification Cards */
+.gamification-card {
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.gamification-card:hover {
+    background: rgba(99, 102, 241, 0.2);
+    border-color: #6366f1;
+    transform: translateY(-5px);
+}
+
+.gamification-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.gamification-card h6 {
+    color: #fff;
+    margin-bottom: 0.5rem;
+}
+
+.gamification-card p {
+    color: #a1a1aa;
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+/* Analytics Cards */
+.analytics-card {
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 15px;
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+}
+
+.analytics-card:hover {
+    background: rgba(99, 102, 241, 0.2);
+    border-color: #6366f1;
+    transform: translateY(-5px);
+}
+
+.analytics-icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.analytics-card h5 {
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.analytics-card p {
+    color: #a1a1aa;
+    margin: 0;
+}
+
+.analytics-details {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: rgba(0, 0, 0, 0.9);
+    padding: 1.5rem;
+    border-radius: 0 0 15px 15px;
+    transform: translateY(-100%);
+    opacity: 0;
+    transition: all 0.3s ease;
+    z-index: 10;
+}
+
+.analytics-card:hover .analytics-details {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.analytics-details h6 {
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.analytics-details ol {
+    color: #a1a1aa;
+    padding-left: 1.5rem;
+}
+
+.analytics-details li {
+    margin-bottom: 0.5rem;
+}
+
+/* Final CTA */
+.final-cta {
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 20px;
+    padding: 3rem;
+    margin: 2rem 0;
+}
+
+.final-cta h2 {
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.final-cta .lead {
+    color: #a1a1aa;
+}
+
+.cta-benefits {
+    margin-top: 2rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .hero-visual {
+        margin-top: 2rem;
+    }
+    
+    
+    .roadmap-container {
+        flex-direction: column;
+    }
+    
+    .roadmap-arrow {
+        transform: rotate(90deg);
+    }
+    
+    .subjects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.float-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Modal Styles */
+.modal-content {
+    background: #1a1a1a;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 15px;
+}
+
+.modal-header {
+    border-bottom: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.modal-title {
+    color: #fff;
+}
+
+.modal-body {
+    color: #a1a1aa;
+}
+
+.form-control,
+.form-select {
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    color: #fff;
+}
+
+.form-control:focus,
+.form-select:focus {
+    background: rgba(99, 102, 241, 0.2);
+    border-color: #6366f1;
+    color: #fff;
+    box-shadow: 0 0 0 0.2rem rgba(99, 102, 241, 0.25);
+}
+
+.form-label {
+    color: #fff;
+}
+
+.btn-close {
+    filter: invert(1);
+}
+
+/* Progress Indicator */
+.progress-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    opacity: 0.5;
+    transition: all 0.3s ease;
+}
+
+.progress-step.active {
+    opacity: 1;
+}
+
+.step-number {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: rgba(99, 102, 241, 0.2);
+    border: 2px solid rgba(99, 102, 241, 0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    color: #a1a1aa;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.progress-step.active .step-number {
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    border-color: #6366f1;
+    color: #fff;
+}
+
+.step-label {
+    font-size: 0.9rem;
+    color: #a1a1aa;
+    font-weight: 500;
+}
+
+.progress-step.active .step-label {
+    color: #fff;
+}
+
+.progress-line {
+    width: 60px;
+    height: 2px;
+    background: rgba(99, 102, 241, 0.3);
+    border-radius: 1px;
+}
+
+/* Form Pages */
+.form-page {
+    min-height: 300px;
+}
+
+.form-page h6 {
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+/* Phone Input Formatting */
+#parentPhone {
+    font-family: 'Courier New', monospace;
+    letter-spacing: 0.5px;
+}
+
+/* Interests Tags */
+.interests-container {
+    position: relative;
+}
+
+.interests-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+    min-height: 2rem;
+}
+
+.interest-tag {
+    background: rgba(99, 102, 241, 0.2);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 15px;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.9rem;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.interest-tag:hover {
+    background: rgba(99, 102, 241, 0.3);
+    border-color: #6366f1;
+}
+
+.interest-tag .remove-tag {
+    background: none;
+    border: none;
+    color: #a1a1aa;
+    cursor: pointer;
+    padding: 0;
+    font-size: 0.8rem;
+    transition: color 0.3s ease;
+}
+
+.interest-tag .remove-tag:hover {
+    color: #ef4444;
+}
+
+/* Attitude Scale */
+.attitude-scale {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-top: 1rem;
+}
+
+.scale-option {
+    display: flex;
+    align-items: center;
+    padding: 0.75rem;
+    background: rgba(99, 102, 241, 0.05);
+    border: 1px solid rgba(99, 102, 241, 0.1);
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.scale-option:hover {
+    background: rgba(99, 102, 241, 0.1);
+    border-color: rgba(99, 102, 241, 0.3);
+}
+
+.scale-option input[type="radio"]:checked + label {
+    color: #6366f1;
+}
+
+.scale-option input[type="radio"]:checked ~ .scale-option {
+    background: rgba(99, 102, 241, 0.2);
+    border-color: #6366f1;
+}
+
+.scale-number {
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    color: white;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 1rem;
+    flex-shrink: 0;
+}
+
+.scale-text {
+    color: #fff;
+    font-weight: 500;
+}
+
+.scale-option input[type="radio"] {
+    margin-right: 1rem;
+}
+
+.scale-option label {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    cursor: pointer;
+    flex-grow: 1;
+}
+
+/* Form Microcopy */
+.form-microcopy {
+    text-align: center;
+    margin-top: 1rem;
+}
+
+.form-microcopy small {
+    color: #6b7280;
+    font-size: 0.8rem;
+}
+
+/* Validation Styles */
+.form-control.is-invalid,
+.form-select.is-invalid {
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.1);
+}
+
+.form-control.is-valid,
+.form-select.is-valid {
+    border-color: #10b981;
+    background: rgba(16, 185, 129, 0.1);
+}
+
+.invalid-feedback {
+    display: none;
+    color: #ef4444;
+    font-size: 0.875rem;
+    margin-top: 0.25rem;
+}
+
+.form-control.is-invalid ~ .invalid-feedback,
+.form-select.is-invalid ~ .invalid-feedback {
+    display: block;
+}
+
+/* Button States */
+.btn-primary:disabled {
+    background: rgba(99, 102, 241, 0.3);
+    border-color: rgba(99, 102, 241, 0.3);
+    cursor: not-allowed;
+}
+
+/* Skip Button */
+.btn-outline-secondary {
+    color: #a1a1aa;
+    border-color: rgba(161, 161, 170, 0.3);
+    background: transparent;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-secondary:hover {
+    color: #fff;
+    background: rgba(161, 161, 170, 0.1);
+    border-color: rgba(161, 161, 170, 0.5);
+}
+
+.btn-outline-secondary:focus {
+    box-shadow: 0 0 0 0.2rem rgba(161, 161, 170, 0.25);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .progress-indicator {
+        gap: 0.5rem;
+    }
+    
+    .progress-line {
+        width: 40px;
+    }
+    
+    .attitude-scale {
+        gap: 0.5rem;
+    }
+    
+    .scale-option {
+        padding: 0.5rem;
+    }
+    
+    .scale-number {
+        width: 25px;
+        height: 25px;
+        font-size: 0.8rem;
+        margin-right: 0.75rem;
+    }
+    
+    .scale-text {
+        font-size: 0.9rem;
+    }
+}
+</style>
+
+<script>
+// Subject data
+const subjects = {
+    history: {
+        title: 'История',
+        content: `
+            <h6>Что будет в курсе:</h6>
+            <ul>
+                <li>Древний мир и цивилизации</li>
+                <li>Средние века и рыцари</li>
+                <li>Эпоха Возрождения</li>
+                <li>Новое время и революции</li>
+            </ul>
+            <h6>Формат уроков:</h6>
+            <p>Интерактивные микоуроки с ИИ-аватарами исторических личностей</p>
+            <h6>Рекомендуемый возраст:</h6>
+            <p>7-17 лет (1-11 класс)</p>
+        `
+    },
+    math: {
+        title: 'Математика',
+        content: `
+            <h6>Что будет в курсе:</h6>
+            <ul>
+                <li>Арифметика и алгебра</li>
+                <li>Геометрия и пространственное мышление</li>
+                <li>Логика и решение задач</li>
+                <li>Статистика и вероятность</li>
+            </ul>
+            <h6>Формат уроков:</h6>
+            <p>Практические задания с пошаговым решением</p>
+            <h6>Рекомендуемый возраст:</h6>
+            <p>7-17 лет (1-11 класс)</p>
+        `
+    },
+    physics: {
+        title: 'Физика',
+        content: `
+            <h6>Что будет в курсе:</h6>
+            <ul>
+                <li>Механика и движение</li>
+                <li>Термодинамика и тепло</li>
+                <li>Электричество и магнетизм</li>
+                <li>Оптика и волны</li>
+            </ul>
+            <h6>Формат уроков:</h6>
+            <p>Виртуальные эксперименты и симуляции</p>
+            <h6>Рекомендуемый возраст:</h6>
+            <p>12-17 лет (7-11 класс)</p>
+        `
+    },
+    chemistry: {
+        title: 'Химия',
+        content: `
+            <h6>Что будет в курсе:</h6>
+            <ul>
+                <li>Атомы и молекулы</li>
+                <li>Химические реакции</li>
+                <li>Периодическая таблица</li>
+                <li>Органическая химия</li>
+            </ul>
+            <h6>Формат уроков:</h6>
+            <p>Безопасные виртуальные эксперименты</p>
+            <h6>Рекомендуемый возраст:</h6>
+            <p>12-17 лет (7-11 класс)</p>
+        `
+    },
+    biology: {
+        title: 'Биология',
+        content: `
+            <h6>Что будет в курсе:</h6>
+            <ul>
+                <li>Клетка и организм</li>
+                <li>Эволюция и генетика</li>
+                <li>Экосистемы и экология</li>
+                <li>Анатомия и физиология</li>
+            </ul>
+            <h6>Формат уроков:</h6>
+            <p>Интерактивные 3D-модели и виртуальные лаборатории</p>
+            <h6>Рекомендуемый возраст:</h6>
+            <p>10-17 лет (5-11 класс)</p>
+        `
+    },
+    literature: {
+        title: 'Литература',
+        content: `
+            <h6>Что будет в курсе:</h6>
+            <ul>
+                <li>Классическая литература</li>
+                <li>Анализ текстов</li>
+                <li>Творческое письмо</li>
+                <li>Поэзия и проза</li>
+            </ul>
+            <h6>Формат уроков:</h6>
+            <p>Обсуждения с ИИ-наставниками и творческие задания</p>
+            <h6>Рекомендуемый возраст:</h6>
+            <p>7-17 лет (1-11 класс)</p>
+        `
+    }
+};
+
+// Functions
+function openOnboardingModal() {
+    const modal = new bootstrap.Modal(document.getElementById('onboardingModal'));
+    modal.show();
+}
+
+function scrollToTest() {
+    document.getElementById('test-section').scrollIntoView({ behavior: 'smooth' });
+}
+
+function scrollToSection(sectionId) {
+    document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+}
+
+function startPersonalityTest() {
+    // Open personality test modal or redirect to test page
+    alert('Тест личности будет запущен. В разработке...');
+    // TODO: Implement personality test modal or redirect
+}
+
+function showSubjectModal(subject) {
+    const subjectData = subjects[subject];
+    if (subjectData) {
+        document.getElementById('subjectModalTitle').textContent = subjectData.title;
+        document.getElementById('subjectModalBody').innerHTML = subjectData.content;
+        const modal = new bootstrap.Modal(document.getElementById('subjectModal'));
+        modal.show();
+    }
+}
+
+// Form state
+let currentPage = 1;
+let interests = [];
+
+// Phone formatting
+function formatPhoneNumber(input) {
+    let value = input.value.replace(/\D/g, '');
+    
+    // Replace 8 with 7
+    if (value.startsWith('8')) {
+        value = '7' + value.substring(1);
+    }
+    
+    // Add 7 if not present and not empty
+    if (value.length > 0 && !value.startsWith('7')) {
+        value = '7' + value;
+    }
+    
+    // Format: +7 (XXX) XXX-XX-XX
+    if (value.length === 0) {
+        input.value = '';
+        return;
+    }
+    
+    if (value.length === 1) {
+        input.value = '+7';
+        return;
+    }
+    
+    if (value.length <= 4) {
+        input.value = '+7 (' + value.substring(1);
+        return;
+    }
+    
+    if (value.length <= 7) {
+        input.value = '+7 (' + value.substring(1, 4) + ') ' + value.substring(4);
+        return;
+    }
+    
+    if (value.length <= 9) {
+        input.value = '+7 (' + value.substring(1, 4) + ') ' + value.substring(4, 7) + '-' + value.substring(7);
+        return;
+    }
+    
+    if (value.length <= 11) {
+        input.value = '+7 (' + value.substring(1, 4) + ') ' + value.substring(4, 7) + '-' + value.substring(7, 9) + '-' + value.substring(9);
+        return;
+    }
+    
+    // Limit to 11 digits
+    if (value.length > 11) {
+        value = value.substring(0, 11);
+        input.value = '+7 (' + value.substring(1, 4) + ') ' + value.substring(4, 7) + '-' + value.substring(7, 9) + '-' + value.substring(9, 11);
+    }
+}
+
+// Email validation
+function validateEmail(email) {
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    const domainRegex = /\.(ru|com|org|net|edu|gov)$/i;
+    return emailRegex.test(email) && domainRegex.test(email);
+}
+
+// Phone validation
+function validatePhone(phone) {
+    const phoneRegex = /^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/;
+    return phoneRegex.test(phone);
+}
+
+// Class validation
+function validateClass(classValue) {
+    const classNum = parseInt(classValue);
+    return classNum >= 5 && classNum <= 11;
+}
+
+// Add interest tag
+function addInterestTag(interest) {
+    if (interest.trim() && !interests.includes(interest.trim())) {
+        interests.push(interest.trim());
+        updateInterestsDisplay();
+    }
+}
+
+// Remove interest tag
+function removeInterestTag(interest) {
+    interests = interests.filter(i => i !== interest);
+    updateInterestsDisplay();
+}
+
+// Update interests display
+function updateInterestsDisplay() {
+    const container = document.getElementById('interestsTags');
+    container.innerHTML = interests.map(interest => `
+        <div class="interest-tag">
+            <span>${interest}</span>
+            <button type="button" class="remove-tag" onclick="removeInterestTag('${interest}')">×</button>
+        </div>
+    `).join('');
+}
+
+// Next page function
+function nextPage() {
+    if (currentPage === 1) {
+        // Validate parent form
+        const parentName = document.getElementById('parentName');
+        const parentPhone = document.getElementById('parentPhone');
+        const parentEmail = document.getElementById('parentEmail');
+        
+        let isValid = true;
+        
+        // Validate name
+        if (!parentName.value.trim()) {
+            parentName.classList.add('is-invalid');
+            isValid = false;
+        } else {
+            parentName.classList.remove('is-invalid');
+            parentName.classList.add('is-valid');
+        }
+        
+        // Validate phone
+        if (!validatePhone(parentPhone.value)) {
+            parentPhone.classList.add('is-invalid');
+            isValid = false;
+        } else {
+            parentPhone.classList.remove('is-invalid');
+            parentPhone.classList.add('is-valid');
+        }
+        
+        // Validate email
+        if (!validateEmail(parentEmail.value)) {
+            parentEmail.classList.add('is-invalid');
+            isValid = false;
+        } else {
+            parentEmail.classList.remove('is-invalid');
+            parentEmail.classList.add('is-valid');
+        }
+        
+        if (isValid) {
+            // Move to page 2
+            document.getElementById('page1').style.display = 'none';
+            document.getElementById('page2').style.display = 'block';
+            document.getElementById('nextButton').style.display = 'none';
+            document.getElementById('submitButton').style.display = 'inline-block';
+            document.getElementById('skipButton').style.display = 'inline-block';
+            
+            // Update progress indicator
+            document.querySelector('[data-step="1"]').classList.remove('active');
+            document.querySelector('[data-step="2"]').classList.add('active');
+            
+            currentPage = 2;
+        }
+    }
+}
+
+// Skip onboarding function
+function skipOnboarding() {
+    // Close onboarding modal
+    const onboardingModal = bootstrap.Modal.getInstance(document.getElementById('onboardingModal'));
+    onboardingModal.hide();
+    
+    // Show success modal with skip message
+    const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+    successModal.show();
+    
+    // Reset form
+    resetForm();
+}
+
+// Submit form
+function submitOnboarding() {
+    // Validate child form
+    const childName = document.getElementById('childName');
+    const childClass = document.getElementById('childClass');
+    const learningAttitude = document.querySelector('input[name="learningAttitude"]:checked');
+    
+    let isValid = true;
+    
+    // Validate child name
+    if (!childName.value.trim()) {
+        childName.classList.add('is-invalid');
+        isValid = false;
+    } else {
+        childName.classList.remove('is-invalid');
+        childName.classList.add('is-valid');
+    }
+    
+    // Validate class
+    if (!validateClass(childClass.value)) {
+        childClass.classList.add('is-invalid');
+        isValid = false;
+    } else {
+        childClass.classList.remove('is-invalid');
+        childClass.classList.add('is-valid');
+    }
+    
+    // Validate subjects selection
+    const selectedSubjects = document.querySelectorAll('input[name="subjects"]:checked');
+    if (selectedSubjects.length === 0) {
+        document.querySelector('.subjects-selection').classList.add('is-invalid');
+        isValid = false;
+    } else {
+        document.querySelector('.subjects-selection').classList.remove('is-invalid');
+    }
+    
+    // Validate learning attitude
+    if (!learningAttitude) {
+        document.querySelector('.attitude-scale').classList.add('is-invalid');
+        isValid = false;
+    } else {
+        document.querySelector('.attitude-scale').classList.remove('is-invalid');
+    }
+    
+    if (!isValid) {
+        return;
+    }
+    
+    // Get selected subjects
+    const selectedSubjects = Array.from(document.querySelectorAll('input[name="subjects"]:checked')).map(cb => cb.value);
+    
+    // Get form data
+    const formData = {
+        parentName: document.getElementById('parentName').value,
+        parentPhone: document.getElementById('parentPhone').value,
+        parentEmail: document.getElementById('parentEmail').value,
+        childName: document.getElementById('childName').value,
+        childClass: document.getElementById('childClass').value,
+        subjects: selectedSubjects,
+        interests: interests,
+        learningAttitude: learningAttitude.value
+    };
+    
+    // Update button state
+    const submitBtn = document.getElementById('submitButton');
+    submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Отправляем...';
+    submitBtn.disabled = true;
+    
+    // Submit to API
+    fetch('/api/leads', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Close onboarding modal
+            const onboardingModal = bootstrap.Modal.getInstance(document.getElementById('onboardingModal'));
+            onboardingModal.hide();
+            
+            // Show success modal
+            const successModal = new bootstrap.Modal(document.getElementById('successModal'));
+            successModal.show();
+            
+            // Reset form
+            resetForm();
+        } else {
+            alert('Ошибка: ' + data.message);
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert('Произошла ошибка при отправке формы');
+    })
+    .finally(() => {
+        // Reset button state
+        submitBtn.innerHTML = 'Получить персональное предложение';
+        submitBtn.disabled = false;
+    });
+}
+
+// Reset form
+function resetForm() {
+    // Reset to page 1
+    currentPage = 1;
+    document.getElementById('page1').style.display = 'block';
+    document.getElementById('page2').style.display = 'none';
+    document.getElementById('nextButton').style.display = 'inline-block';
+    document.getElementById('submitButton').style.display = 'none';
+    document.getElementById('skipButton').style.display = 'none';
+    
+    // Update progress indicator
+    document.querySelector('[data-step="1"]').classList.add('active');
+    document.querySelector('[data-step="2"]').classList.remove('active');
+    
+    // Clear all form fields
+    document.getElementById('parentForm').reset();
+    document.getElementById('childForm').reset();
+    
+    // Clear interests
+    interests = [];
+    updateInterestsDisplay();
+    
+    // Remove validation classes
+    document.querySelectorAll('.is-valid, .is-invalid').forEach(el => {
+        el.classList.remove('is-valid', 'is-invalid');
+    });
+}
+
+// Initialize form
+document.addEventListener('DOMContentLoaded', function() {
+    // Phone input formatting
+    const phoneInput = document.getElementById('parentPhone');
+    if (phoneInput) {
+        phoneInput.addEventListener('input', function(e) {
+            // Allow backspace and delete
+            if (e.inputType === 'deleteContentBackward' || e.inputType === 'deleteContentForward') {
+                return;
+            }
+            formatPhoneNumber(this);
+        });
+        
+        phoneInput.addEventListener('keydown', function(e) {
+            // Allow backspace, delete, arrow keys, tab
+            if ([8, 9, 27, 46, 37, 38, 39, 40].indexOf(e.keyCode) !== -1 ||
+                (e.keyCode === 65 && e.ctrlKey === true) || // Ctrl+A
+                (e.keyCode >= 35 && e.keyCode <= 40)) { // End, Home, Arrow keys
+                return;
+            }
+            // Ensure that it is a number and stop the keypress
+            if ((e.shiftKey || (e.keyCode < 48 || e.keyCode > 57)) && (e.keyCode < 96 || e.keyCode > 105)) {
+                e.preventDefault();
+            }
+        });
+        
+        phoneInput.addEventListener('blur', function() {
+            if (this.value && !validatePhone(this.value)) {
+                this.classList.add('is-invalid');
+            } else {
+                this.classList.remove('is-invalid');
+            }
+        });
+    }
+    
+    // Email validation
+    const emailInput = document.getElementById('parentEmail');
+    if (emailInput) {
+        emailInput.addEventListener('blur', function() {
+            if (this.value && !validateEmail(this.value)) {
+                this.classList.add('is-invalid');
+            } else {
+                this.classList.remove('is-invalid');
+            }
+        });
+    }
+    
+    // Interests input
+    const interestsInput = document.getElementById('interestsInput');
+    if (interestsInput) {
+        interestsInput.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                addInterestTag(this.value);
+                this.value = '';
+            }
+        });
+    }
+    
+    // Class validation
+    const classSelect = document.getElementById('childClass');
+    if (classSelect) {
+        classSelect.addEventListener('change', function() {
+            if (this.value && !validateClass(this.value)) {
+                this.classList.add('is-invalid');
+            } else {
+                this.classList.remove('is-invalid');
+            }
+        });
+    }
+    
+    // Learning attitude validation
+    const attitudeInputs = document.querySelectorAll('input[name="learningAttitude"]');
+    attitudeInputs.forEach(input => {
+        input.addEventListener('change', function() {
+            document.querySelector('.attitude-scale').classList.remove('is-invalid');
+        });
+    });
+});
+
+function startTest() {
+    // Redirect to test page
+    window.location.href = '/learn';
+}
+
+function viewCourses() {
+    // Redirect to courses page or scroll to courses section
+    window.location.href = '/learn';
+}
+
+// Teacher video functions
+function playTeacherVideo(teacher) {
+    // Placeholder for video functionality
+    // In a real implementation, this would open a modal with a 15-second video
+    alert(`Воспроизводится приветствие от ${teacher}. В реальной версии здесь будет 15-секундное видео-приветствие.`);
+    
+    // Example implementation:
+    // const videoModal = new bootstrap.Modal(document.getElementById('teacherVideoModal'));
+    // document.getElementById('teacherVideo').src = `/static/videos/${teacher}_greeting.mp4`;
+    // videoModal.show();
+}
+
+// Teacher carousel data
+const teachers = [
+    {
+        name: 'Альберт Эйнштейн',
+        description: 'Гений физики, открывающий законы Вселенной',
+        id: 'einstein'
+    },
+    {
+        name: 'Дмитрий Менделеев',
+        description: 'Создатель периодической системы, мастер химии',
+        id: 'mendeleev'
+    },
+    {
+        name: 'Михаил Ломоносов',
+        description: 'Гений химии и физики, вдохновляющий на открытия',
+        id: 'lomonosov'
+    },
+    {
+        name: 'Адам Смит',
+        description: 'Отец экономики, учитель рыночных законов',
+        id: 'smith'
+    },
+    {
+        name: 'Чарльз Дарвин',
+        description: 'Исследователь природы, открывающий тайны эволюции',
+        id: 'darwin'
+    }
+];
+
+let currentTeacherIndex = 0;
+let currentTeacher = teachers[0].id;
+
+// Ensure DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM loaded, initializing teacher carousel');
+    console.log('Teachers array:', teachers);
+    console.log('Current teacher index:', currentTeacherIndex);
+    console.log('Current teacher:', currentTeacher);
+    
+    // Add event listeners to navigation buttons
+    const prevBtn = document.querySelector('.prev-btn');
+    const nextBtn = document.querySelector('.next-btn');
+    
+    if (prevBtn) {
+        console.log('Found prev button, adding event listener');
+        prevBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            console.log('Prev button clicked');
+            changeTeacher(-1);
+        });
+    } else {
+        console.error('Prev button not found');
+    }
+    
+    if (nextBtn) {
+        console.log('Found next button, adding event listener');
+        nextBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            console.log('Next button clicked');
+            changeTeacher(1);
+        });
+    } else {
+        console.error('Next button not found');
+    }
+});
+
+function changeTeacher(direction) {
+    console.log('changeTeacher called with direction:', direction);
+    console.log('Current index:', currentTeacherIndex);
+    
+    currentTeacherIndex += direction;
+    
+    // Loop around
+    if (currentTeacherIndex >= teachers.length) {
+        currentTeacherIndex = 0;
+    } else if (currentTeacherIndex < 0) {
+        currentTeacherIndex = teachers.length - 1;
+    }
+    
+    console.log('New index:', currentTeacherIndex);
+    
+    const teacher = teachers[currentTeacherIndex];
+    currentTeacher = teacher.id;
+    
+    console.log('Selected teacher:', teacher);
+    
+    // Update display
+    const nameElement = document.getElementById('teacherName');
+    const descElement = document.getElementById('teacherDescription');
+    const placeholder = document.querySelector('.teacher-photo-placeholder');
+    
+    if (nameElement) {
+        nameElement.textContent = teacher.name;
+        console.log('Updated name to:', teacher.name);
+    } else {
+        console.error('teacherName element not found');
+    }
+    
+    if (descElement) {
+        descElement.textContent = teacher.description;
+        console.log('Updated description to:', teacher.description);
+    } else {
+        console.error('teacherDescription element not found');
+    }
+    
+    if (placeholder) {
+        placeholder.innerHTML = `Фото ${teacher.name}<br><small>Нажмите для разговора с аватаром</small>`;
+        console.log('Updated placeholder text');
+    } else {
+        console.error('teacher-photo-placeholder element not found');
+    }
+    
+    // Add animation
+    const card = document.getElementById('teacherCard');
+    if (card) {
+        card.style.animation = 'none';
+        setTimeout(() => {
+            card.style.animation = 'fadeIn 0.5s ease-in-out';
+        }, 10);
+    }
+}
+
+
+function goToDashboard() {
+    // Redirect to dashboard
+    window.location.href = '/learn';
+}
+
+function startSubject() {
+    // Redirect to subject page
+    window.location.href = '/learn';
+}
+
+function showHoverEffect(card) {
+    const hoverEffect = card.querySelector('.hover-effect');
+    if (hoverEffect) {
+        hoverEffect.style.transform = 'translateY(0)';
+    }
+}
+
+function hideHoverEffect(card) {
+    const hoverEffect = card.querySelector('.hover-effect');
+    if (hoverEffect) {
+        hoverEffect.style.transform = 'translateY(100%)';
+    }
+}
+
+function showAnalyticsDetails(type) {
+    const details = document.getElementById(type + '-details');
+    if (details) {
+        details.style.display = details.style.display === 'block' ? 'none' : 'block';
+    }
+}
+
+// Avatar carousel animation
+let currentAvatarIndex = 0;
+const avatarCards = document.querySelectorAll('.avatar-card');
+
+function changeAvatar(direction) {
+    const currentCard = avatarCards[currentAvatarIndex];
+    const nextIndex = currentAvatarIndex + direction;
+    
+    let newIndex;
+    if (nextIndex >= avatarCards.length) {
+        newIndex = 0;
+    } else if (nextIndex < 0) {
+        newIndex = avatarCards.length - 1;
+    } else {
+        newIndex = nextIndex;
+    }
+    
+    const nextCard = avatarCards[newIndex];
+    
+    // Добавляем классы для анимации
+    if (direction > 0) {
+        currentCard.classList.add('prev');
+        nextCard.classList.add('next');
+    } else {
+        currentCard.classList.add('next');
+        nextCard.classList.add('prev');
+    }
+    
+    // Убираем активный класс
+    currentCard.classList.remove('active');
+    
+    // Обновляем индекс
+    currentAvatarIndex = newIndex;
+    
+    // Запускаем анимацию
+    setTimeout(() => {
+        nextCard.classList.remove('prev', 'next');
+        nextCard.classList.add('active');
+        currentCard.classList.remove('prev', 'next');
+    }, 50);
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+    // Auto-rotate avatars every 5 seconds
+    setInterval(() => {
+        changeAvatar(1);
+    }, 5000);
+    
+    // Add click handlers for avatar cards
+    avatarCards.forEach((card, index) => {
+        card.addEventListener('click', () => {
+            avatarCards.forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+            currentAvatarIndex = index;
+        });
+    });
+});
+</script>
+{% endblock %}

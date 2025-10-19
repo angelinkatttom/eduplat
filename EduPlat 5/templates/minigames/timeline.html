@@ -1,0 +1,562 @@
+{% extends "base.html" %}
+
+{% block title %}{{ game.name }} - Виртуозо{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-gradient-info text-white">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="mb-0">
+                                <i class="{{ game.icon }} me-3"></i>
+                                {{ game.name }}
+                            </h1>
+                            <p class="h6 mt-2 mb-0 opacity-8">{{ game.description }}</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            {% if best_score > 0 %}
+                            <div class="text-white-50">
+                                <small>Лучший результат: {{ best_score }}</small>
+                            </div>
+                            {% endif %}
+                            <a href="{{ url_for('lesson_minigames', class_num=class_num, lesson_id=lesson_id) }}" 
+                               class="btn btn-light">
+                                <i class="fas fa-arrow-left me-2"></i>
+                                Назад
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Interface -->
+    <div id="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card">
+                    <div class="card-body text-center py-5">
+                        <i class="fas fa-clock fa-4x text-info mb-4"></i>
+                        <h3>Расставь события по порядку</h3>
+                        <p class="text-muted mb-4">
+                            Перетаскивай события на ленту времени в правильном хронологическом порядке.<br>
+                            События: {{ game.data.events|length }} | Время: {{ game.estimated_time }}
+                        </p>
+                        <button class="btn btn-info btn-lg" onclick="startGame()">
+                            <i class="fas fa-play me-2"></i>
+                            Начать игру
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="row" style="display: none;">
+            <div class="col-12">
+                <!-- Game Info -->
+                <div class="card mb-3">
+                    <div class="card-body p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="text-muted">
+                                <i class="fas fa-puzzle-piece me-1"></i>
+                                Расставь события в хронологическом порядке
+                            </span>
+                            <div class="text-end">
+                                <div id="timer" class="text-primary fw-bold">
+                                    <i class="fas fa-clock me-1"></i>
+                                    <span id="time-display">0:00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timeline Container -->
+                <div class="card">
+                    <div class="card-body">
+                        <!-- Events Pool -->
+                        <div class="mb-4">
+                            <h5 class="mb-3">
+                                <i class="fas fa-list me-2"></i>
+                                События для расстановки:
+                            </h5>
+                            <div id="events-pool" class="row">
+                                <!-- Events will be populated here -->
+                            </div>
+                        </div>
+
+                        <!-- Timeline -->
+                        <div class="mb-4">
+                            <h5 class="mb-3">
+                                <i class="fas fa-clock me-2"></i>
+                                Лента времени:
+                            </h5>
+                            <div id="timeline" class="timeline-container">
+                                <div class="timeline-line"></div>
+                                <div id="timeline-slots" class="timeline-slots">
+                                    <!-- Timeline slots will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Controls -->
+                        <div class="text-center">
+                            <button id="check-btn" class="btn btn-primary btn-lg" onclick="checkAnswer()" disabled>
+                                <i class="fas fa-check me-2"></i>
+                                Проверить ответ
+                            </button>
+                            <button id="reset-btn" class="btn btn-outline-secondary ms-2" onclick="resetGame()">
+                                <i class="fas fa-undo me-2"></i>
+                                Сбросить
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="row" style="display: none;">
+            <div class="col-lg-8 mx-auto">
+                <div class="card">
+                    <div class="card-body text-center py-5">
+                        <div id="result-icon" class="mb-4"></div>
+                        <h3 id="result-title" class="mb-3"></h3>
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <h4 id="final-score" class="text-success">0</h4>
+                                <p class="text-muted mb-0">Правильных позиций</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h4 id="final-percentage" class="text-primary">0%</h4>
+                                <p class="text-muted mb-0">Точность</p>
+                            </div>
+                            <div class="col-md-4">
+                                <h4 id="final-time" class="text-info">0:00</h4>
+                                <p class="text-muted mb-0">Время</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-center gap-3">
+                            <button class="btn btn-info" onclick="restartGame()">
+                                <i class="fas fa-redo me-2"></i>
+                                Играть снова
+                            </button>
+                            <a href="{{ url_for('lesson_minigames', class_num=class_num, lesson_id=lesson_id) }}" 
+                               class="btn btn-primary">
+                                <i class="fas fa-gamepad me-2"></i>
+                                Другие игры
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const gameData = {{ game.data|tojson }};
+let startTime = null;
+let timerInterval = null;
+let shuffledEvents = [];
+let timelineOrder = [];
+
+function startGame() {
+    document.getElementById('start-screen').style.display = 'none';
+    document.getElementById('game-screen').style.display = 'block';
+    
+    startTime = Date.now();
+    startTimer();
+    initializeGame();
+}
+
+function startTimer() {
+    timerInterval = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        const minutes = Math.floor(elapsed / 60000);
+        const seconds = Math.floor((elapsed % 60000) / 1000);
+        document.getElementById('time-display').textContent = 
+            `${minutes}:${seconds.toString().padStart(2, '0')}`;
+    }, 1000);
+}
+
+function initializeGame() {
+    // Shuffle events
+    shuffledEvents = [...gameData.events].sort(() => Math.random() - 0.5);
+    timelineOrder = new Array(gameData.events.length).fill(null);
+    
+    // Create events pool
+    const eventsPool = document.getElementById('events-pool');
+    eventsPool.innerHTML = '';
+    
+    shuffledEvents.forEach((event, index) => {
+        const eventCard = createEventCard(event, index);
+        eventsPool.appendChild(eventCard);
+    });
+    
+    // Create timeline slots
+    const timelineSlots = document.getElementById('timeline-slots');
+    timelineSlots.innerHTML = '';
+    
+    for (let i = 0; i < gameData.events.length; i++) {
+        const slot = createTimelineSlot(i);
+        timelineSlots.appendChild(slot);
+    }
+    
+    enableDragAndDrop();
+}
+
+function createEventCard(event, index) {
+    const col = document.createElement('div');
+    col.className = 'col-md-6 mb-3';
+    
+    col.innerHTML = `
+        <div class="event-card card bg-light" draggable="true" data-event-id="${event.id}" data-index="${index}">
+            <div class="card-body p-3">
+                <h6 class="mb-1">${event.text}</h6>
+                <small class="text-muted d-none">Год: ${event.year}</small>
+            </div>
+        </div>
+    `;
+    
+    return col;
+}
+
+function createTimelineSlot(index) {
+    const slot = document.createElement('div');
+    slot.className = 'timeline-slot';
+    slot.dataset.slotIndex = index;
+    slot.innerHTML = `
+        <div class="slot-content">
+            <span class="slot-number">${index + 1}</span>
+            <div class="slot-placeholder">Перетащи сюда событие</div>
+        </div>
+    `;
+    
+    return slot;
+}
+
+function enableDragAndDrop() {
+    // Event cards drag
+    document.querySelectorAll('.event-card').forEach(card => {
+        card.addEventListener('dragstart', (e) => {
+            e.dataTransfer.setData('text/plain', card.dataset.eventId);
+            card.classList.add('dragging');
+        });
+        
+        card.addEventListener('dragend', (e) => {
+            card.classList.remove('dragging');
+        });
+    });
+    
+    // Timeline slots drop
+    document.querySelectorAll('.timeline-slot').forEach(slot => {
+        slot.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            slot.classList.add('drag-over');
+        });
+        
+        slot.addEventListener('dragleave', (e) => {
+            slot.classList.remove('drag-over');
+        });
+        
+        slot.addEventListener('drop', (e) => {
+            e.preventDefault();
+            slot.classList.remove('drag-over');
+            
+            const eventId = e.dataTransfer.getData('text/plain');
+            const eventCard = document.querySelector(`[data-event-id="${eventId}"]`);
+            const slotIndex = parseInt(slot.dataset.slotIndex);
+            
+            // Remove from previous position if any
+            const prevSlot = document.querySelector(`.timeline-slot [data-event-id="${eventId}"]`);
+            if (prevSlot) {
+                const prevSlotIndex = parseInt(prevSlot.closest('.timeline-slot').dataset.slotIndex);
+                timelineOrder[prevSlotIndex] = null;
+                prevSlot.remove();
+            }
+            
+            // Add to new position
+            timelineOrder[slotIndex] = parseInt(eventId);
+            
+            // Create new element in slot
+            const slotContent = slot.querySelector('.slot-content');
+            slotContent.innerHTML = `
+                <span class="slot-number">${slotIndex + 1}</span>
+                <div class="placed-event" data-event-id="${eventId}">
+                    <div class="event-text">${eventCard.querySelector('h6').textContent}</div>
+                    <button class="btn btn-sm btn-outline-danger remove-btn" onclick="removeFromTimeline(${slotIndex})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            `;
+            
+            // Hide from events pool
+            eventCard.style.display = 'none';
+            
+            updateCheckButton();
+        });
+    });
+}
+
+function removeFromTimeline(slotIndex) {
+    const eventId = timelineOrder[slotIndex];
+    if (eventId) {
+        // Clear timeline slot
+        timelineOrder[slotIndex] = null;
+        const slot = document.querySelector(`[data-slot-index="${slotIndex}"]`);
+        slot.querySelector('.slot-content').innerHTML = `
+            <span class="slot-number">${slotIndex + 1}</span>
+            <div class="slot-placeholder">Перетащи сюда событие</div>
+        `;
+        
+        // Show in events pool
+        const eventCard = document.querySelector(`[data-event-id="${eventId}"]`);
+        eventCard.style.display = 'block';
+        
+        updateCheckButton();
+    }
+}
+
+function updateCheckButton() {
+    const filledSlots = timelineOrder.filter(id => id !== null).length;
+    document.getElementById('check-btn').disabled = filledSlots !== gameData.events.length;
+}
+
+function checkAnswer() {
+    // Sort events by year to get correct order
+    const correctOrder = [...gameData.events].sort((a, b) => a.year - b.year);
+    
+    let score = 0;
+    for (let i = 0; i < timelineOrder.length; i++) {
+        if (timelineOrder[i] === correctOrder[i].id) {
+            score++;
+        }
+    }
+    
+    finishGame(score);
+}
+
+function resetGame() {
+    // Clear timeline
+    timelineOrder = new Array(gameData.events.length).fill(null);
+    
+    // Reset timeline slots
+    document.querySelectorAll('.timeline-slot').forEach((slot, index) => {
+        slot.querySelector('.slot-content').innerHTML = `
+            <span class="slot-number">${index + 1}</span>
+            <div class="slot-placeholder">Перетащи сюда событие</div>
+        `;
+    });
+    
+    // Show all event cards
+    document.querySelectorAll('.event-card').forEach(card => {
+        card.style.display = 'block';
+    });
+    
+    updateCheckButton();
+}
+
+function finishGame(score) {
+    clearInterval(timerInterval);
+    const endTime = Date.now();
+    const totalTime = Math.floor((endTime - startTime) / 1000);
+    
+    // Hide game screen, show results
+    document.getElementById('game-screen').style.display = 'none';
+    document.getElementById('results-screen').style.display = 'block';
+    
+    // Calculate results
+    const maxScore = gameData.events.length;
+    const percentage = Math.round((score / maxScore) * 100);
+    const minutes = Math.floor(totalTime / 60);
+    const seconds = totalTime % 60;
+    
+    // Update results
+    document.getElementById('final-score').textContent = score + '/' + maxScore;
+    document.getElementById('final-percentage').textContent = percentage + '%';
+    document.getElementById('final-time').textContent = 
+        `${minutes}:${seconds.toString().padStart(2, '0')}`;
+    
+    // Set result icon and title
+    const resultIcon = document.getElementById('result-icon');
+    const resultTitle = document.getElementById('result-title');
+    
+    if (percentage === 100) {
+        resultIcon.innerHTML = '<i class="fas fa-trophy fa-4x text-warning"></i>';
+        resultTitle.textContent = 'Идеальный порядок!';
+        resultTitle.className = 'mb-3 text-warning';
+    } else if (percentage >= 70) {
+        resultIcon.innerHTML = '<i class="fas fa-medal fa-4x text-success"></i>';
+        resultTitle.textContent = 'Отлично!';
+        resultTitle.className = 'mb-3 text-success';
+    } else if (percentage >= 50) {
+        resultIcon.innerHTML = '<i class="fas fa-thumbs-up fa-4x text-primary"></i>';
+        resultTitle.textContent = 'Хорошо!';
+        resultTitle.className = 'mb-3 text-primary';
+    } else {
+        resultIcon.innerHTML = '<i class="fas fa-redo fa-4x text-info"></i>';
+        resultTitle.textContent = 'Попробуй ещё раз!';
+        resultTitle.className = 'mb-3 text-info';
+    }
+    
+    // Save result
+    saveResult(score, maxScore, totalTime);
+}
+
+function restartGame() {
+    document.getElementById('results-screen').style.display = 'none';
+    document.getElementById('start-screen').style.display = 'block';
+}
+
+function saveResult(score, maxScore, timeInSeconds) {
+    fetch(`/minigame/{{ class_num }}/{{ lesson_id }}/timeline/submit`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            score: score,
+            max_score: maxScore,
+            time_taken: timeInSeconds
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            console.log('Result saved successfully');
+        }
+    })
+    .catch(error => {
+        console.error('Error saving result:', error);
+    });
+}
+</script>
+
+<style>
+.event-card {
+    cursor: grab;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.event-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.event-card.dragging {
+    opacity: 0.5;
+    transform: rotate(5deg);
+}
+
+.timeline-container {
+    position: relative;
+    min-height: 200px;
+    padding: 20px 0;
+}
+
+.timeline-line {
+    position: absolute;
+    top: 50%;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #17a2b8 0%, #007bff 100%);
+    transform: translateY(-50%);
+    border-radius: 2px;
+}
+
+.timeline-slots {
+    display: flex;
+    justify-content: space-between;
+    position: relative;
+    z-index: 1;
+}
+
+.timeline-slot {
+    flex: 1;
+    max-width: 200px;
+    margin: 0 10px;
+}
+
+.slot-content {
+    background: white;
+    border: 2px dashed #dee2e6;
+    border-radius: 8px;
+    padding: 15px;
+    text-align: center;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.timeline-slot.drag-over .slot-content {
+    border-color: #17a2b8;
+    background-color: #e7f7ff;
+}
+
+.slot-number {
+    display: inline-block;
+    width: 24px;
+    height: 24px;
+    background: #17a2b8;
+    color: white;
+    border-radius: 50%;
+    font-size: 12px;
+    line-height: 24px;
+    margin-bottom: 10px;
+}
+
+.slot-placeholder {
+    color: #6c757d;
+    font-size: 12px;
+    font-style: italic;
+}
+
+.placed-event {
+    color: #495057;
+}
+
+.event-text {
+    font-weight: 500;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.remove-btn {
+    font-size: 10px;
+    padding: 2px 6px;
+}
+
+@media (max-width: 768px) {
+    .timeline-slots {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    .timeline-line {
+        width: 4px;
+        height: 100%;
+        left: 50%;
+        top: 0;
+        transform: translateX(-50%);
+    }
+    
+    .timeline-slot {
+        max-width: none;
+        margin: 0;
+    }
+}
+</style>
+{% endblock %}

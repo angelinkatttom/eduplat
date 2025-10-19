@@ -1,0 +1,331 @@
+{% extends "base.html" %}
+
+{% block title %}Прогресс обучения{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Page Header -->
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+            <h1 class="display-5 fw-bold mb-3">
+                <i class="fas fa-chart-line text-primary me-3"></i>
+                Ваш прогресс
+            </h1>
+            <p class="lead">Отслеживайте свои достижения и успехи в обучении</p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Daily Streak Card -->
+            {% if daily_streak %}
+            <div class="row justify-content-center mb-4">
+                <div class="col-lg-8">
+                    <div class="card neon-border">
+                        <div class="card-body text-center">
+                            <h4 class="text-gradient mb-3">🔥 Дневная серия</h4>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="display-6 fw-bold text-warning mb-2">
+                                        {{ daily_streak.current_streak }}
+                                    </div>
+                                    <p class="text-muted mb-0">дней подряд</p>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="display-6 fw-bold text-info mb-2">
+                                        {{ daily_streak.longest_streak }}
+                                    </div>
+                                    <p class="text-muted mb-0">лучшая серия</p>
+                                </div>
+                            </div>
+                            <div class="mt-3">
+                                {% for i in range(min(daily_streak.current_streak, 7)) %}
+                                    <span class="badge bg-warning me-1">🔥</span>
+                                {% endfor %}
+                                {% if daily_streak.current_streak > 7 %}
+                                    <span class="badge bg-success ms-2">+{{ daily_streak.current_streak - 7 }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+            
+            <!-- User Stats Cards -->
+            <div class="row g-4 mb-5">
+                <!-- Level Card -->
+                <div class="col-md-4">
+                    <div class="card h-100 border-{{ level_info.color }}">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                {% if progress.level == 'Gold' %}
+                                    <i class="fas fa-trophy fa-3x text-warning"></i>
+                                {% elif progress.level == 'Silver' %}
+                                    <i class="fas fa-medal fa-3x text-info"></i>
+                                {% else %}
+                                    <i class="fas fa-award fa-3x text-{{ level_info.color }}"></i>
+                                {% endif %}
+                            </div>
+                            <h5 class="card-title">Текущий уровень</h5>
+                            <div class="display-6 fw-bold text-{{ level_info.color }} mb-2">
+                                {{ progress.level }}
+                            </div>
+                            <p class="text-muted mb-0">
+                                {{ progress.total_score }} очков
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Completed Topics Card -->
+                <div class="col-md-4">
+                    <div class="card h-100 border-success">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="fas fa-check-circle fa-3x text-success"></i>
+                            </div>
+                            <h5 class="card-title">Пройдено тем</h5>
+                            <div class="display-6 fw-bold text-success mb-2">
+                                {{ completed_topics }}
+                            </div>
+                            <p class="text-muted mb-0">
+                                из {{ total_topics }} доступных
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quiz Results Card -->
+                <div class="col-md-4">
+                    <div class="card h-100 border-info">
+                        <div class="card-body text-center">
+                            <div class="mb-3">
+                                <i class="fas fa-question-circle fa-3x text-info"></i>
+                            </div>
+                            <h5 class="card-title">Квизов пройдено</h5>
+                            <div class="display-6 fw-bold text-info mb-2">
+                                {{ quiz_results|length }}
+                            </div>
+                            <p class="text-muted mb-0">
+                                тестов завершено
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="card mb-5">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-tasks me-2"></i>
+                        Общий прогресс
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span>Пройдено тем:</span>
+                        <span><strong>{{ completed_topics }} / {{ total_topics }}</strong></span>
+                    </div>
+                    <div class="progress mb-3" style="height: 25px;">
+                        <div class="progress-bar bg-success progress-bar-striped progress-bar-animated" 
+                             role="progressbar" 
+                             style="width: {{ progress_percentage }}%"
+                             aria-valuenow="{{ progress_percentage }}" 
+                             aria-valuemin="0" 
+                             aria-valuemax="100">
+                            {{ progress_percentage }}%
+                        </div>
+                    </div>
+                    <div class="text-center">
+                        {% if progress_percentage == 100 %}
+                            <span class="badge bg-success fs-6">
+                                <i class="fas fa-star me-1"></i>Все темы пройдены!
+                            </span>
+                        {% elif progress_percentage >= 75 %}
+                            <span class="badge bg-info fs-6">
+                                <i class="fas fa-fire me-1"></i>Отличный прогресс!
+                            </span>
+                        {% elif progress_percentage >= 50 %}
+                            <span class="badge bg-warning fs-6">
+                                <i class="fas fa-thumbs-up me-1"></i>Хорошая работа!
+                            </span>
+                        {% else %}
+                            <span class="badge bg-secondary fs-6">
+                                <i class="fas fa-rocket me-1"></i>Только начинаем!
+                            </span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Level Information -->
+            <div class="card mb-5">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-star me-2"></i>
+                        Система уровней
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <div class="card border-warning {{ 'bg-warning bg-opacity-10' if progress.level == 'Bronze' else '' }}">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-award fa-2x text-warning mb-2"></i>
+                                    <h6 class="card-title">Bronze</h6>
+                                    <p class="card-text small mb-0">0 - 49 очков</p>
+                                    {% if progress.level == 'Bronze' %}
+                                        <span class="badge bg-warning mt-2">Текущий уровень</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card border-info {{ 'bg-info bg-opacity-10' if progress.level == 'Silver' else '' }}">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-medal fa-2x text-info mb-2"></i>
+                                    <h6 class="card-title">Silver</h6>
+                                    <p class="card-text small mb-0">50 - 99 очков</p>
+                                    {% if progress.level == 'Silver' %}
+                                        <span class="badge bg-info mt-2">Текущий уровень</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="card border-warning {{ 'bg-warning bg-opacity-10' if progress.level == 'Gold' else '' }}">
+                                <div class="card-body text-center">
+                                    <i class="fas fa-trophy fa-2x text-warning mb-2"></i>
+                                    <h6 class="card-title">Gold</h6>
+                                    <p class="card-text small mb-0">100+ очков</p>
+                                    {% if progress.level == 'Gold' %}
+                                        <span class="badge bg-warning mt-2">Текущий уровень</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- User Badges -->
+            {% if user_badges %}
+                <div class="card mb-5">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-medal me-2"></i>
+                            🏆 Ваши достижения
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row g-3">
+                            {% for badge_id in user_badges %}
+                                {% for available_badge in available_badges if available_badge.id == badge_id %}
+                                <div class="col-md-4 col-lg-3">
+                                    <div class="achievement-badge">
+                                        <div class="achievement-icon">{{ available_badge.icon }}</div>
+                                        <h6 class="mb-1">{{ available_badge.name }}</h6>
+                                        <small class="text-muted">{{ available_badge.description }}</small>
+                                        <div class="mt-2">
+                                            <span class="badge bg-success">✓ Получено</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endfor %}
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+            
+            <!-- Motivation Section -->
+            <div class="card mb-5">
+                <div class="card-body text-center">
+                    <h4 class="text-gradient mb-3">🌟 Мотивация на сегодня</h4>
+                    <div class="lead mb-3">
+                        {% if progress.level == 'Gold' %}
+                            🏆 Ты уже на вершине! Продолжай в том же духе!
+                        {% elif progress.level == 'Silver' %}
+                            ⭐ Отлично! Ещё немного и достигнешь Gold!
+                        {% else %}
+                            🚀 Ты на правильном пути! Каждый урок приближает к цели!
+                        {% endif %}
+                    </div>
+                    <div class="row justify-content-center">
+                        <div class="col-md-8">
+                            <div class="glass-effect p-3">
+                                <p class="mb-0 text-muted">
+                                    💡 <strong>Совет дня:</strong> Посвящай обучению хотя бы 15 минут каждый день!
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Quiz Results -->
+            {% if quiz_results %}
+                <div class="card mb-5">
+                    <div class="card-header">
+                        <h5 class="mb-0">
+                            <i class="fas fa-history me-2"></i>
+                            История квизов
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Тема</th>
+                                        <th>Результат</th>
+                                        <th>Очки</th>
+                                        <th>Дата</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {% for result in quiz_results[-10:] %}
+                                        <tr>
+                                            <td>{{ result.topic_id }}</td>
+                                            <td>
+                                                <div class="d-flex align-items-center">
+                                                    <span class="me-2">{{ result.score }}/{{ result.total_questions }}</span>
+                                                    <div class="progress flex-grow-1" style="height: 20px;">
+                                                        <div class="progress-bar bg-{{ 'success' if result.score/result.total_questions >= 0.8 else 'warning' if result.score/result.total_questions >= 0.6 else 'danger' }}" 
+                                                             style="width: {{ (result.score/result.total_questions*100)|round|int }}%">
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <span class="badge bg-primary">+{{ result.score }}</span>
+                                            </td>
+                                            <td class="text-muted small">
+                                                {{ result.completed_at[:10] }}
+                                            </td>
+                                        </tr>
+                                    {% endfor %}
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Action Buttons -->
+            <div class="text-center">
+                <a href="{{ url_for('select_class') }}" class="btn btn-primary btn-lg me-3">
+                    <i class="fas fa-book me-2"></i>
+                    Продолжить обучение
+                </a>
+                <a href="{{ url_for('index') }}" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-home me-2"></i>
+                    На главную
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

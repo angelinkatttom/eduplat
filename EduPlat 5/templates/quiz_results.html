@@ -1,0 +1,266 @@
+{% extends "base.html" %}
+
+{% block title %}Результаты квиза{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Results Header -->
+    <div class="row justify-content-center text-center mb-4">
+        <div class="col-lg-8">
+            <h1 class="display-5 fw-bold mb-3">
+                <i class="fas fa-trophy text-warning me-3"></i>
+                Результаты квиза
+            </h1>
+            <h2 class="text-gradient">{{ results.topic_name }}</h2>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <!-- Score Summary -->
+            <div class="card mb-4 neon-border">
+                <div class="card-body text-center">
+                    <h3 class="card-title mb-3">
+                        <i class="fas fa-chart-bar text-primary me-2"></i>
+                        Ваш результат
+                    </h3>
+                    <div class="display-6 fw-bold text-primary mb-3">
+                        {{ results.score }} из {{ results.total }}
+                    </div>
+                    
+                    <!-- Motivational Message -->
+                    {% if results.motivation %}
+                    <div class="alert alert-success border-0 mb-3" role="alert">
+                        <h5 class="mb-0">{{ results.motivation }}</h5>
+                    </div>
+                    {% endif %}
+                    
+                    <div class="progress mb-3" style="height: 20px;">
+                        <div class="progress-bar bg-primary" 
+                             role="progressbar" 
+                             style="width: {{ (results.score / results.total * 100)|round|int }}%"
+                             aria-valuenow="{{ results.score }}" 
+                             aria-valuemin="0" 
+                             aria-valuemax="{{ results.total }}">
+                            {{ (results.score / results.total * 100)|round|int }}%
+                        </div>
+                    </div>
+                    <p class="lead mb-0">
+                        {% if results.score == results.total %}
+                            <i class="fas fa-star text-warning"></i>
+                            Превосходно! Вы ответили на все вопросы правильно! 🎉
+                        {% elif results.score >= results.total * 0.8 %}
+                            <i class="fas fa-thumbs-up text-success"></i>
+                            Отлично! Очень хороший результат! 👏
+                        {% elif results.score >= results.total * 0.6 %}
+                            <i class="fas fa-check text-info"></i>
+                            Хорошо! Неплохой результат! 👍
+                        {% else %}
+                            <i class="fas fa-redo text-warning"></i>
+                            Стоит повторить материал и попробовать еще раз! 💪
+                        {% endif %}
+                    </p>
+                </div>
+            </div>
+            
+            <!-- New Badges -->
+            {% if results.new_badges %}
+            <div class="card mb-4 neon-border">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-medal me-2"></i>
+                        🎉 Новые достижения!
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row g-3">
+                        {% for badge in results.new_badges %}
+                        <div class="col-md-6">
+                            <div class="achievement-badge pulse-slow">
+                                <div class="achievement-icon">{{ badge.icon }}</div>
+                                <h6 class="mb-1">{{ badge.name }}</h6>
+                                <small class="text-muted">Новый бейдж получен!</small>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Performance Analysis -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-chart-pie me-2"></i>
+                        Анализ результатов
+                    </h5>
+                </div>
+                <div class="card-body">
+                    <div class="row text-center g-3">
+                        <div class="col-md-3">
+                            <div class="achievement-badge">
+                                <div class="achievement-icon">📊</div>
+                                <h6>Точность</h6>
+                                <div class="text-gradient fw-bold">{{ (results.score / results.total * 100)|round|int }}%</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="achievement-badge">
+                                <div class="achievement-icon">✅</div>
+                                <h6>Правильных</h6>
+                                <div class="text-success fw-bold">{{ results.score }}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="achievement-badge">
+                                <div class="achievement-icon">❌</div>
+                                <h6>Ошибок</h6>
+                                <div class="text-danger fw-bold">{{ results.total - results.score }}</div>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="achievement-badge">
+                                <div class="achievement-icon">🎯</div>
+                                <h6>Оценка</h6>
+                                <div class="text-gradient fw-bold">
+                                    {% set percentage = (results.score / results.total * 100)|round|int %}
+                                    {% if percentage >= 90 %}
+                                        Отлично
+                                    {% elif percentage >= 75 %}
+                                        Хорошо
+                                    {% elif percentage >= 60 %}
+                                        Удовлетворительно
+                                    {% else %}
+                                        Нужно повторить
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Results -->
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="mb-0">
+                        <i class="fas fa-list me-2"></i>
+                        Подробные результаты
+                    </h5>
+                </div>
+                <div class="card-body">
+                    {% for answer in results.answers %}
+                        <div class="mb-4 p-3 border rounded {{ 'border-success bg-success bg-opacity-10' if answer.is_correct else 'border-danger bg-danger bg-opacity-10' }}">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <h6 class="fw-bold mb-2">
+                                    Вопрос {{ loop.index }}: {{ answer.question }}
+                                </h6>
+                                <span class="badge {{ 'bg-success' if answer.is_correct else 'bg-danger' }}">
+                                    {% if answer.is_correct %}
+                                        <i class="fas fa-check"></i> Правильно
+                                    {% else %}
+                                        <i class="fas fa-times"></i> Неправильно
+                                    {% endif %}
+                                </span>
+                            </div>
+                            
+                            <!-- Reaction Message -->
+                            {% if answer.reaction %}
+                            <div class="alert {{ 'alert-success' if answer.is_correct else 'alert-warning' }} mb-3">
+                                <strong>{{ answer.reaction }}</strong>
+                            </div>
+                            {% endif %}
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <p class="mb-1"><strong>Ваш ответ:</strong></p>
+                                    <p class="mb-0 {{ 'text-success' if answer.is_correct else 'text-danger' }}">
+                                        {% if answer.user_answer is not none %}
+                                            {{ answer.options[answer.user_answer] }}
+                                        {% else %}
+                                            Не отвечено
+                                        {% endif %}
+                                    </p>
+                                </div>
+                                {% if not answer.is_correct %}
+                                    <div class="col-md-6">
+                                        <p class="mb-1"><strong>Правильный ответ:</strong></p>
+                                        <p class="mb-0 text-success">
+                                            {{ answer.options[answer.correct_answer] }}
+                                        </p>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="text-center">
+                <a href="{{ url_for('progress') }}" class="btn btn-neon btn-lg me-3">
+                    <i class="fas fa-chart-line me-2"></i>
+                    Посмотреть прогресс
+                </a>
+                <a href="{{ url_for('select_class') }}" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-arrow-left me-2"></i>
+                    Выбрать другую тему
+                </a>
+            </div>
+            
+            <!-- Study Recommendations -->
+            <div class="mt-5">
+                <div class="glass-effect p-4">
+                    <h5 class="text-gradient mb-3">🎯 Рекомендации для дальнейшего изучения</h5>
+                    <div class="row">
+                        <div class="col-md-4 text-center">
+                            {% if results.score == results.total %}
+                                <div class="achievement-icon">🏆</div>
+                                <p>Отлично! Переходи к следующей теме!</p>
+                            {% elif results.score >= results.total * 0.8 %}
+                                <div class="achievement-icon">⭐</div>
+                                <p>Хороший результат! Можешь двигаться дальше.</p>
+                            {% else %}
+                                <div class="achievement-icon">📚</div>
+                                <p>Стоит повторить материал и попробовать еще раз.</p>
+                            {% endif %}
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="achievement-icon">🔄</div>
+                            <p>Попробуй пройти квиз еще раз для лучшего результата</p>
+                        </div>
+                        <div class="col-md-4 text-center">
+                            <div class="achievement-icon">🤝</div>
+                            <p>Обсуди сложные вопросы с одноклассниками</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add celebration animation for perfect score
+    {% if results.score == results.total %}
+    const celebration = document.createElement('div');
+    celebration.innerHTML = '🎉🎆✨🎊';
+    celebration.style.cssText = 'position: fixed; top: 20%; left: 50%; transform: translate(-50%, -50%); font-size: 4rem; z-index: 9999; animation: bounce 2s ease-in-out infinite;';
+    document.body.appendChild(celebration);
+    setTimeout(() => celebration.remove(), 5000);
+    {% endif %}
+    
+    // Animate progress bar
+    const progressBar = document.querySelector('.progress-bar');
+    if (progressBar) {
+        const width = progressBar.style.width;
+        progressBar.style.width = '0%';
+        setTimeout(() => {
+            progressBar.style.width = width;
+        }, 500);
+    }
+});
+</script>
+{% endblock %}

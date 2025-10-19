@@ -1,0 +1,981 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lesson_title }} - Урок с {{ avatar.name }}{% endblock %}
+
+{% block head %}
+    {{ super() }}
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/interactive_games.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="avatar-lesson-container">
+    <!-- Avatar Interface -->
+    <div class="avatar-interface">
+        <!-- Avatar Section -->
+        <div class="avatar-section">
+            <div class="avatar-character">
+                {% if video_data.video_type == 'generated' %}
+                    <!-- D-ID Generated Video Avatar -->
+                    <video id="avatarVideo" class="avatar-video" 
+                           poster="{{ url_for('static', filename='images/avatars/' + avatar.image) }}"
+                           muted loop>
+                        <source src="{{ video_data.video_url }}" type="video/mp4">
+                        <!-- Fallback to static image if video fails -->
+                        <img src="{{ url_for('static', filename='images/avatars/' + avatar.image) }}" 
+                             alt="{{ avatar.name }}" class="avatar-image">
+                    </video>
+                    <div class="video-overlay" id="videoOverlay">
+                        <div class="video-status">
+                            <i class="fas fa-video"></i>
+                            <span>Говорящий аватар</span>
+                        </div>
+                    </div>
+                {% else %}
+                    <!-- Static Image Avatar (fallback) -->
+                    <img src="{{ url_for('static', filename='images/avatars/' + avatar.image) }}" 
+                         alt="{{ avatar.name }}" 
+                         class="avatar-image" 
+                         id="avatarImage">
+                    {% if video_data.error %}
+                        <div class="fallback-notice">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Статический режим</span>
+                        </div>
+                    {% endif %}
+                {% endif %}
+                <div class="avatar-speaking-indicator" id="speakingIndicator">
+                    <div class="speaking-waves">
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                        <div class="wave"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="avatar-info">
+                <h3 class="avatar-name">{{ avatar.name }}</h3>
+                <p class="lesson-title">{{ lesson_title }}</p>
+            </div>
+            
+            <!-- Interactive Visualization Below Avatar -->
+            <div class="avatar-visualization">
+                <div class="historical-timeline" id="historicalTimeline">
+                    <div class="timeline-marker active" data-time="0">
+                        <i class="fas fa-play-circle"></i>
+                        <span>Начало</span>
+                    </div>
+                    <div class="timeline-marker" data-time="30">
+                        <i class="fas fa-scroll"></i>
+                        <span>История</span>
+                    </div>
+                    <div class="timeline-marker" data-time="60">
+                        <i class="fas fa-star"></i>
+                        <span>Итоги</span>
+                    </div>
+                </div>
+                
+                <div class="visual-effects" id="visualEffects">
+                    <div class="particle" style="--delay: 0s; --duration: 3s;"></div>
+                    <div class="particle" style="--delay: 1s; --duration: 4s;"></div>
+                    <div class="particle" style="--delay: 2s; --duration: 3.5s;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Visualization Section (Right Side) -->
+        <div class="visualization-section">
+            <div class="visualization-container" id="visualizationContainer">
+                <div class="visualization-placeholder">
+                    <i class="fas fa-image fa-3x"></i>
+                    <p>Визуализация загружается...</p>
+                </div>
+                <img id="visualizationImage" class="visualization-image" style="display: none;">
+                
+                <!-- Audio Element for Speech -->
+                <audio id="lessonAudio" preload="auto" style="display: none;">
+                    {% if video_data.video_type == 'generated' and video_data.video_url %}
+                        <source src="{{ video_data.video_url }}" type="audio/mp4">
+                    {% endif %}
+                </audio>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive Controls -->
+    <div class="lesson-controls">
+        <!-- Progress Bar -->
+        <div class="lesson-progress">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-info">
+                <span id="currentTime">0:00</span> / <span id="totalTime">{{ speech_data.duration_minutes }}:00</span>
+            </div>
+        </div>
+
+        <!-- Subtitles -->
+        <div class="subtitles-container" id="subtitlesContainer">
+            <div class="subtitle-text" id="subtitleText">
+                Добро пожаловать на урок! Нажмите "Начать" чтобы начать.
+            </div>
+        </div>
+
+        <!-- Control Buttons -->
+        <div class="control-buttons">
+            <button class="control-btn" id="playPauseBtn" onclick="togglePlayPause()">
+                <i class="fas fa-play"></i>
+            </button>
+            <button class="control-btn" id="stopBtn" onclick="stopLesson()">
+                <i class="fas fa-stop"></i>
+            </button>
+            <button class="control-btn" id="restartBtn" onclick="restartLesson()">
+                <i class="fas fa-redo"></i>
+            </button>
+            <button class="control-btn" id="speedBtn" onclick="changeSpeed()" title="Скорость">
+                <i class="fas fa-tachometer-alt"></i>
+                <span class="speed-indicator">1x</span>
+            </button>
+        </div>
+
+        <!-- Interactive Elements -->
+        <div class="interactive-elements">
+            <div class="questions-container" id="questionsContainer" style="display: none;">
+                <div class="question-card">
+                    <h4>Вопрос для размышления:</h4>
+                    <p id="currentQuestion"></p>
+                    <button class="btn btn-neon btn-sm" onclick="showAnswer()">Подумал!</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Lesson Navigation -->
+    <div class="lesson-navigation">
+        <button class="nav-btn" onclick="goToLessonList()">
+            <i class="fas fa-list me-2"></i>К списку уроков
+        </button>
+        <button class="nav-btn nav-btn-primary" onclick="completeLesson()" id="completeLessonBtn" style="display: none;">
+            <i class="fas fa-check me-2"></i>Завершить урок
+        </button>
+    </div>
+</div>
+
+<style>
+.avatar-lesson-container {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0c0c0c 0%, #1a1a2e 50%, #16213e 100%);
+    padding: 0;
+    position: relative;
+}
+
+.avatar-interface {
+    display: flex;
+    min-height: 70vh;
+    position: relative;
+}
+
+.avatar-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: linear-gradient(145deg, rgba(25, 25, 50, 0.8), rgba(35, 35, 70, 0.8));
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.avatar-character {
+    position: relative;
+    margin-bottom: 2rem;
+}
+
+.avatar-image {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--neon-blue);
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+    transition: all 0.3s ease;
+}
+
+.avatar-video {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--neon-pink);
+    box-shadow: 0 0 30px rgba(236, 72, 153, 0.5);
+    transition: all 0.3s ease;
+}
+
+.video-overlay {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: rgba(236, 72, 153, 0.9);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    backdrop-filter: blur(10px);
+}
+
+.video-status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.fallback-notice {
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 193, 7, 0.9);
+    color: #000;
+    padding: 3px 8px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    gap: 3px;
+}
+
+/* Interactive Visualization Below Avatar */
+.avatar-visualization {
+    margin-top: 1rem;
+    width: 100%;
+    max-width: 300px;
+}
+
+.historical-timeline {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(25, 25, 50, 0.6);
+    padding: 1rem;
+    border-radius: 15px;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    margin-bottom: 1rem;
+}
+
+.timeline-marker {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    padding: 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.timeline-marker.active {
+    color: var(--neon-blue);
+    background: rgba(99, 102, 241, 0.2);
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+}
+
+.timeline-marker:hover {
+    color: var(--neon-pink);
+    transform: translateY(-2px);
+}
+
+.timeline-marker i {
+    font-size: 1.2rem;
+}
+
+.timeline-marker span {
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.visual-effects {
+    position: relative;
+    height: 60px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: linear-gradient(45deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+}
+
+.particle {
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    background: var(--neon-blue);
+    border-radius: 50%;
+    animation: float var(--duration) infinite var(--delay);
+    box-shadow: 0 0 10px currentColor;
+}
+
+@keyframes float {
+    0% {
+        left: -10px;
+        top: 50%;
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        left: 100%;
+        top: 20%;
+        opacity: 0;
+    }
+}
+
+/* Enhanced Avatar Speaking Animation */
+.avatar-speaking .avatar-video,
+.avatar-speaking .avatar-image {
+    animation: speaking-pulse 0.8s ease-in-out infinite;
+}
+
+@keyframes speaking-pulse {
+    0%, 100% {
+        box-shadow: 0 0 30px rgba(99, 102, 241, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(236, 72, 153, 0.8);
+        transform: scale(1.02);
+    }
+}
+
+.avatar-speaking-indicator {
+    position: absolute;
+    bottom: 10px;
+    right: 10px;
+    display: none;
+}
+
+.speaking-waves {
+    display: flex;
+    gap: 3px;
+    align-items: end;
+}
+
+.wave {
+    width: 4px;
+    height: 20px;
+    background: var(--neon-pink);
+    border-radius: 2px;
+    animation: wave-animation 1s ease-in-out infinite;
+}
+
+.wave:nth-child(2) { animation-delay: 0.2s; }
+.wave:nth-child(3) { animation-delay: 0.4s; }
+
+@keyframes wave-animation {
+    0%, 100% { height: 10px; }
+    50% { height: 25px; }
+}
+
+.avatar-info {
+    text-align: center;
+}
+
+.avatar-name {
+    color: var(--neon-blue);
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.lesson-title {
+    color: #ddd;
+    font-size: 1.1rem;
+    margin: 0;
+}
+
+.visualization-section {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    background: linear-gradient(145deg, rgba(35, 35, 70, 0.8), rgba(25, 25, 50, 0.8));
+    backdrop-filter: blur(10px);
+}
+
+.visualization-container {
+    width: 100%;
+    max-width: 500px;
+    height: 400px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    position: relative;
+}
+
+.visualization-placeholder {
+    text-align: center;
+    color: #888;
+}
+
+.visualization-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 18px;
+}
+
+.lesson-controls {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+    padding: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.lesson-progress {
+    margin-bottom: 1rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue));
+    width: 0%;
+    transition: width 0.3s ease;
+}
+
+.progress-info {
+    display: flex;
+    justify-content: space-between;
+    color: #aaa;
+    font-size: 0.9rem;
+}
+
+.subtitles-container {
+    min-height: 80px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+}
+
+.subtitle-text {
+    background: rgba(0, 0, 0, 0.7);
+    color: white;
+    padding: 1rem 1.5rem;
+    border-radius: 15px;
+    text-align: center;
+    font-size: 1.1rem;
+    line-height: 1.4;
+    max-width: 80%;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.control-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.control-btn {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: none;
+    background: linear-gradient(145deg, #2a2a3e, #1a1a2e);
+    color: var(--neon-blue);
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+.control-btn:hover {
+    background: linear-gradient(145deg, #3a3a4e, #2a2a3e);
+    color: var(--neon-pink);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.3);
+}
+
+.control-btn:active {
+    transform: translateY(0);
+}
+
+.speed-indicator {
+    position: absolute;
+    bottom: -5px;
+    right: -5px;
+    font-size: 0.7rem;
+    background: var(--neon-pink);
+    color: white;
+    padding: 2px 4px;
+    border-radius: 8px;
+}
+
+.interactive-elements {
+    margin-top: 1rem;
+}
+
+.question-card {
+    background: linear-gradient(145deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+    border: 1px solid var(--neon-blue);
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: center;
+    animation: slideUp 0.5s ease-out;
+}
+
+@keyframes slideUp {
+    from { transform: translateY(20px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+.lesson-navigation {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    display: flex;
+    gap: 1rem;
+    z-index: 1000;
+}
+
+.nav-btn {
+    background: rgba(0, 0, 0, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+}
+
+.nav-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--neon-blue);
+}
+
+.nav-btn-primary {
+    background: linear-gradient(45deg, var(--neon-pink), var(--neon-blue));
+    border: none;
+}
+
+.nav-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(236, 72, 153, 0.3);
+}
+
+/* Speaking state */
+.avatar-speaking .avatar-image {
+    border-color: var(--neon-pink);
+    box-shadow: 0 0 40px rgba(236, 72, 153, 0.7);
+    transform: scale(1.05);
+}
+
+.avatar-speaking .avatar-speaking-indicator {
+    display: block;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .avatar-interface {
+        flex-direction: column;
+        min-height: auto;
+    }
+    
+    .avatar-section, .visualization-section {
+        min-height: 50vh;
+    }
+    
+    .avatar-image {
+        width: 150px;
+        height: 150px;
+    }
+    
+    .control-buttons {
+        gap: 0.5rem;
+    }
+    
+    .control-btn {
+        width: 50px;
+        height: 50px;
+        font-size: 1rem;
+    }
+    
+    .lesson-navigation {
+        position: static;
+        padding: 1rem;
+        justify-content: center;
+    }
+}
+</style>
+
+<script>
+// Lesson data from backend
+const lessonData = {
+    speech: {{ speech_data | tojson }},
+    subtitles: {{ subtitles_data | tojson }},
+    visualizations: {{ visualizations | tojson }},
+    video_data: {{ video_data | tojson }},
+    lesson_info: {
+        class_num: "{{ class_num }}",
+        section_id: "{{ section_id }}",
+        lesson_id: "{{ lesson_id }}"
+    }
+};
+
+// Lesson state
+let isPlaying = false;
+let currentTime = 0;
+let totalDuration = lessonData.speech.duration_minutes * 60; // Convert to seconds
+let currentSpeed = 1;
+let currentSubtitleIndex = 0;
+let currentQuestionIndex = 0;
+let speechTimer = null;
+
+// Initialize lesson
+document.addEventListener('DOMContentLoaded', function() {
+    initializeLesson();
+});
+
+function initializeLesson() {
+    updateTotalTime();
+    loadInitialVisualization();
+    setupEventListeners();
+}
+
+function updateTotalTime() {
+    const minutes = Math.floor(totalDuration / 60);
+    const seconds = totalDuration % 60;
+    document.getElementById('totalTime').textContent = 
+        `${minutes}:${seconds.toString().padStart(2, '0')}`;
+}
+
+function loadInitialVisualization() {
+    if (lessonData.visualizations && lessonData.visualizations.length > 0) {
+        const firstVisualization = lessonData.visualizations[0];
+        if (firstVisualization.url) {
+            showVisualization(firstVisualization.url);
+        }
+    }
+}
+
+function togglePlayPause() {
+    if (isPlaying) {
+        pauseLesson();
+    } else {
+        playLesson();
+    }
+}
+
+function playLesson() {
+    isPlaying = true;
+    document.getElementById('playPauseBtn').innerHTML = '<i class="fas fa-pause"></i>';
+    document.querySelector('.avatar-character').classList.add('avatar-speaking');
+    
+    // Start video avatar if available
+    const avatarVideo = document.getElementById('avatarVideo');
+    const lessonAudio = document.getElementById('lessonAudio');
+    
+    if (avatarVideo && lessonData.video_data.video_type === 'generated') {
+        avatarVideo.play().catch(e => {
+            console.log('Video autoplay blocked, user interaction required');
+        });
+    }
+    
+    // Start audio if available
+    if (lessonAudio && lessonData.video_data.video_type === 'generated') {
+        lessonAudio.currentTime = 0;
+        lessonAudio.play().catch(e => {
+            console.log('Audio autoplay blocked, user interaction required');
+        });
+    }
+    
+    // Update timeline visualization
+    updateTimelineVisualization();
+    
+    startSpeechTimer();
+    updateSubtitles();
+}
+
+function pauseLesson() {
+    isPlaying = false;
+    document.getElementById('playPauseBtn').innerHTML = '<i class="fas fa-play"></i>';
+    document.querySelector('.avatar-character').classList.remove('avatar-speaking');
+    
+    // Pause video avatar if available
+    const avatarVideo = document.getElementById('avatarVideo');
+    const lessonAudio = document.getElementById('lessonAudio');
+    
+    if (avatarVideo) {
+        avatarVideo.pause();
+    }
+    
+    if (lessonAudio) {
+        lessonAudio.pause();
+    }
+    
+    if (speechTimer) {
+        clearInterval(speechTimer);
+    }
+}
+
+function stopLesson() {
+    pauseLesson();
+    currentTime = 0;
+    currentSubtitleIndex = 0;
+    updateProgress();
+    updateTimeDisplay();
+    document.getElementById('subtitleText').textContent = 
+        'Урок остановлен. Нажмите "Начать" чтобы начать заново.';
+}
+
+function restartLesson() {
+    stopLesson();
+    playLesson();
+}
+
+function changeSpeed() {
+    const speeds = [0.5, 0.75, 1, 1.25, 1.5, 2];
+    const currentIndex = speeds.indexOf(currentSpeed);
+    const nextIndex = (currentIndex + 1) % speeds.length;
+    currentSpeed = speeds[nextIndex];
+    
+    document.querySelector('.speed-indicator').textContent = `${currentSpeed}x`;
+    
+    if (isPlaying) {
+        pauseLesson();
+        playLesson(); // Restart with new speed
+    }
+}
+
+function startSpeechTimer() {
+    speechTimer = setInterval(() => {
+        if (isPlaying) {
+            currentTime += currentSpeed;
+            updateProgress();
+            updateTimeDisplay();
+            updateSubtitles();
+            checkForQuestions();
+            checkForVisualizations();
+            
+            if (currentTime >= totalDuration) {
+                completeLesson();
+            }
+        }
+    }, 1000);
+}
+
+function updateProgress() {
+    const progress = (currentTime / totalDuration) * 100;
+    document.getElementById('progressFill').style.width = `${progress}%`;
+}
+
+function updateTimeDisplay() {
+    const minutes = Math.floor(currentTime / 60);
+    const seconds = Math.floor(currentTime % 60);
+    document.getElementById('currentTime').textContent = 
+        `${minutes}:${seconds.toString().padStart(2, '0')}`;
+}
+
+function updateSubtitles() {
+    if (!lessonData.subtitles || !lessonData.subtitles.subtitles) return;
+    
+    const subtitles = lessonData.subtitles.subtitles;
+    const currentSubtitle = subtitles.find(subtitle => 
+        currentTime >= subtitle.start_time && currentTime <= subtitle.end_time
+    );
+    
+    if (currentSubtitle) {
+        let subtitleHTML = currentSubtitle.text;
+        
+        // Highlight keywords
+        if (currentSubtitle.keywords) {
+            currentSubtitle.keywords.forEach(keyword => {
+                const regex = new RegExp(`\\b${keyword}\\b`, 'gi');
+                subtitleHTML = subtitleHTML.replace(regex, 
+                    `<span class="keyword-highlight">${keyword}</span>`);
+            });
+        }
+        
+        document.getElementById('subtitleText').innerHTML = subtitleHTML;
+    }
+}
+
+function checkForQuestions() {
+    if (!lessonData.speech.questions) return;
+    
+    const questions = lessonData.speech.questions;
+    const questionTime = totalDuration / questions.length * (currentQuestionIndex + 1);
+    
+    if (currentTime >= questionTime && currentQuestionIndex < questions.length) {
+        showQuestion(questions[currentQuestionIndex]);
+        currentQuestionIndex++;
+    }
+}
+
+function showQuestion(question) {
+    document.getElementById('currentQuestion').textContent = question;
+    document.getElementById('questionsContainer').style.display = 'block';
+    
+    pauseLesson(); // Pause for reflection
+}
+
+function showAnswer() {
+    document.getElementById('questionsContainer').style.display = 'none';
+    playLesson(); // Resume lesson
+}
+
+function checkForVisualizations() {
+    // Change visualization at different points in the lesson
+    if (lessonData.visualizations && lessonData.visualizations.length > 1) {
+        const segmentDuration = totalDuration / lessonData.visualizations.length;
+        const currentSegment = Math.floor(currentTime / segmentDuration);
+        
+        if (currentSegment < lessonData.visualizations.length) {
+            const visualization = lessonData.visualizations[currentSegment];
+            if (visualization.url) {
+                showVisualization(visualization.url);
+            }
+        }
+    }
+}
+
+function showVisualization(imageUrl) {
+    const placeholder = document.querySelector('.visualization-placeholder');
+    const image = document.getElementById('visualizationImage');
+    
+    placeholder.style.display = 'none';
+    image.src = imageUrl;
+    image.style.display = 'block';
+    
+    // Add fade-in effect
+    image.style.opacity = '0';
+    setTimeout(() => {
+        image.style.transition = 'opacity 0.5s ease';
+        image.style.opacity = '1';
+    }, 100);
+}
+
+function completeLesson() {
+    pauseLesson();
+    document.getElementById('completeLessonBtn').style.display = 'inline-block';
+    document.getElementById('subtitleText').innerHTML = 
+        '<span class="lesson-complete">🎉 Урок завершен! Отличная работа!</span>';
+    
+    // Mark lesson as completed
+    markLessonCompleted();
+}
+
+function markLessonCompleted() {
+    fetch('/api/complete-lesson', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(lessonData.lesson_info)
+    });
+}
+
+function goToLessonList() {
+    window.location.href = `/section/${lessonData.lesson_info.class_num}/${lessonData.lesson_info.section_id}`;
+}
+
+function setupEventListeners() {
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+        switch(e.code) {
+            case 'Space':
+                e.preventDefault();
+                togglePlayPause();
+                break;
+            case 'KeyR':
+                restartLesson();
+                break;
+            case 'KeyS':
+                stopLesson();
+                break;
+        }
+    });
+}
+
+function updateTimelineVisualization() {
+    const markers = document.querySelectorAll('.timeline-marker');
+    const currentTimeSeconds = currentTime;
+    
+    // Update active marker based on current time
+    markers.forEach(marker => {
+        const markerTime = parseInt(marker.dataset.time);
+        if (currentTimeSeconds >= markerTime) {
+            marker.classList.add('active');
+        } else {
+            marker.classList.remove('active');
+        }
+    });
+    
+    // Add visual effects during speaking
+    if (isPlaying) {
+        const effects = document.getElementById('visualEffects');
+        if (effects) {
+            effects.style.opacity = '1';
+            
+            // Change particle colors based on progress
+            const particles = effects.querySelectorAll('.particle');
+            particles.forEach((particle, index) => {
+                const progress = currentTimeSeconds / totalDuration;
+                if (progress < 0.33) {
+                    particle.style.background = 'var(--neon-blue)';
+                } else if (progress < 0.66) {
+                    particle.style.background = 'var(--neon-pink)';
+                } else {
+                    particle.style.background = '#ffd700';
+                }
+            });
+        }
+    } else {
+        const effects = document.getElementById('visualEffects');
+        if (effects) {
+            effects.style.opacity = '0.5';
+        }
+    }
+}
+</script>
+
+<!-- Interactive Games Container (Gen Z Style) -->
+<div id="interactive-games-container"></div>
+
+<script src="{{ url_for('static', filename='js/interactive_games.js') }}"></script>
+
+<style>
+.keyword-highlight {
+    background: linear-gradient(45deg, var(--neon-pink), var(--neon-blue));
+    color: white;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.lesson-complete {
+    color: var(--neon-blue);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+</style>
+{% endblock %}

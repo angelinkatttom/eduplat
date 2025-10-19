@@ -1,0 +1,562 @@
+{% extends "base.html" %}
+
+{% block title %}{{ game.name }} - Виртуозо{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-gradient-primary text-white">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="mb-0">
+                                <i class="{{ game.icon }} me-3"></i>
+                                {{ game.name }}
+                            </h1>
+                            <p class="h6 mt-2 mb-0 opacity-8">{{ game.description }}</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            {% if best_score > 0 %}
+                            <div class="text-white-50">
+                                <small>Лучший результат: {{ best_score }}</small>
+                            </div>
+                            {% endif %}
+                            <a href="{{ url_for('lesson_minigames', class_num=class_num, lesson_id=lesson_id) }}" 
+                               class="btn btn-light">
+                                <i class="fas fa-arrow-left me-2"></i>
+                                Назад
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Interface -->
+    <div id="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card">
+                    <div class="card-body text-center py-5">
+                        <i class="fas fa-users fa-4x text-primary mb-4"></i>
+                        <h3>Сопоставь персонажей и достижения</h3>
+                        <p class="text-muted mb-4">
+                            Соедини исторических персонажей с их достижениями и подвигами.<br>
+                            Персонажей: {{ game.data.characters|length }} | Время: {{ game.estimated_time }}
+                        </p>
+                        <button class="btn btn-primary btn-lg" onclick="startGame()">
+                            <i class="fas fa-play me-2"></i>
+                            Начать игру
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="row" style="display: none;">
+            <div class="col-12">
+                <!-- Game Info -->
+                <div class="card mb-3">
+                    <div class="card-body p-3">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="d-flex gap-4">
+                                <div class="text-center">
+                                    <h5 class="mb-0 text-success" id="correct-matches">0</h5>
+                                    <small class="text-muted">правильно</small>
+                                </div>
+                                <div class="text-center">
+                                    <h5 class="mb-0 text-danger" id="wrong-matches">0</h5>
+                                    <small class="text-muted">ошибок</small>
+                                </div>
+                                <div class="text-center">
+                                    <h5 class="mb-0 text-primary" id="remaining">{{ game.data.characters|length }}</h5>
+                                    <small class="text-muted">осталось</small>
+                                </div>
+                            </div>
+                            <div class="text-end">
+                                <div id="timer" class="text-primary fw-bold">
+                                    <i class="fas fa-clock me-1"></i>
+                                    <span id="time-display">0:00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Matching Game -->
+                <div class="card">
+                    <div class="card-body">
+                        <div class="row">
+                            <!-- Characters Column -->
+                            <div class="col-md-6">
+                                <h5 class="mb-3 text-primary">
+                                    <i class="fas fa-user me-2"></i>
+                                    Исторические персонажи
+                                </h5>
+                                <div id="characters-list">
+                                    <!-- Characters will be populated here -->
+                                </div>
+                            </div>
+                            
+                            <!-- Achievements Column -->
+                            <div class="col-md-6">
+                                <h5 class="mb-3 text-success">
+                                    <i class="fas fa-star me-2"></i>
+                                    Достижения и подвиги
+                                </h5>
+                                <div id="achievements-list">
+                                    <!-- Achievements will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Connection Canvas -->
+                        <canvas id="connection-canvas" style="position: absolute; top: 0; left: 0; pointer-events: none; z-index: 1;"></canvas>
+                        
+                        <div class="text-center mt-4">
+                            <button id="reset-btn" class="btn btn-outline-primary" onclick="resetConnections()">
+                                <i class="fas fa-undo me-2"></i>
+                                Сбросить связи
+                            </button>
+                            <button id="check-btn" class="btn btn-primary ms-2" onclick="checkAllAnswers()" disabled>
+                                <i class="fas fa-check me-2"></i>
+                                Проверить все
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="row" style="display: none;">
+            <div class="col-lg-8 mx-auto">
+                <div class="card">
+                    <div class="card-body text-center py-5">
+                        <div id="result-icon" class="mb-4"></div>
+                        <h3 id="result-title" class="mb-3"></h3>
+                        <div class="row mb-4">
+                            <div class="col-md-3">
+                                <h4 id="final-correct" class="text-success">0</h4>
+                                <p class="text-muted mb-0">Правильно</p>
+                            </div>
+                            <div class="col-md-3">
+                                <h4 id="final-wrong" class="text-danger">0</h4>
+                                <p class="text-muted mb-0">Ошибок</p>
+                            </div>
+                            <div class="col-md-3">
+                                <h4 id="final-accuracy" class="text-primary">0%</h4>
+                                <p class="text-muted mb-0">Точность</p>
+                            </div>
+                            <div class="col-md-3">
+                                <h4 id="final-time" class="text-info">0:00</h4>
+                                <p class="text-muted mb-0">Время</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-center gap-3">
+                            <button class="btn btn-primary" onclick="restartGame()">
+                                <i class="fas fa-redo me-2"></i>
+                                Играть снова
+                            </button>
+                            <a href="{{ url_for('lesson_minigames', class_num=class_num, lesson_id=lesson_id) }}" 
+                               class="btn btn-success">
+                                <i class="fas fa-gamepad me-2"></i>
+                                Другие игры
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const gameData = {{ game.data|tojson }};
+let connections = new Map();
+let selectedCharacter = null;
+let correctMatches = 0;
+let wrongMatches = 0;
+let startTime = null;
+let timerInterval = null;
+let canvas = null;
+let ctx = null;
+
+function startGame() {
+    document.getElementById('start-screen').style.display = 'none';
+    document.getElementById('game-screen').style.display = 'block';
+    
+    initializeGame();
+    startTime = Date.now();
+    startTimer();
+    setupCanvas();
+}
+
+function startTimer() {
+    timerInterval = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        const minutes = Math.floor(elapsed / 60000);
+        const seconds = Math.floor((elapsed % 60000) / 1000);
+        document.getElementById('time-display').textContent = 
+            `${minutes}:${seconds.toString().padStart(2, '0')}`;
+    }, 1000);
+}
+
+function initializeGame() {
+    connections.clear();
+    selectedCharacter = null;
+    correctMatches = 0;
+    wrongMatches = 0;
+    
+    // Shuffle achievements for more challenge
+    const shuffledAchievements = [...gameData.characters]
+        .map(char => ({ name: char.name, achievement: char.achievement }))
+        .sort(() => Math.random() - 0.5);
+    
+    // Render characters
+    const charactersList = document.getElementById('characters-list');
+    charactersList.innerHTML = '';
+    
+    gameData.characters.forEach((character, index) => {
+        const characterElement = document.createElement('div');
+        characterElement.className = 'character-item mb-3';
+        characterElement.innerHTML = `
+            <div class="card character-card" data-character="${character.name}" onclick="selectCharacter('${character.name}')">
+                <div class="card-body p-3">
+                    <h6 class="mb-0">${character.name}</h6>
+                </div>
+            </div>
+        `;
+        charactersList.appendChild(characterElement);
+    });
+    
+    // Render achievements
+    const achievementsList = document.getElementById('achievements-list');
+    achievementsList.innerHTML = '';
+    
+    shuffledAchievements.forEach((item, index) => {
+        const achievementElement = document.createElement('div');
+        achievementElement.className = 'achievement-item mb-3';
+        achievementElement.innerHTML = `
+            <div class="card achievement-card" data-achievement="${item.achievement}" data-character="${item.name}" onclick="selectAchievement('${item.achievement}', '${item.name}')">
+                <div class="card-body p-3">
+                    <p class="mb-0">${item.achievement}</p>
+                </div>
+            </div>
+        `;
+        achievementsList.appendChild(achievementElement);
+    });
+    
+    updateStats();
+}
+
+function setupCanvas() {
+    canvas = document.getElementById('connection-canvas');
+    ctx = canvas.getContext('2d');
+    
+    // Set canvas size
+    const gameCard = document.querySelector('#game-screen .card:last-child .card-body');
+    canvas.width = gameCard.offsetWidth;
+    canvas.height = gameCard.offsetHeight;
+    
+    // Position canvas
+    const rect = gameCard.getBoundingClientRect();
+    canvas.style.left = '0px';
+    canvas.style.top = '0px';
+    canvas.style.width = gameCard.offsetWidth + 'px';
+    canvas.style.height = gameCard.offsetHeight + 'px';
+}
+
+function selectCharacter(characterName) {
+    // Clear previous selection
+    document.querySelectorAll('.character-card').forEach(card => {
+        card.classList.remove('selected');
+    });
+    
+    // Select new character
+    selectedCharacter = characterName;
+    document.querySelector(`[data-character="${characterName}"]`).classList.add('selected');
+}
+
+function selectAchievement(achievement, correctCharacter) {
+    if (!selectedCharacter) {
+        // Show hint to select character first
+        showFeedback('Сначала выбери персонажа!', 'warning');
+        return;
+    }
+    
+    // Check if this achievement is already connected
+    if (connections.has(selectedCharacter)) {
+        showFeedback('Этот персонаж уже соединён!', 'warning');
+        return;
+    }
+    
+    // Create connection
+    connections.set(selectedCharacter, achievement);
+    
+    // Visual feedback
+    const characterCard = document.querySelector(`[data-character="${selectedCharacter}"]`);
+    const achievementCard = document.querySelector(`[data-achievement="${achievement}"]`);
+    
+    if (selectedCharacter === correctCharacter) {
+        // Correct match
+        correctMatches++;
+        characterCard.classList.add('correct');
+        achievementCard.classList.add('correct');
+        showFeedback('Правильно!', 'success');
+    } else {
+        // Wrong match
+        wrongMatches++;
+        characterCard.classList.add('wrong');
+        achievementCard.classList.add('wrong');
+        showFeedback(`Неправильно! ${achievement} принадлежит ${correctCharacter}`, 'danger');
+    }
+    
+    // Clear selection
+    characterCard.classList.remove('selected');
+    selectedCharacter = null;
+    
+    // Draw connection line
+    drawConnection(characterCard, achievementCard, selectedCharacter === correctCharacter);
+    
+    updateStats();
+    
+    // Check if game is complete
+    if (connections.size === gameData.characters.length) {
+        setTimeout(finishGame, 2000);
+    }
+}
+
+function drawConnection(characterCard, achievementCard, isCorrect) {
+    const characterRect = characterCard.getBoundingClientRect();
+    const achievementRect = achievementCard.getBoundingClientRect();
+    const canvasRect = canvas.getBoundingClientRect();
+    
+    const startX = characterRect.right - canvasRect.left;
+    const startY = characterRect.top + characterRect.height / 2 - canvasRect.top;
+    const endX = achievementRect.left - canvasRect.left;
+    const endY = achievementRect.top + achievementRect.height / 2 - canvasRect.top;
+    
+    ctx.beginPath();
+    ctx.moveTo(startX, startY);
+    ctx.lineTo(endX, endY);
+    ctx.strokeStyle = isCorrect ? '#28a745' : '#dc3545';
+    ctx.lineWidth = 3;
+    ctx.stroke();
+}
+
+function resetConnections() {
+    connections.clear();
+    correctMatches = 0;
+    wrongMatches = 0;
+    selectedCharacter = null;
+    
+    // Clear visual states
+    document.querySelectorAll('.character-card, .achievement-card').forEach(card => {
+        card.classList.remove('selected', 'correct', 'wrong');
+    });
+    
+    // Clear canvas
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    
+    updateStats();
+    
+    // Re-enable check button
+    document.getElementById('check-btn').disabled = true;
+}
+
+function updateStats() {
+    document.getElementById('correct-matches').textContent = correctMatches;
+    document.getElementById('wrong-matches').textContent = wrongMatches;
+    document.getElementById('remaining').textContent = gameData.characters.length - connections.size;
+    
+    // Enable check button if all connections made
+    document.getElementById('check-btn').disabled = connections.size !== gameData.characters.length;
+}
+
+function checkAllAnswers() {
+    // This function can be used for final validation if needed
+    finishGame();
+}
+
+function showFeedback(message, type) {
+    // Create temporary feedback element
+    const feedback = document.createElement('div');
+    feedback.className = `alert alert-${type} position-fixed`;
+    feedback.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+    feedback.innerHTML = `
+        <i class="fas fa-${type === 'success' ? 'check' : type === 'danger' ? 'times' : 'exclamation'}-circle me-2"></i>
+        ${message}
+    `;
+    
+    document.body.appendChild(feedback);
+    
+    // Auto remove after 3 seconds
+    setTimeout(() => {
+        if (feedback.parentNode) {
+            feedback.parentNode.removeChild(feedback);
+        }
+    }, 3000);
+}
+
+function finishGame() {
+    clearInterval(timerInterval);
+    const endTime = Date.now();
+    const totalTime = Math.floor((endTime - startTime) / 1000);
+    
+    // Hide game screen, show results
+    document.getElementById('game-screen').style.display = 'none';
+    document.getElementById('results-screen').style.display = 'block';
+    
+    // Calculate results
+    const totalQuestions = gameData.characters.length;
+    const accuracy = Math.round((correctMatches / totalQuestions) * 100);
+    const minutes = Math.floor(totalTime / 60);
+    const seconds = totalTime % 60;
+    
+    // Score calculation
+    const baseScore = correctMatches * 10;
+    const accuracyBonus = Math.round(accuracy * 0.5);
+    const timeBonus = Math.max(0, 120 - totalTime); // Bonus for quick completion
+    const finalScore = baseScore + accuracyBonus + timeBonus;
+    
+    // Update results
+    document.getElementById('final-correct').textContent = correctMatches + '/' + totalQuestions;
+    document.getElementById('final-wrong').textContent = wrongMatches;
+    document.getElementById('final-accuracy').textContent = accuracy + '%';
+    document.getElementById('final-time').textContent = 
+        `${minutes}:${seconds.toString().padStart(2, '0')}`;
+    
+    // Set result icon and title
+    const resultIcon = document.getElementById('result-icon');
+    const resultTitle = document.getElementById('result-title');
+    
+    if (accuracy === 100) {
+        resultIcon.innerHTML = '<i class="fas fa-trophy fa-4x text-warning"></i>';
+        resultTitle.textContent = 'Идеальное знание истории!';
+        resultTitle.className = 'mb-3 text-warning';
+    } else if (accuracy >= 80) {
+        resultIcon.innerHTML = '<i class="fas fa-medal fa-4x text-success"></i>';
+        resultTitle.textContent = 'Отличные знания!';
+        resultTitle.className = 'mb-3 text-success';
+    } else if (accuracy >= 60) {
+        resultIcon.innerHTML = '<i class="fas fa-thumbs-up fa-4x text-primary"></i>';
+        resultTitle.textContent = 'Хорошо знаешь историю!';
+        resultTitle.className = 'mb-3 text-primary';
+    } else {
+        resultIcon.innerHTML = '<i class="fas fa-book fa-4x text-info"></i>';
+        resultTitle.textContent = 'Изучай историю дальше!';
+        resultTitle.className = 'mb-3 text-info';
+    }
+    
+    // Save result
+    saveResult(finalScore, 100, totalTime);
+}
+
+function restartGame() {
+    document.getElementById('results-screen').style.display = 'none';
+    document.getElementById('start-screen').style.display = 'block';
+}
+
+function saveResult(score, maxScore, timeInSeconds) {
+    fetch(`/minigame/{{ class_num }}/{{ lesson_id }}/character_match/submit`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            score: score,
+            max_score: maxScore,
+            time_taken: timeInSeconds
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            console.log('Result saved successfully');
+        }
+    })
+    .catch(error => {
+        console.error('Error saving result:', error);
+    });
+}
+
+// Resize canvas on window resize
+window.addEventListener('resize', () => {
+    if (canvas) {
+        setupCanvas();
+        // Redraw connections if any
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        // Could redraw connections here if needed
+    }
+});
+</script>
+
+<style>
+.character-card, .achievement-card {
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+    position: relative;
+}
+
+.character-card:hover, .achievement-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.character-card.selected {
+    border-color: #007bff;
+    background-color: #e7f3ff;
+}
+
+.character-card.correct, .achievement-card.correct {
+    border-color: #28a745;
+    background-color: #f8fff9;
+}
+
+.character-card.wrong, .achievement-card.wrong {
+    border-color: #dc3545;
+    background-color: #fff5f5;
+}
+
+.character-card h6 {
+    color: #495057;
+    font-weight: 600;
+}
+
+.achievement-card p {
+    color: #6c757d;
+    font-size: 14px;
+}
+
+#connection-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.card-body {
+    position: relative;
+    z-index: 2;
+}
+
+@media (max-width: 768px) {
+    .character-card h6 {
+        font-size: 14px;
+    }
+    
+    .achievement-card p {
+        font-size: 12px;
+    }
+}
+</style>
+{% endblock %}

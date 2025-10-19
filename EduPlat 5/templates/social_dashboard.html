@@ -1,0 +1,242 @@
+{% extends "base.html" %}
+
+{% block title %}Социальная панель - Виртуозо{% endblock %}
+
+{% block content %}
+<!-- Floating Particles Background -->
+<div class="particles-bg">
+    <div class="particle" style="left: 15%; width: 5px; height: 5px; animation-delay: 0.5s;"></div>
+    <div class="particle" style="left: 25%; width: 7px; height: 7px; animation-delay: 1.5s;"></div>
+    <div class="particle" style="left: 35%; width: 4px; height: 4px; animation-delay: 2.5s;"></div>
+    <div class="particle" style="left: 45%; width: 6px; height: 6px; animation-delay: 3.5s;"></div>
+    <div class="particle" style="left: 55%; width: 8px; height: 8px; animation-delay: 0.8s;"></div>
+    <div class="particle" style="left: 65%; width: 5px; height: 5px; animation-delay: 1.8s;"></div>
+    <div class="particle" style="left: 75%; width: 6px; height: 6px; animation-delay: 2.8s;"></div>
+    <div class="particle" style="left: 85%; width: 4px; height: 4px; animation-delay: 3.8s;"></div>
+</div>
+
+<div class="container py-5">
+    <!-- Header Section -->
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-10">
+            <h1 class="display-4 fw-bold mb-3 hero-text">
+                <span class="hero-emoji">👥</span> Социальная панель
+            </h1>
+            <p class="lead mb-4 float-up">
+                🤝 Общайся с друзьями, делись успехами и соревнуйся в обучении!
+            </p>
+            <div class="d-flex justify-content-center gap-3 mb-4 float-up">
+                <a href="{{ url_for('leaderboard') }}" class="btn btn-outline-primary">
+                    <i class="fas fa-trophy"></i> Рейтинг
+                </a>
+                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left"></i> На главную
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Left Column: Friends -->
+        <div class="col-lg-6">
+            <!-- Add Friend Section -->
+            <div class="glass-effect p-4 mb-4">
+                <h4 class="text-gradient mb-3">
+                    <i class="fas fa-user-plus"></i> Добавить друга
+                </h4>
+                <form method="POST" action="{{ url_for('add_friend') }}">
+                    <div class="input-group">
+                        <input type="text" name="friend_username" class="form-control" 
+                               placeholder="Введите имя пользователя" required>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-plus"></i> Добавить
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Friend Requests -->
+            {% if friend_requests %}
+            <div class="glass-effect p-4 mb-4">
+                <h4 class="text-gradient mb-3">
+                    <i class="fas fa-hand-paper"></i> Запросы на дружбу
+                    <span class="badge bg-warning">{{ friend_requests|length }}</span>
+                </h4>
+                {% for request in friend_requests %}
+                {% set requester = request.user_id %}
+                <div class="d-flex justify-content-between align-items-center mb-2 p-2 rounded" 
+                     style="background: rgba(255,255,255,0.05);">
+                    <span>
+                        <i class="fas fa-user"></i> 
+                        {{ requester }}
+                    </span>
+                    <div>
+                        <a href="{{ url_for('accept_friend', friendship_id=request.id) }}" 
+                           class="btn btn-success btn-sm">
+                            <i class="fas fa-check"></i>
+                        </a>
+                        <a href="{{ url_for('decline_friend', friendship_id=request.id) }}" 
+                           class="btn btn-danger btn-sm">
+                            <i class="fas fa-times"></i>
+                        </a>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <!-- Friends List -->
+            <div class="glass-effect p-4">
+                <h4 class="text-gradient mb-3">
+                    <i class="fas fa-users"></i> Мои друзья
+                    <span class="badge bg-primary">{{ friends|length }}</span>
+                </h4>
+                {% if friends %}
+                    {% for friend in friends %}
+                    <div class="d-flex justify-content-between align-items-center mb-2 p-2 rounded hover-card" 
+                         style="background: rgba(255,255,255,0.05);">
+                        <span>
+                            <i class="fas fa-user-friends"></i> 
+                            {{ friend.username }}
+                        </span>
+                        <a href="{{ url_for('friend_profile', user_id=friend.id) }}" 
+                           class="btn btn-outline-info btn-sm">
+                            <i class="fas fa-eye"></i> Профиль
+                        </a>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="text-center text-muted py-3">
+                        <i class="fas fa-user-plus fa-2x mb-2"></i>
+                        <p>У вас пока нет друзей.<br>Начните добавлять их выше!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Right Column: Activity Feed -->
+        <div class="col-lg-6">
+            <!-- User Progress Share -->
+            <div class="glass-effect p-4 mb-4">
+                <h4 class="text-gradient mb-3">
+                    <i class="fas fa-chart-line"></i> Ваш прогресс
+                </h4>
+                <div class="row text-center">
+                    <div class="col-4">
+                        <div class="p-2">
+                            <div class="text-gradient fw-bold fs-4">{{ user_progress.total_score }}</div>
+                            <small class="text-muted">Очки</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-2">
+                            <div class="text-gradient fw-bold fs-4">{{ user_progress.completed_topics|length }}</div>
+                            <small class="text-muted">Уроки</small>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="p-2">
+                            <span class="badge bg-warning fs-6">{{ user_progress.level }}</span>
+                            <br><small class="text-muted">Уровень</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Activity Feed -->
+            <div class="glass-effect p-4">
+                <h4 class="text-gradient mb-3">
+                    <i class="fas fa-rss"></i> Лента активности
+                </h4>
+                {% if activities %}
+                    <div class="activity-feed" style="max-height: 400px; overflow-y: auto;">
+                        {% for activity in activities %}
+                        <div class="activity-item mb-3 p-3 rounded" style="background: rgba(255,255,255,0.05);">
+                            <div class="d-flex align-items-start">
+                                <div class="activity-icon me-3">
+                                    {% if activity.type == 'quiz_perfect' %}
+                                        <i class="fas fa-star text-warning"></i>
+                                    {% elif activity.type == 'quiz_excellent' %}
+                                        <i class="fas fa-thumbs-up text-success"></i>
+                                    {% elif activity.type == 'level_up' %}
+                                        <i class="fas fa-arrow-up text-info"></i>
+                                    {% elif activity.type == 'new_friend' %}
+                                        <i class="fas fa-user-plus text-primary"></i>
+                                    {% else %}
+                                        <i class="fas fa-check text-secondary"></i>
+                                    {% endif %}
+                                </div>
+                                <div class="flex-grow-1">
+                                    <div class="fw-bold">{{ activity.friend_name }}</div>
+                                    <div class="text-muted small">
+                                        {% if activity.type == 'quiz_perfect' %}
+                                            Получил идеальный результат в "{{ activity.data.lesson_name }}" 
+                                            ({{ activity.data.score }}/{{ activity.data.total_questions }})
+                                        {% elif activity.type == 'quiz_excellent' %}
+                                            Отлично справился с "{{ activity.data.lesson_name }}" 
+                                            ({{ activity.data.score }}/{{ activity.data.total_questions }})
+                                        {% elif activity.type == 'level_up' %}
+                                            Повысил уровень с {{ activity.data.old_level }} до {{ activity.data.new_level }}!
+                                        {% elif activity.type == 'new_friend' %}
+                                            Подружился с {{ activity.data.friend_name }}
+                                        {% elif activity.type == 'lesson_completed' %}
+                                            Завершил урок "{{ activity.data.lesson_name }}" 
+                                            ({{ activity.data.score }}/{{ activity.data.total_questions }})
+                                        {% endif %}
+                                    </div>
+                                    <div class="text-muted small">
+                                        <i class="fas fa-clock"></i> {{ activity.created_at[:10] }}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-3">
+                        <i class="fas fa-rss fa-2x mb-2"></i>
+                        <p>Лента активности пуста.<br>Добавьте друзей, чтобы видеть их достижения!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Additional Social Styles -->
+<style>
+    .hover-card {
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    
+    .hover-card:hover {
+        background: rgba(255,255,255,0.1) !important;
+        transform: translateY(-2px);
+    }
+    
+    .activity-feed::-webkit-scrollbar {
+        width: 6px;
+    }
+    
+    .activity-feed::-webkit-scrollbar-track {
+        background: rgba(255,255,255,0.1);
+        border-radius: 3px;
+    }
+    
+    .activity-feed::-webkit-scrollbar-thumb {
+        background: rgba(100,255,218,0.3);
+        border-radius: 3px;
+    }
+    
+    .activity-item {
+        border-left: 3px solid rgba(100,255,218,0.3);
+        transition: all 0.3s ease;
+    }
+    
+    .activity-item:hover {
+        border-left-color: rgba(100,255,218,0.7);
+        transform: translateX(5px);
+    }
+</style>
+{% endblock %}

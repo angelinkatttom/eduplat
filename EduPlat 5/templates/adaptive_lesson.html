@@ -1,0 +1,599 @@
+{% extends "base.html" %}
+
+{% block title %}{{ lesson.title }} - Виртуозо{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Индикатор эмоционального состояния -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="emotional-state-indicator">
+                <div class="state-badge state-{{ emotional_state }}">
+                    <i class="fas fa-heart me-2"></i>
+                    <span id="emotionalStateText">
+                        {% if emotional_state == 'positive' %}
+                            Отличное настроение! 😊
+                        {% elif emotional_state == 'neutral' %}
+                            Нормальное состояние 😐
+                        {% elif emotional_state == 'negative' %}
+                            Нужна поддержка 😔
+                        {% else %}
+                            Требуется помощь 😰
+                        {% endif %}
+                    </span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Основной контент урока -->
+    <div class="row">
+        <div class="col-12 col-lg-8">
+            <div class="lesson-content neon-card">
+                <div class="lesson-header">
+                    <h1 class="lesson-title">{{ lesson.title }}</h1>
+                    <div class="lesson-meta">
+                        <span class="difficulty-badge difficulty-{{ adaptation.comprehensive_adaptation.adaptations.lesson.content_adaptation.complexity }}">
+                            Сложность: {{ adaptation.comprehensive_adaptation.adaptations.lesson.content_adaptation.complexity }}
+                        </span>
+                        <span class="pace-badge pace-{{ adaptation.comprehensive_adaptation.pace }}">
+                            Темп: {{ adaptation.comprehensive_adaptation.pace }}
+                        </span>
+                    </div>
+                </div>
+                
+                <div class="lesson-body">
+                    <div class="content-section">
+                        <h3>📚 Содержание урока</h3>
+                        <div class="content-text" id="lessonContent">
+                            {{ lesson.content }}
+                        </div>
+                    </div>
+                    
+                    <!-- Адаптивные элементы -->
+                    <div class="adaptive-elements">
+                        <!-- Адаптивные подсказки -->
+                        {% if adaptation.comprehensive_adaptation.adaptations.lesson.interactivity_adaptation.hint_availability == 'always' %}
+                        <div class="hint-section">
+                            <button class="btn btn-info hint-btn" onclick="showHint()">
+                                <i class="fas fa-lightbulb me-2"></i>Подсказка
+                            </button>
+                        </div>
+                        {% endif %}
+                        
+                        <!-- Адаптивные задания -->
+                        <div class="tasks-section">
+                            <h4>🎯 Задания</h4>
+                            <div class="task-list" id="taskList">
+                                <!-- Задания будут загружены динамически -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Боковая панель с адаптациями -->
+        <div class="col-12 col-lg-4">
+            <div class="adaptation-panel">
+                <!-- Адаптации аватара -->
+                <div class="adaptation-card">
+                    <h5><i class="fas fa-robot me-2"></i>Адаптации аватара</h5>
+                    <div class="adaptation-details">
+                        <div class="adaptation-item">
+                            <strong>Стиль голоса:</strong>
+                            <span class="adaptation-value">{{ adaptation.comprehensive_adaptation.adaptations.avatar.voice.tone }}</span>
+                        </div>
+                        <div class="adaptation-item">
+                            <strong>Скорость речи:</strong>
+                            <span class="adaptation-value">{{ adaptation.comprehensive_adaptation.adaptations.avatar.voice.speed }}</span>
+                        </div>
+                        <div class="adaptation-item">
+                            <strong>Жесты:</strong>
+                            <span class="adaptation-value">{{ adaptation.comprehensive_adaptation.adaptations.avatar.gestures.type }}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Адаптации геймификации -->
+                <div class="adaptation-card">
+                    <h5><i class="fas fa-gamepad me-2"></i>Игровые элементы</h5>
+                    <div class="adaptation-details">
+                        <div class="adaptation-item">
+                            <strong>Базовые очки:</strong>
+                            <span class="adaptation-value">{{ adaptation.comprehensive_adaptation.adaptations.gamification.points_system.base_points }}</span>
+                        </div>
+                        <div class="adaptation-item">
+                            <strong>Множитель:</strong>
+                            <span class="adaptation-value">{{ adaptation.comprehensive_adaptation.adaptations.gamification.points_system.bonus_multiplier }}x</span>
+                        </div>
+                        <div class="adaptation-item">
+                            <strong>Значки:</strong>
+                            <span class="adaptation-value">{{ adaptation.comprehensive_adaptation.adaptations.gamification.badges.difficulty_threshold }}</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Рекомендации -->
+                <div class="recommendations-card">
+                    <h5><i class="fas fa-lightbulb me-2"></i>Рекомендации</h5>
+                    <div class="recommendations-list">
+                        {% for recommendation in adaptation.comprehensive_adaptation.recommendations.avatar %}
+                        <div class="recommendation-item">
+                            <i class="fas fa-check-circle me-2"></i>
+                            {{ recommendation }}
+                        </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Кнопка завершения урока -->
+    <div class="row mt-4">
+        <div class="col-12 text-center">
+            <button class="btn btn-success btn-lg" onclick="completeLesson()">
+                <i class="fas fa-check me-2"></i>Завершить урок
+            </button>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Индикатор эмоционального состояния */
+.emotional-state-indicator {
+    margin-bottom: 2rem;
+}
+
+.state-badge {
+    display: inline-block;
+    padding: 0.75rem 1.5rem;
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+}
+
+.state-positive {
+    background: linear-gradient(135deg, #10b981, #34d399);
+    color: white;
+    box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+}
+
+.state-neutral {
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: white;
+    box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+}
+
+.state-negative {
+    background: linear-gradient(135deg, #f59e0b, #fbbf24);
+    color: white;
+    box-shadow: 0 4px 15px rgba(245, 158, 11, 0.3);
+}
+
+.state-frustrated {
+    background: linear-gradient(135deg, #ef4444, #f87171);
+    color: white;
+    box-shadow: 0 4px 15px rgba(239, 68, 68, 0.3);
+}
+
+/* Заголовок урока */
+.lesson-header {
+    margin-bottom: 2rem;
+}
+
+.lesson-title {
+    color: #fff;
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+.lesson-meta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.difficulty-badge, .pace-badge {
+    padding: 0.5rem 1rem;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.difficulty-simplified {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+    border: 1px solid #10b981;
+}
+
+.difficulty-standard {
+    background: rgba(99, 102, 241, 0.2);
+    color: #6366f1;
+    border: 1px solid #6366f1;
+}
+
+.difficulty-challenging {
+    background: rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+    border: 1px solid #ef4444;
+}
+
+.pace-slow {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+    border: 1px solid #10b981;
+}
+
+.pace-normal {
+    background: rgba(99, 102, 241, 0.2);
+    color: #6366f1;
+    border: 1px solid #6366f1;
+}
+
+.pace-fast {
+    background: rgba(245, 158, 11, 0.2);
+    color: #f59e0b;
+    border: 1px solid #f59e0b;
+}
+
+/* Контент урока */
+.content-section {
+    margin-bottom: 2rem;
+}
+
+.content-text {
+    color: #e5e7eb;
+    line-height: 1.6;
+    font-size: 1.1rem;
+}
+
+/* Адаптивные элементы */
+.adaptive-elements {
+    margin-top: 2rem;
+}
+
+.hint-section {
+    margin-bottom: 1.5rem;
+}
+
+.hint-btn {
+    background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 20px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.hint-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4);
+}
+
+.tasks-section h4 {
+    color: #fff;
+    margin-bottom: 1rem;
+}
+
+.task-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+/* Панель адаптаций */
+.adaptation-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.adaptation-card, .recommendations-card {
+    background: rgba(99, 102, 241, 0.1);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 15px;
+    padding: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.adaptation-card:hover, .recommendations-card:hover {
+    background: rgba(99, 102, 241, 0.15);
+    border-color: rgba(99, 102, 241, 0.5);
+}
+
+.adaptation-card h5, .recommendations-card h5 {
+    color: #fff;
+    margin-bottom: 1rem;
+    font-weight: 600;
+}
+
+.adaptation-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.adaptation-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.adaptation-item:last-child {
+    border-bottom: none;
+}
+
+.adaptation-value {
+    color: #6366f1;
+    font-weight: 600;
+}
+
+.recommendations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.recommendation-item {
+    color: #e5e7eb;
+    font-size: 0.9rem;
+    padding: 0.5rem 0;
+}
+
+.recommendation-item i {
+    color: #10b981;
+}
+
+/* Кнопка завершения */
+.btn-success {
+    background: linear-gradient(135deg, #10b981, #34d399);
+    border: none;
+    padding: 1rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.btn-success:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(16, 185, 129, 0.4);
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .lesson-meta {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+    
+    .adaptation-panel {
+        margin-top: 2rem;
+    }
+    
+    .adaptation-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.25rem;
+    }
+}
+</style>
+
+<script>
+// Данные адаптации
+const adaptationData = {{ adaptation | tojson }};
+
+// Инициализация урока
+document.addEventListener('DOMContentLoaded', function() {
+    initializeLesson();
+    loadAdaptiveTasks();
+    setupEmotionalSupport();
+});
+
+function initializeLesson() {
+    // Применяем адаптации к контенту
+    const content = document.getElementById('lessonContent');
+    const complexity = adaptationData.comprehensive_adaptation.adaptations.lesson.content_adaptation.complexity;
+    
+    if (complexity === 'simplified') {
+        content.style.fontSize = '1.2rem';
+        content.style.lineHeight = '1.8';
+    } else if (complexity === 'challenging') {
+        content.style.fontSize = '1rem';
+        content.style.lineHeight = '1.4';
+    }
+}
+
+function loadAdaptiveTasks() {
+    const taskList = document.getElementById('taskList');
+    const taskType = adaptationData.comprehensive_adaptation.adaptations.lesson.task_type;
+    
+    // Генерируем задания на основе адаптации
+    const tasks = generateTasks(taskType);
+    
+    tasks.forEach((task, index) => {
+        const taskElement = createTaskElement(task, index);
+        taskList.appendChild(taskElement);
+    });
+}
+
+function generateTasks(taskType) {
+    const baseTasks = [
+        { id: 1, text: 'Прочитайте текст и ответьте на вопросы', type: 'reading' },
+        { id: 2, text: 'Решите историческую задачу', type: 'problem_solving' },
+        { id: 3, text: 'Сравните два исторических периода', type: 'comparison' }
+    ];
+    
+    // Адаптируем задания на основе типа
+    if (taskType === 'scaffolded') {
+        return baseTasks.map(task => ({
+            ...task,
+            text: task.text + ' (с пошаговыми инструкциями)',
+            difficulty: 'easy'
+        }));
+    } else if (taskType === 'creative') {
+        return baseTasks.map(task => ({
+            ...task,
+            text: task.text + ' (творческий подход)',
+            difficulty: 'hard'
+        }));
+    }
+    
+    return baseTasks;
+}
+
+function createTaskElement(task, index) {
+    const taskDiv = document.createElement('div');
+    taskDiv.className = 'task-item';
+    taskDiv.innerHTML = `
+        <div class="task-content">
+            <div class="task-number">${index + 1}</div>
+            <div class="task-text">${task.text}</div>
+            <div class="task-actions">
+                <button class="btn btn-sm btn-outline-primary" onclick="startTask(${task.id})">
+                    Начать
+                </button>
+            </div>
+        </div>
+    `;
+    
+    return taskDiv;
+}
+
+function startTask(taskId) {
+    // Логика начала задания
+    console.log(`Начинаем задание ${taskId}`);
+}
+
+function showHint() {
+    // Показываем подсказку на основе адаптации
+    const hintLevel = adaptationData.comprehensive_adaptation.adaptations.lesson.interactivity_adaptation.hint_availability;
+    
+    if (hintLevel === 'always') {
+        alert('Подсказка: Обратите внимание на ключевые слова в тексте');
+    }
+}
+
+function setupEmotionalSupport() {
+    const emotionalState = adaptationData.comprehensive_adaptation.emotional_state;
+    
+    if (emotionalState === 'frustrated' || emotionalState === 'negative') {
+        // Добавляем дополнительные элементы поддержки
+        addSupportElements();
+    }
+}
+
+function addSupportElements() {
+    const supportDiv = document.createElement('div');
+    supportDiv.className = 'support-section';
+    supportDiv.innerHTML = `
+        <div class="support-message">
+            <i class="fas fa-heart me-2"></i>
+            <span>Мы здесь, чтобы помочь! Если что-то не получается, не переживайте - попробуйте еще раз.</span>
+        </div>
+    `;
+    
+    document.querySelector('.adaptive-elements').prepend(supportDiv);
+}
+
+function completeLesson() {
+    // Собираем данные урока
+    const lessonData = {
+        accuracy: 0.8, // Примерное значение
+        retry_count: 0,
+        hint_usage: 0,
+        response_time: 2000,
+        completion_time: 30000,
+        difficulty: adaptationData.comprehensive_adaptation.difficulty
+    };
+    
+    // Отправляем данные на сервер
+    fetch(`/lesson/{{ lesson.id }}/complete`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(lessonData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            alert('Урок завершен успешно!');
+            window.location.href = '/learn';
+        } else {
+            alert('Ошибка при завершении урока');
+        }
+    })
+    .catch(error => {
+        console.error('Ошибка:', error);
+        alert('Произошла ошибка при завершении урока');
+    });
+}
+
+// Стили для задач
+const taskStyles = `
+    .task-item {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+        transition: all 0.3s ease;
+    }
+    
+    .task-item:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: rgba(99, 102, 241, 0.5);
+    }
+    
+    .task-content {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .task-number {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: white;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 600;
+        flex-shrink: 0;
+    }
+    
+    .task-text {
+        color: #e5e7eb;
+        flex-grow: 1;
+    }
+    
+    .support-section {
+        background: rgba(16, 185, 129, 0.1);
+        border: 1px solid rgba(16, 185, 129, 0.3);
+        border-radius: 10px;
+        padding: 1rem;
+        margin-bottom: 1rem;
+    }
+    
+    .support-message {
+        color: #10b981;
+        font-weight: 500;
+    }
+`;
+
+// Добавляем стили
+const styleSheet = document.createElement('style');
+styleSheet.textContent = taskStyles;
+document.head.appendChild(styleSheet);
+</script>
+{% endblock %}
+
+

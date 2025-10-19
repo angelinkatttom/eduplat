@@ -1,0 +1,436 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Виртуозо{% endblock %}
+
+{% block content %}
+<!-- Floating Particles Background -->
+<div class="particles-bg">
+    <div class="particle" style="left: 10%; width: 6px; height: 6px; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 20%; width: 4px; height: 4px; animation-delay: 1s;"></div>
+    <div class="particle" style="left: 30%; width: 8px; height: 8px; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 40%; width: 5px; height: 5px; animation-delay: 3s;"></div>
+    <div class="particle" style="left: 50%; width: 7px; height: 7px; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 60%; width: 4px; height: 4px; animation-delay: 5s;"></div>
+    <div class="particle" style="left: 70%; width: 6px; height: 6px; animation-delay: 1.5s;"></div>
+    <div class="particle" style="left: 80%; width: 5px; height: 5px; animation-delay: 2.5s;"></div>
+    <div class="particle" style="left: 90%; width: 7px; height: 7px; animation-delay: 3.5s;"></div>
+</div>
+
+<div class="container py-5">
+    <!-- Hero Section -->
+    <div class="row justify-content-center text-center mb-4">
+        <div class="col-12 col-lg-10">
+            <h1 class="display-4 fw-bold mb-3 hero-text">
+                <span class="hero-emoji">👋</span> Добро пожаловать в Виртуозо!
+            </h1>
+            <p class="lead mb-4 float-up">
+                🚀 Твой интерактивный портал к знаниям с уроками и играми
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-2 mb-4 float-up">
+                <span class="badge bg-primary pulse-slow">✨ Интерактивно</span>
+                <span class="badge bg-success pulse-slow">🎯 Эффективно</span>
+                <span class="badge bg-info pulse-slow">🎉 Увлекательно</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- User Progress Overview -->
+    {% if user_progress %}
+    <div class="row justify-content-center mb-4">
+        <div class="col-12 col-lg-10">
+            <div class="glass-effect p-3 mb-4">
+                <h5 class="text-gradient mb-3 text-center">🎯 Твой прогресс</h5>
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="mini-progress flex-grow-1">
+                        <div class="progress-bar" style="width: {{ user_progress.progress_percentage }}%"></div>
+                    </div>
+                    <span class="text-muted small">{{ user_progress.completed_topics }}/{{ user_progress.total_topics }}</span>
+                </div>
+                <div class="d-flex align-items-center justify-content-center gap-3">
+                    <span class="badge bg-warning">{{ user_progress.level }}</span>
+                    <span class="text-gradient fw-bold">{{ user_progress.total_score }} очков</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Adaptive Tests Banner - Gen Alpha Style -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-12 col-lg-10">
+            <div class="tiktok-banner">
+                <div class="floating-emojis">
+                    <span class="emoji-float" style="animation-delay: 0s;">🎯</span>
+                    <span class="emoji-float" style="animation-delay: 0.5s;">🔥</span>
+                    <span class="emoji-float" style="animation-delay: 1s;">⚡</span>
+                    <span class="emoji-float" style="animation-delay: 1.5s;">🚀</span>
+                    <span class="emoji-float" style="animation-delay: 2s;">💯</span>
+                </div>
+                
+                <div class="banner-content text-center">
+                    <h2 class="banner-title mb-4">
+                        🎵 Сделай своё обучение таким же классным как TikTok!
+                    </h2>
+                    
+                    <a href="{{ url_for('avatar') }}" class="btn-tiktok">
+                        <span class="btn-icon-left">🎮</span>
+                        Пройти прикольные тесты
+                        <span class="btn-icon-right">✨</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Subjects Grid -->
+    <div class="row justify-content-center">
+        <div class="col-12">
+            <h2 class="text-center mb-4 text-gradient">🎓 Выбери предмет</h2>
+            
+            <div class="row g-3 mb-4">
+                {% for subject in subjects %}
+                <div class="col-12 col-sm-6 col-lg-4">
+                    <div class="card h-100 portal-card {{ 'neon-border' if subject.active else '' }}">
+                        <div class="card-body text-center d-flex flex-column">
+                            <!-- Subject Icon -->
+                            <div class="mb-2">
+                                <div class="subject-icon {{ 'sparkle' if subject.active else '' }}">
+                                    {% if subject.name == "История" %}
+                                        📜
+                                    {% elif subject.name == "Математика" %}
+                                        🔢
+                                    {% elif subject.name == "Физика" %}
+                                        🔬
+                                    {% elif subject.name == "Химия" %}
+                                        ⚗️
+                                    {% elif subject.name == "Биология" %}
+                                        🧬
+                                    {% elif subject.name == "Литература" %}
+                                        📚
+                                    {% endif %}
+                                </div>
+                            </div>
+                            
+                            <h5 class="card-title mb-2 text-white fw-bold">{{ subject.name }}</h5>
+                            
+                            <!-- Mobile Progress Bar -->
+                            {% if subject.active and subject.progress is defined %}
+                                <div class="mb-3">
+                                    <div class="d-flex justify-content-between align-items-center mb-1">
+                                        <small class="text-muted">Прогресс</small>
+                                        <small class="text-success">{{ subject.progress }}%</small>
+                                    </div>
+                                    <div class="mini-progress">
+                                        <div class="progress-bar bg-success" style="width: {{ subject.progress }}%"></div>
+                                    </div>
+                                </div>
+                            {% endif %}
+                            
+                            <div class="mt-auto">
+                                {% if subject.active %}
+                                    <a href="{{ url_for(subject.route) }}" class="btn btn-neon w-100 mb-2">
+                                        <i class="fas fa-rocket me-1"></i>Поехали!
+                                    </a>
+                                    <small class="text-success d-block"><i class="fas fa-check-circle me-1"></i>Доступно</small>
+                                {% else %}
+                                    <button class="btn btn-secondary w-100 mb-2" disabled>
+                                        <i class="fas fa-lock me-1"></i>Скоро
+                                    </button>
+                                    <small class="text-muted d-block"><i class="fas fa-clock me-1"></i>В разработке</small>
+                                {% endif %}
+                            </div>
+                        </div>
+                        
+                        {% if subject.active %}
+                            <div class="card-footer text-center" style="background: var(--neon-gradient);">
+                                <small class="text-white fw-bold">🚀 Готов!</small>
+                            </div>
+                        {% else %}
+                            <div class="card-footer bg-secondary text-center">
+                                <small>🔨 Готовим</small>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="row mb-5">
+        <div class="col-12">
+            <h3 class="text-center mb-4 text-gradient">🌟 Почему Виртуозо крут?</h3>
+            
+            <div class="row g-4">
+                <div class="col-md-4 text-center">
+                    <div class="glass-effect p-4 h-100">
+                        <div class="mb-3">
+                            <span style="font-size: 3rem;">🎬</span>
+                        </div>
+                        <h5 class="text-gradient">Крутые видео</h5>
+                        <p class="text-muted">Цифровые аватары и интерактивные презентации — скучно не будет!</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 text-center">
+                    <div class="glass-effect p-4 h-100">
+                        <div class="mb-3">
+                            <span style="font-size: 3rem;">🎮</span>
+                        </div>
+                        <h5 class="text-gradient">Игровые квизы</h5>
+                        <p class="text-muted">Проверяй знания в формате игры — с мгновенной обратной связью</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 text-center">
+                    <div class="glass-effect p-4 h-100">
+                        <div class="mb-3">
+                            <span style="font-size: 3rem;">🏆</span>
+                        </div>
+                        <h5 class="text-gradient">Система наград</h5>
+                        <p class="text-muted">Зарабатывай очки, получай бейджи и повышай свой уровень!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Achievement Badges Panel -->
+    <div class="row justify-content-center achievement-panel">
+        <div class="col-lg-10">
+            <div class="glass-effect p-4">
+                <h4 class="text-center mb-4 text-gradient">🏅 Твои достижения</h4>
+                
+                <div class="row g-3">
+                    <!-- Achievement badges will be populated by backend -->
+                    {% if achievements %}
+                        {% for achievement in achievements %}
+                        <div class="col-6 col-md-3">
+                            <div class="achievement-badge {{ 'unlocked' if achievement.unlocked else 'locked' }}">
+                                <div class="achievement-icon">{{ achievement.icon }}</div>
+                                <h6 class="mb-1">{{ achievement.name }}</h6>
+                                <small class="text-muted">{{ achievement.description }}</small>
+                                {% if achievement.unlocked %}
+                                    <div class="mt-2">
+                                        <span class="badge bg-success">✓ Получено</span>
+                                    </div>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="col-6 col-md-3">
+                            <div class="achievement-badge">
+                                <div class="achievement-icon">🌟</div>
+                                <h6 class="mb-1">Первый шаг</h6>
+                                <small class="text-muted">Начни первый урок</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="achievement-badge">
+                                <div class="achievement-icon">📚</div>
+                                <h6 class="mb-1">Эрудит</h6>
+                                <small class="text-muted">Пройди 5 уроков</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="achievement-badge">
+                                <div class="achievement-icon">🏛️</div>
+                                <h6 class="mb-1">Историк</h6>
+                                <small class="text-muted">Изучи всю историю</small>
+                            </div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="achievement-badge">
+                                <div class="achievement-icon">👑</div>
+                                <h6 class="mb-1">Гений</h6>
+                                <small class="text-muted">Достигни Gold уровня</small>
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+                
+                <div class="text-center mt-4">
+                    <a href="{{ url_for('progress') }}" class="btn btn-neon">
+                        <i class="fas fa-chart-line me-2"></i>Посмотреть весь прогресс
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Call to Action -->
+    <div class="row justify-content-center mt-5">
+        <div class="col-lg-8 text-center">
+            <div class="p-4">
+                <h3 class="text-gradient mb-3">🎯 Готов стать умнее?</h3>
+                <p class="lead mb-4">Присоединяйся к тысячам студентов, которые уже изучают с Виртуозо!</p>
+                <a href="{{ url_for('select_class') }}" class="btn btn-neon btn-lg emoji-bounce">
+                    🚀 Начать обучение прямо сейчас!
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.tiktok-banner {
+    background: linear-gradient(135deg, #ff0050 0%, #00f2ea 100%);
+    border-radius: 30px;
+    padding: 3rem 2rem;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(255, 0, 80, 0.4);
+    animation: bannerPulse 3s ease-in-out infinite;
+}
+
+@keyframes bannerPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 20px 60px rgba(255, 0, 80, 0.4);
+    }
+    50% {
+        transform: scale(1.02);
+        box-shadow: 0 25px 80px rgba(0, 242, 234, 0.5);
+    }
+}
+
+.floating-emojis {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.emoji-float {
+    position: absolute;
+    font-size: 3rem;
+    animation: emojiFloat 4s ease-in-out infinite;
+}
+
+.emoji-float:nth-child(1) { top: 10%; left: 10%; }
+.emoji-float:nth-child(2) { top: 20%; right: 15%; }
+.emoji-float:nth-child(3) { bottom: 20%; left: 20%; }
+.emoji-float:nth-child(4) { top: 60%; right: 25%; }
+.emoji-float:nth-child(5) { bottom: 15%; right: 10%; }
+
+@keyframes emojiFloat {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+        opacity: 0.6;
+    }
+    50% {
+        transform: translateY(-30px) rotate(10deg);
+        opacity: 1;
+    }
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+}
+
+.banner-title {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.5);
+    animation: titleWave 2s ease-in-out infinite;
+}
+
+@keyframes titleWave {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.btn-tiktok {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    background: #fff;
+    color: #ff0050;
+    font-size: 1.5rem;
+    font-weight: 900;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    border: none;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+.btn-tiktok:hover {
+    transform: scale(1.1) rotate(-2deg);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.5);
+    color: #ff0050;
+}
+
+.btn-icon-left, .btn-icon-right {
+    font-size: 2rem;
+    animation: iconBounce 1s ease-in-out infinite;
+}
+
+.btn-icon-right {
+    animation-delay: 0.5s;
+}
+
+@keyframes iconBounce {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.3); }
+}
+
+@media (max-width: 768px) {
+    .tiktok-banner {
+        padding: 2rem 1rem;
+    }
+    
+    .banner-title {
+        font-size: 1.5rem;
+    }
+    
+    .btn-tiktok {
+        font-size: 1.2rem;
+        padding: 0.8rem 2rem;
+    }
+    
+    .emoji-float {
+        font-size: 2rem;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Animate progress bars
+    const progressBars = document.querySelectorAll('.progress-bar');
+    progressBars.forEach(bar => {
+        const width = bar.style.width;
+        bar.style.width = '0%';
+        setTimeout(() => {
+            bar.style.width = width;
+        }, 500);
+    });
+    
+    // Add floating animation to cards
+    const cards = document.querySelectorAll('.portal-card');
+    cards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+        card.classList.add('float-up');
+    });
+    
+    // Sparkle effect for achievement badges
+    const badges = document.querySelectorAll('.achievement-badge');
+    badges.forEach(badge => {
+        badge.addEventListener('mouseenter', function() {
+            this.style.animation = 'pulseGlow 0.6s ease-in-out';
+        });
+        badge.addEventListener('animationend', function() {
+            this.style.animation = '';
+        });
+    });
+});
+</script>
+{% endblock %}

@@ -1,0 +1,222 @@
+{% extends "base.html" %}
+
+{% block title %}Эмоциональный тест - Виртуозо{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+            <div class="card neon-card">
+                <div class="card-header text-center">
+                    <h2 class="mb-0">😊 Эмоциональный тест</h2>
+                    <p class="text-muted">Перед началом урока давайте узнаем, как ты себя чувствуешь</p>
+                </div>
+                <div class="card-body">
+                    <form id="emotionalTestForm" method="POST" action="{{ url_for('submit_emotional_test', lesson_id=lesson_id) }}">
+                        {% for question in questions %}
+                        <div class="question-block mb-4">
+                            <h5 class="question-text">{{ question.question }}</h5>
+                            <div class="options-container">
+                                {% for option in question.options %}
+                                <div class="form-check option-item">
+                                    <input class="form-check-input" type="radio" 
+                                           name="question_{{ question.id }}" 
+                                           id="question_{{ question.id }}_{{ loop.index }}" 
+                                           value="{{ option.value }}" required>
+                                    <label class="form-check-label option-label" 
+                                           for="question_{{ question.id }}_{{ loop.index }}">
+                                        {{ option.text }}
+                                    </label>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                        
+                        <div class="text-center mt-4">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-heart me-2"></i>Начать урок
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.question-block {
+    background: rgba(99, 102, 241, 0.1);
+    border-radius: 15px;
+    padding: 1.5rem;
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    transition: all 0.3s ease;
+}
+
+.question-block:hover {
+    background: rgba(99, 102, 241, 0.15);
+    border-color: rgba(99, 102, 241, 0.5);
+}
+
+.question-text {
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 1rem;
+}
+
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.option-item {
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    padding: 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+}
+
+.option-item:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(99, 102, 241, 0.5);
+    transform: translateX(5px);
+}
+
+.option-label {
+    color: #fff;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin: 0;
+    padding-left: 0.5rem;
+}
+
+.form-check-input:checked + .option-label {
+    color: #6366f1;
+    font-weight: 600;
+}
+
+.form-check-input:checked {
+    background-color: #6366f1;
+    border-color: #6366f1;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #6366f1, #ec4899);
+    border: none;
+    padding: 0.75rem 2rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    border-radius: 25px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(99, 102, 241, 0.4);
+}
+
+/* Анимации */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.question-block {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.question-block:nth-child(1) { animation-delay: 0.1s; }
+.question-block:nth-child(2) { animation-delay: 0.2s; }
+.question-block:nth-child(3) { animation-delay: 0.3s; }
+.question-block:nth-child(4) { animation-delay: 0.4s; }
+.question-block:nth-child(5) { animation-delay: 0.5s; }
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .options-container {
+        gap: 0.25rem;
+    }
+    
+    .option-item {
+        padding: 0.5rem;
+    }
+    
+    .option-label {
+        font-size: 1rem;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Добавляем интерактивность к опциям
+    const optionItems = document.querySelectorAll('.option-item');
+    
+    optionItems.forEach(item => {
+        item.addEventListener('click', function() {
+            // Убираем выделение с других опций в этой группе
+            const questionBlock = this.closest('.question-block');
+            const otherItems = questionBlock.querySelectorAll('.option-item');
+            otherItems.forEach(otherItem => {
+                otherItem.classList.remove('selected');
+            });
+            
+            // Выделяем текущую опцию
+            this.classList.add('selected');
+            
+            // Отмечаем радио-кнопку
+            const radio = this.querySelector('input[type="radio"]');
+            radio.checked = true;
+        });
+    });
+    
+    // Валидация формы
+    const form = document.getElementById('emotionalTestForm');
+    form.addEventListener('submit', function(e) {
+        const questions = document.querySelectorAll('.question-block');
+        let allAnswered = true;
+        
+        questions.forEach(question => {
+            const radioInputs = question.querySelectorAll('input[type="radio"]');
+            const isAnswered = Array.from(radioInputs).some(input => input.checked);
+            
+            if (!isAnswered) {
+                allAnswered = false;
+                question.style.borderColor = '#ef4444';
+                question.style.background = 'rgba(239, 68, 68, 0.1)';
+            } else {
+                question.style.borderColor = 'rgba(99, 102, 241, 0.3)';
+                question.style.background = 'rgba(99, 102, 241, 0.1)';
+            }
+        });
+        
+        if (!allAnswered) {
+            e.preventDefault();
+            alert('Пожалуйста, ответьте на все вопросы');
+        }
+    });
+});
+
+// Стили для выбранных опций
+const style = document.createElement('style');
+style.textContent = `
+    .option-item.selected {
+        background: rgba(99, 102, 241, 0.2) !important;
+        border-color: #6366f1 !important;
+        transform: translateX(5px);
+    }
+`;
+document.head.appendChild(style);
+</script>
+{% endblock %}
+
+

@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block title %}Урок: {{ topic.name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Page Header -->
+    <div class="row justify-content-center text-center mb-4">
+        <div class="col-lg-10">
+            <h1 class="display-6 fw-bold mb-2 text-gradient">{{ topic.name }}</h1>
+            <p class="lead text-muted">{{ topic.description }}</p>
+            
+            <!-- Progress Badge -->
+            <div class="mb-3">
+                <span class="badge bg-primary fs-6">📚 {{ class_num }} класс</span>
+                <span class="badge bg-success fs-6 ms-2">{{ topic.microlessons|length }} микроуроков</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <!-- Microlessons Grid -->
+            <div class="row g-4 mb-5">
+                {% for microlesson in topic.microlessons %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card portal-card h-100">
+                        <div class="card-body text-center">
+                            <!-- Microlesson Icon -->
+                            <div class="mb-3">
+                                {% if microlesson.type == 'video' %}
+                                    <div class="subject-icon" style="color: var(--neon-pink);">🎬</div>
+                                {% elif microlesson.type == 'notes' %}
+                                    <div class="subject-icon" style="color: var(--neon-blue);">📝</div>
+                                {% elif microlesson.type == 'slides' %}
+                                    <div class="subject-icon" style="color: var(--neon-green);">📊</div>
+                                {% endif %}
+                            </div>
+                            
+                            <h5 class="card-title text-gradient mb-3">{{ microlesson.title }}</h5>
+                            
+                            <!-- Type Badge -->
+                            <div class="mb-3">
+                                {% if microlesson.type == 'video' %}
+                                    <span class="badge bg-danger">Видео</span>
+                                {% elif microlesson.type == 'notes' %}
+                                    <span class="badge bg-info">Конспект</span>
+                                {% elif microlesson.type == 'slides' %}
+                                    <span class="badge bg-success">Слайды</span>
+                                {% endif %}
+                                
+                                {% if microlesson.duration %}
+                                    <span class="badge bg-secondary ms-1">{{ microlesson.duration }}</span>
+                                {% endif %}
+                            </div>
+                            
+                            <!-- Action Button -->
+                            <div class="mt-auto">
+                                <a href="{{ url_for('microlesson', class_num=class_num, topic_id=topic.id, microlesson_id=microlesson.id) }}" 
+                                   class="btn btn-neon w-100">
+                                    {% if microlesson.type == 'video' %}
+                                        <i class="fas fa-play me-2"></i>Смотреть
+                                    {% elif microlesson.type == 'notes' %}
+                                        <i class="fas fa-book-open me-2"></i>Читать
+                                    {% elif microlesson.type == 'slides' %}
+                                        <i class="fas fa-images me-2"></i>Изучать
+                                    {% endif %}
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Learning Path -->
+            <div class="glass-effect p-4 mb-4">
+                <h4 class="text-gradient mb-3">🗺️ Твой путь изучения</h4>
+                <div class="row align-items-center">
+                    <div class="col-md-8">
+                        <p class="mb-2">Рекомендуем пройти микроуроки в следующем порядке:</p>
+                        <ol class="text-muted mb-0">
+                            {% for microlesson in topic.microlessons %}
+                            <li>
+                                {% if microlesson.type == 'video' %}🎬{% elif microlesson.type == 'notes' %}📝{% else %}📊{% endif %}
+                                {{ microlesson.title }}
+                            </li>
+                            {% endfor %}
+                            <li>🧠 Пройти квиз для закрепления</li>
+                            {% if has_minigames %}
+                            <li>🎮 Сыграть в мини-игры для закрепления</li>
+                            {% endif %}
+                        </ol>
+                    </div>
+                    <div class="col-md-4 text-center">
+                        <div style="font-size: 4rem;">🎯</div>
+                        <p class="text-gradient fw-bold">Цель: 100% понимание!</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="text-center">
+                <a href="{{ url_for('quiz', class_num=class_num, topic_id=topic.id) }}" 
+                   class="btn btn-neon btn-lg me-3">
+                    <i class="fas fa-brain me-2"></i>Пройти квиз сразу
+                </a>
+                {% if has_minigames %}
+                <a href="{{ url_for('lesson_minigames', class_num=class_num, lesson_id=topic.id) }}" 
+                   class="btn btn-gradient-primary btn-lg me-3">
+                    <i class="fas fa-gamepad me-2"></i>Мини-игры 
+                    <span class="badge bg-light text-primary ms-1">{{ minigames_count }}</span>
+                </a>
+                {% endif %}
+                <a href="{{ url_for('select_class', class=class_num) }}" 
+                   class="btn btn-secondary btn-lg">
+                    <i class="fas fa-arrow-left me-2"></i>К списку тем
+                </a>
+            </div>
+            
+            <!-- Study Tips -->
+            <div class="mt-5">
+                <div class="row g-3">
+                    <div class="col-md-4">
+                        <div class="achievement-badge">
+                            <div class="achievement-icon">💡</div>
+                            <h6>Совет</h6>
+                            <small>Делай заметки во время просмотра видео</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="achievement-badge">
+                            <div class="achievement-icon">🎯</div>
+                            <h6>Фокус</h6>
+                            <small>Изучай материал внимательно и без спешки</small>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="achievement-badge">
+                            <div class="achievement-icon">🔄</div>
+                            <h6>Повторение</h6>
+                            <small>Повтори сложные моменты несколько раз</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add floating animation to cards
+    const cards = document.querySelectorAll('.portal-card');
+    cards.forEach((card, index) => {
+        card.style.animationDelay = `${index * 0.1}s`;
+        card.classList.add('float-up');
+    });
+    
+    // Add click tracking for microlessons
+    const microlessonLinks = document.querySelectorAll('a[href*="microlesson"]');
+    microlessonLinks.forEach(link => {
+        link.addEventListener('click', function() {
+            // Could add analytics tracking here
+            console.log('Microlesson clicked:', this.href);
+        });
+    });
+});
+</script>
+{% endblock %}

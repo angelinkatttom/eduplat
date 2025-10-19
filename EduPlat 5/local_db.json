@@ -1,0 +1,57 @@
+{
+  "users": {
+    "3701f57d-1589-46d8-826d-5f31e8b22ac1": {
+      "username": "Student",
+      "email": "student@example.com",
+      "created_at": "2025-10-12T20:53:24.997189"
+    }
+  },
+  "quiz_results": {},
+  "user_progress": {},
+  "friendships": {},
+  "social_activities": {},
+  "minigame_results": {},
+  "psych_profiles": {},
+  "adaptive_profiles": {
+    "3701f57d-1589-46d8-826d-5f31e8b22ac1": {
+      "user_id": "3701f57d-1589-46d8-826d-5f31e8b22ac1",
+      "teaching_style": null,
+      "teaching_style_scores": null,
+      "vark_scores": null,
+      "vark_dominant": null,
+      "attention_type": null,
+      "attention_scores": null,
+      "cognitive_profile": null,
+      "cognitive_memory": null,
+      "cognitive_logic": null,
+      "cognitive_speed": null,
+      "temperament_type": null,
+      "temperament_icon": null,
+      "temperament_description": null,
+      "temperament_extraversion": null,
+      "temperament_stability": null,
+      "smeshariki_character": null,
+      "smeshariki_name": null,
+      "smeshariki_icon": null,
+      "smeshariki_description": null,
+      "smeshariki_traits": null,
+      "personality_type": null,
+      "personality_dimensions": null,
+      "personality_scores": null,
+      "motivation_type": null,
+      "motivation_needs": null,
+      "locus_of_control": null,
+      "locus_percentages": null,
+      "current_emotional_state": "moderate",
+      "energy_level": 2.9,
+      "cognitive_load": 3.1,
+      "positive_affect": 2.1,
+      "negative_affect": 2.0,
+      "created_at": "2025-10-13T14:06:55.832775",
+      "updated_at": "2025-10-13T14:06:55.833809",
+      "last_emotional_check": "2025-10-13T14:06:55.833787"
+    }
+  },
+  "daily_streaks": {},
+  "user_badges": {}
+}

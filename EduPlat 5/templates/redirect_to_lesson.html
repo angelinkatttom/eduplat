@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Переход к уроку...</title>
+    <meta charset="utf-8">
+</head>
+<body>
+    <form id="redirectForm" method="POST" action="{{ url_for('start_avatar_lesson') }}">
+        <input type="hidden" name="class_num" value="{{ lesson_data.class_num }}">
+        <input type="hidden" name="section_id" value="{{ lesson_data.section_id }}">
+        <input type="hidden" name="lesson_id" value="{{ lesson_data.lesson_id }}">
+        <input type="hidden" name="avatar_id" value="{{ lesson_data.avatar_id }}">
+    </form>
+    <script>
+        // Automatically submit the form
+        document.getElementById('redirectForm').submit();
+    </script>
+</body>
+</html>

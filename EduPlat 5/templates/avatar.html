@@ -1,0 +1,554 @@
+{% extends "base.html" %}
+
+{% block title %}Мой цифровой аватар - Виртуозо{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-10">
+            <h1 class="display-4 fw-bold mb-3 text-gradient animated-title">
+                🎯 Сделай своё обучение таким же интересным как TikTok!
+            </h1>
+            <p class="lead subtext-animation">
+                Пройди короткие и прикольные тесты, и мы сделаем обучение именно таким, как тебе нравится — крутым, ярким и твоим. 🚀
+            </p>
+        </div>
+    </div>
+
+    <!-- Interactive Call-to-Action Plank -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-10">
+            <div class="interactive-cta-plank">
+                <!-- Animated Icons -->
+                <div class="floating-icons">
+                    <div class="icon-float" style="animation-delay: 0s;">🎮</div>
+                    <div class="icon-float" style="animation-delay: 0.5s;">🧠</div>
+                    <div class="icon-float" style="animation-delay: 1s;">⚡</div>
+                    <div class="icon-float" style="animation-delay: 1.5s;">🎨</div>
+                    <div class="icon-float" style="animation-delay: 2s;">🔥</div>
+                    <div class="icon-float" style="animation-delay: 2.5s;">🎯</div>
+                    <div class="icon-float" style="animation-delay: 3s;">💬</div>
+                </div>
+                
+                <!-- Main Content -->
+                <div class="cta-content text-center">
+                    <div class="progress-circle mb-4">
+                        <svg width="120" height="120">
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8"/>
+                            <circle cx="60" cy="60" r="54" fill="none" stroke="url(#gradient)" stroke-width="8" 
+                                    stroke-dasharray="339.292" stroke-dashoffset="{{ 339.292 * (1 - profile.get_completion_percentage() / 100) }}"
+                                    transform="rotate(-90 60 60)" class="progress-ring"/>
+                            <defs>
+                                <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#6366f1;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#ec4899;stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <div class="progress-percentage">{{ profile.get_completion_percentage() }}%</div>
+                    </div>
+                    
+                    <h3 class="cta-title mb-3">Начни своё путешествие!</h3>
+                    <p class="cta-text mb-4">7 крутых мини-тестов ждут тебя 🎉</p>
+                    
+                    <a href="#tests-section" class="btn btn-cta-special btn-lg pulse-glow">
+                        <span class="btn-icon">🚀</span>
+                        Погнали тестить!
+                        <span class="btn-arrow">→</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- About Me Section - Tests Grid -->
+    <div class="row justify-content-center mb-4" id="tests-section">
+        <div class="col-lg-10 text-center">
+            <h2 class="display-5 fw-bold mb-4 gradient-text">
+                💫 Обо мне
+            </h2>
+            <p class="lead mb-5" style="color: rgba(255, 255, 255, 0.8);">
+                Пройди тесты и узнай, как лучше учиться именно тебе!
+            </p>
+        </div>
+    </div>
+    
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="row g-4">
+                {% for test_key, test_data in tests.items() %}
+                <div class="col-lg-6 col-md-6">
+                    <div class="test-card">
+                        <!-- Test Status -->
+                        <div class="test-status">
+                            {% set test_result = profile[test_key] %}
+                            {% if test_result %}
+                            <span class="status-completed">
+                                <i class="fas fa-check-circle"></i> Пройден
+                            </span>
+                            {% else %}
+                            <span class="status-pending">
+                                <i class="fas fa-clock"></i> Не пройден
+                            </span>
+                            {% endif %}
+                        </div>
+
+                        <!-- Test Icon -->
+                        <div class="test-icon">
+                            <i class="{{ test_data.icon }}"></i>
+                        </div>
+
+                        <!-- Test Content -->
+                        <div class="test-content">
+                            <h4 class="test-title">{{ test_data.title }}</h4>
+                            <p class="test-description">{{ test_data.description }}</p>
+                            
+                            {% if test_result %}
+                            <div class="test-result-preview">
+                                {% set result_desc = get_test_result_description(test_key, test_result) %}
+                                <div class="result-badge" 
+                                     style="background: {{ result_desc.color }}20; color: {{ result_desc.color }};">
+                                    {{ result_desc.title }}
+                                </div>
+                            </div>
+                            {% endif %}
+                        </div>
+
+                        <!-- Test Action -->
+                        <div class="test-action">
+                            {% if test_result %}
+                            <a href="{{ url_for('take_test', test_name=test_key) }}" 
+                               class="btn btn-outline-primary">
+                                <i class="fas fa-redo me-2"></i>Пройти снова
+                            </a>
+                            {% else %}
+                            <a href="{{ url_for('take_test', test_name=test_key) }}" 
+                               class="btn btn-primary">
+                                <i class="fas fa-play me-2"></i>Пройти тест
+                            </a>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <div class="row justify-content-center mt-5">
+        <div class="col-lg-6 text-center">
+            <a href="{{ url_for('index') }}" class="btn btn-secondary btn-lg">
+                <i class="fas fa-home me-2"></i>Вернуться на главную
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+.avatar-profile-card {
+    background: linear-gradient(145deg, var(--dark-card), #16213e);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+    margin-bottom: 2rem;
+}
+
+.avatar-visual {
+    flex-shrink: 0;
+}
+
+.default-avatar i {
+    font-size: 8rem;
+    color: var(--neon-blue);
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.custom-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: var(--neon-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.avatar-info {
+    flex: 1;
+}
+
+.avatar-name {
+    color: var(--neon-blue);
+    font-size: 2rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.completion-bar {
+    background: rgba(255, 255, 255, 0.1);
+    height: 8px;
+    border-radius: 4px;
+    margin-bottom: 0.5rem;
+    overflow: hidden;
+}
+
+.completion-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-pink), var(--neon-blue));
+    border-radius: 4px;
+    transition: width 0.5s ease;
+}
+
+.completion-text {
+    color: #ddd;
+    font-size: 0.9rem;
+}
+
+.personality-summary {
+    margin: 1rem 0;
+    padding: 1rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    border-left: 4px solid var(--neon-pink);
+}
+
+.personality-summary p {
+    color: #ddd;
+    margin: 0;
+    font-style: italic;
+}
+
+.test-card {
+    background: linear-gradient(145deg, var(--dark-card), #16213e);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 20px;
+    padding: 1.5rem;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.test-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--neon-glow);
+    border-color: var(--neon-pink);
+}
+
+.test-status {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+}
+
+.status-completed {
+    color: #10b981;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.status-pending {
+    color: #f59e0b;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.test-icon {
+    text-align: center;
+    margin-bottom: 1rem;
+}
+
+.test-icon i {
+    font-size: 3rem;
+    background: linear-gradient(45deg, var(--neon-blue), var(--neon-purple));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.test-title {
+    color: var(--neon-blue);
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.test-description {
+    color: #ddd;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+}
+
+.test-result-preview {
+    margin-bottom: 1rem;
+}
+
+.result-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    font-weight: bold;
+}
+
+.test-action {
+    margin-top: auto;
+}
+
+.test-action .btn {
+    width: 100%;
+}
+
+/* New Styles for Gen Alpha UX */
+.animated-title {
+    animation: titlePulse 3s ease-in-out infinite;
+}
+
+@keyframes titlePulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+}
+
+.subtext-animation {
+    animation: fadeInUp 1s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.interactive-cta-plank {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(236, 72, 153, 0.15));
+    backdrop-filter: blur(20px);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    padding: 3rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.interactive-cta-plank:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(99, 102, 241, 0.4);
+    border-color: var(--neon-blue);
+}
+
+.floating-icons {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.icon-float {
+    position: absolute;
+    font-size: 2.5rem;
+    animation: float 4s ease-in-out infinite;
+    opacity: 0.3;
+}
+
+.icon-float:nth-child(1) { top: 10%; left: 10%; }
+.icon-float:nth-child(2) { top: 20%; right: 15%; }
+.icon-float:nth-child(3) { bottom: 30%; left: 20%; }
+.icon-float:nth-child(4) { top: 60%; right: 25%; }
+.icon-float:nth-child(5) { bottom: 15%; right: 10%; }
+.icon-float:nth-child(6) { top: 40%; left: 5%; }
+.icon-float:nth-child(7) { bottom: 40%; left: 85%; }
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateY(-20px) rotate(5deg);
+    }
+}
+
+.progress-circle {
+    position: relative;
+    display: inline-block;
+}
+
+.progress-ring {
+    transition: stroke-dashoffset 1s ease;
+}
+
+.progress-percentage {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 2rem;
+    font-weight: 700;
+    background: var(--neon-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.cta-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.cta-text {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.btn-cta-special {
+    background: var(--neon-gradient);
+    border: none;
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.3rem;
+    padding: 1rem 3rem;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-cta-special::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.3);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-cta-special:hover::before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-cta-special:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 40px rgba(99, 102, 241, 0.6);
+}
+
+.btn-icon, .btn-arrow {
+    font-size: 1.5rem;
+    z-index: 1;
+}
+
+.pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(236, 72, 153, 0.6);
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .interactive-cta-plank {
+        padding: 2rem 1rem;
+    }
+    
+    .icon-float {
+        font-size: 1.8rem;
+    }
+    
+    .cta-title {
+        font-size: 1.4rem;
+    }
+    
+    .cta-text {
+        font-size: 1rem;
+    }
+    
+    .btn-cta-special {
+        font-size: 1.1rem;
+        padding: 0.8rem 2rem;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Smooth scroll to tests section
+    const ctaButton = document.querySelector('.btn-cta-special');
+    if (ctaButton) {
+        ctaButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            const testsSection = document.getElementById('tests-section');
+            if (testsSection) {
+                testsSection.scrollIntoView({ 
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    }
+    
+    // Add hover effects to test cards
+    const testCards = document.querySelectorAll('.test-card');
+    testCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-5px) scale(1.02)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+        });
+    });
+    
+    // Animate icons on hover over CTA plank
+    const ctaPlank = document.querySelector('.interactive-cta-plank');
+    if (ctaPlank) {
+        ctaPlank.addEventListener('mouseenter', function() {
+            const icons = this.querySelectorAll('.icon-float');
+            icons.forEach(icon => {
+                icon.style.opacity = '0.6';
+                icon.style.transform = 'scale(1.2)';
+            });
+        });
+        
+        ctaPlank.addEventListener('mouseleave', function() {
+            const icons = this.querySelectorAll('.icon-float');
+            icons.forEach(icon => {
+                icon.style.opacity = '0.3';
+                icon.style.transform = 'scale(1)';
+            });
+        });
+    }
+});
+</script>
+{% endblock %}

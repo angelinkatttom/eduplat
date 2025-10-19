@@ -1,0 +1,312 @@
+{% extends "base.html" %}
+
+{% block title %}Проверка готовности - {{ topic.name }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+            <div class="emotional-check-header">
+                <div class="character-avatar mb-4">
+                    <img src="{{ url_for('static', filename='images/' + topic.avatar) }}" 
+                         alt="{{ topic.historical_figure }}" 
+                         class="avatar-large">
+                </div>
+                <h1 class="display-6 fw-bold mb-3 text-gradient">
+                    🧠 Проверка готовности
+                </h1>
+                <p class="lead">Привет! Меня зовут {{ topic.historical_figure }}.</p>
+                <p class="lead">Давай проверим, как ты себя чувствуешь перед уроком <strong>"{{ topic.name }}"</strong></p>
+                <p class="text-muted">Это поможет мне адаптировать урок под твоё состояние</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Emotional Check Form -->
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <form action="{{ url_for('submit_emotional_check', class_num=class_num, topic_id=topic_id) }}" 
+                  method="POST" class="emotional-form">
+                
+                <!-- Mood Check -->
+                <div class="emotion-section">
+                    <h4 class="emotion-title">😊 Как твоё настроение?</h4>
+                    <div class="emotion-options">
+                        <label class="emotion-option">
+                            <input type="radio" name="mood" value="excellent" required>
+                            <div class="emotion-card">
+                                <span class="emotion-emoji">😁</span>
+                                <span class="emotion-text">Отлично!</span>
+                            </div>
+                        </label>
+                        <label class="emotion-option">
+                            <input type="radio" name="mood" value="good" required>
+                            <div class="emotion-card">
+                                <span class="emotion-emoji">😊</span>
+                                <span class="emotion-text">Хорошо</span>
+                            </div>
+                        </label>
+                        <label class="emotion-option">
+                            <input type="radio" name="mood" value="okay" required>
+                            <div class="emotion-card">
+                                <span class="emotion-emoji">😐</span>
+                                <span class="emotion-text">Нормально</span>
+                            </div>
+                        </label>
+                        <label class="emotion-option">
+                            <input type="radio" name="mood" value="low" required>
+                            <div class="emotion-card">
+                                <span class="emotion-emoji">😔</span>
+                                <span class="emotion-text">Грустно</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Energy Level -->
+                <div class="emotion-section">
+                    <h4 class="emotion-title">⚡ Уровень энергии</h4>
+                    <div class="emotion-options">
+                        <label class="emotion-option">
+                            <input type="radio" name="energy" value="high" required>
+                            <div class="emotion-card">
+                                <span class="emotion-emoji">🚀</span>
+                                <span class="emotion-text">Полон энергии</span>
+                            </div>
+                        </label>
+                        <label class="emotion-option">
+                            <input type="radio" name="energy" value="medium" required>
+                            <div class="emotion-card">
+                                <span class="emotion-emoji">⚡</span>
+                                <span class="emotion-text">Средне</span>
+                            </div>
+                        </label>
+                        <label class="emotion-option">
+                            <input type="radio" name="energy" value="low" required>
+                            <div class="emotion-card">
+                                <span class="emotion-emoji">🔋</span>
+                                <span class="emotion-text">Устал</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Concentration -->
+                <div class="emotion-section">
+                    <h4 class="emotion-title">🎯 Готов сосредоточиться?</h4>
+                    <div class="emotion-options">
+                        <label class="emotion-option">
+                            <input type="radio" name="concentration" value="high" required>
+                            <div class="emotion-card">
+                                <span class="emotion-emoji">🎯</span>
+                                <span class="emotion-text">Да, готов!</span>
+                            </div>
+                        </label>
+                        <label class="emotion-option">
+                            <input type="radio" name="concentration" value="medium" required>
+                            <div class="emotion-card">
+                                <span class="emotion-emoji">🤔</span>
+                                <span class="emotion-text">Не очень</span>
+                            </div>
+                        </label>
+                        <label class="emotion-option">
+                            <input type="radio" name="concentration" value="low" required>
+                            <div class="emotion-card">
+                                <span class="emotion-emoji">😵‍💫</span>
+                                <span class="emotion-text">Тяжело</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Motivation -->
+                <div class="emotion-section">
+                    <h4 class="emotion-title">🔥 Хочешь изучать историю?</h4>
+                    <div class="emotion-options">
+                        <label class="emotion-option">
+                            <input type="radio" name="motivation" value="high" required>
+                            <div class="emotion-card">
+                                <span class="emotion-emoji">🔥</span>
+                                <span class="emotion-text">Очень!</span>
+                            </div>
+                        </label>
+                        <label class="emotion-option">
+                            <input type="radio" name="motivation" value="medium" required>
+                            <div class="emotion-card">
+                                <span class="emotion-emoji">👍</span>
+                                <span class="emotion-text">Да</span>
+                            </div>
+                        </label>
+                        <label class="emotion-option">
+                            <input type="radio" name="motivation" value="low" required>
+                            <div class="emotion-card">
+                                <span class="emotion-emoji">😑</span>
+                                <span class="emotion-text">Не особо</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center mt-5">
+                    <button type="submit" class="btn btn-neon btn-lg">
+                        <i class="fas fa-rocket me-2"></i>Погнали
+                    </button>
+                </div>
+
+                <!-- Skip Option -->
+                <div class="text-center mt-3">
+                    <a href="{{ url_for('lesson', class_num=class_num, topic_id=topic_id) }}" 
+                       class="btn btn-outline-secondary">
+                        Пропустить проверку
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+.emotional-check-header {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    margin-bottom: 2rem;
+}
+
+.avatar-large {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    border: 4px solid var(--neon-blue);
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+}
+
+.emotional-form {
+    background: linear-gradient(145deg, var(--dark-card), #16213e);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 20px;
+    padding: 2rem;
+}
+
+.emotion-section {
+    margin-bottom: 2.5rem;
+}
+
+.emotion-title {
+    color: var(--neon-blue);
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    text-align: center;
+}
+
+.emotion-options {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.emotion-option {
+    cursor: pointer;
+    margin: 0;
+}
+
+.emotion-option input[type="radio"] {
+    display: none;
+}
+
+.emotion-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    padding: 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    min-width: 120px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.emotion-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--neon-pink);
+    transform: translateY(-2px);
+}
+
+.emotion-option input[type="radio"]:checked + .emotion-card {
+    background: linear-gradient(45deg, rgba(99, 102, 241, 0.2), rgba(236, 72, 153, 0.2));
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+}
+
+.emotion-emoji {
+    font-size: 2rem;
+    display: block;
+}
+
+.emotion-text {
+    color: #ddd;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .emotion-options {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .emotion-card {
+        width: 200px;
+    }
+    
+    .avatar-large {
+        width: 80px;
+        height: 80px;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add smooth animations
+    const emotionCards = document.querySelectorAll('.emotion-card');
+    emotionCards.forEach(card => {
+        card.addEventListener('click', function() {
+            // Add ripple effect
+            const ripple = document.createElement('div');
+            ripple.className = 'ripple';
+            this.appendChild(ripple);
+            setTimeout(() => ripple.remove(), 600);
+        });
+    });
+    
+    // Form validation
+    const form = document.querySelector('.emotional-form');
+    form.addEventListener('submit', function(e) {
+        const requiredGroups = ['mood', 'energy', 'concentration', 'motivation'];
+        let allFilled = true;
+        
+        requiredGroups.forEach(group => {
+            const checked = document.querySelector(`input[name="${group}"]:checked`);
+            if (!checked) {
+                allFilled = false;
+            }
+        });
+        
+        if (!allFilled) {
+            e.preventDefault();
+            alert('Пожалуйста, ответь на все вопросы');
+        }
+    });
+});
+</script>
+{% endblock %}

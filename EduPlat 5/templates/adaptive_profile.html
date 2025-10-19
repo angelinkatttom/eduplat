@@ -1,0 +1,227 @@
+{% extends "base.html" %}
+
+{% block title %}Мой профиль обучения - Виртуозо{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-10">
+            <h1 class="display-4 fw-bold mb-3 text-gradient">
+                <i class="fas fa-user-graduate me-2"></i>Мой профиль обучения
+            </h1>
+            <p class="lead">Твой уникальный психологический профиль и рекомендации по обучению 🧠</p>
+        </div>
+    </div>
+
+    <!-- Completion Status -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-10">
+            <div class="glass-effect p-4">
+                <h4 class="mb-3">
+                    <i class="fas fa-chart-line me-2"></i>Заполнение профиля
+                </h4>
+                <div class="progress mb-2" style="height: 20px; background: rgba(255,255,255,0.1);">
+                    <div class="progress-bar" role="progressbar" 
+                         style="width: {{ completion_percentage }}%; background: var(--neon-gradient);"
+                         aria-valuenow="{{ completion_percentage }}" aria-valuemin="0" aria-valuemax="100">
+                        {{ completion_percentage }}%
+                    </div>
+                </div>
+                <p class="text-muted mb-0">
+                    {% if completion_percentage >= 100 %}
+                    <i class="fas fa-check-circle text-success me-2"></i>Поздравляем! Ты прошёл все тесты.
+                    {% elif completion_percentage >= 80 %}
+                    <i class="fas fa-star text-warning me-2"></i>Почти готово! Осталось совсем немного.
+                    {% else %}
+                    <i class="fas fa-hourglass-half text-info me-2"></i>Продолжай заполнять тесты для полного профиля.
+                    {% endif %}
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Results Grid -->
+    <div class="row g-4 mb-5">
+        {% for test_id, result in visual_summary.items() %}
+        <div class="col-lg-6">
+            <div class="profile-result-card">
+                <div class="result-icon" style="background: {{ result.color }}20;">
+                    <i class="{{ result.icon }}" style="color: {{ result.color }};"></i>
+                </div>
+                <div class="result-content">
+                    <h5 class="result-category">{{ result.category }}</h5>
+                    <div class="result-label" style="background: {{ result.color }}20; color: {{ result.color }};">
+                        {{ result.label }}
+                    </div>
+                    <p class="result-description">{{ result.description }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <!-- Personalized Recommendations -->
+    {% if recommendations %}
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-10">
+            <div class="glass-effect p-4">
+                <h3 class="mb-4">
+                    <i class="fas fa-lightbulb me-2"></i>Персональные рекомендации
+                </h3>
+                
+                <div class="recommendations-grid">
+                    {% for recommendation in recommendations %}
+                    <div class="recommendation-card">
+                        <div class="recommendation-icon">
+                            <i class="{{ recommendation.icon }}"></i>
+                        </div>
+                        <div class="recommendation-content">
+                            <h5>{{ recommendation.title }}</h5>
+                            <p>{{ recommendation.text }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- Actions -->
+    <div class="row justify-content-center">
+        <div class="col-lg-6 text-center">
+            <div class="d-flex flex-column gap-3">
+                <a href="{{ url_for('adaptive_tests') }}" class="btn btn-neon btn-lg">
+                    <i class="fas fa-redo me-2"></i>Пройти тесты заново
+                </a>
+                <a href="{{ url_for('index') }}" class="btn btn-outline-secondary">
+                    <i class="fas fa-arrow-left me-2"></i>Вернуться на главную
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.profile-result-card {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.05), rgba(236, 72, 153, 0.05));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    display: flex;
+    gap: 1.5rem;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.profile-result-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(99, 102, 241, 0.2);
+}
+
+.result-icon {
+    width: 80px;
+    height: 80px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    font-size: 2.5rem;
+}
+
+.result-content {
+    flex: 1;
+}
+
+.result-category {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.result-label {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.75rem;
+}
+
+.result-description {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+.recommendations-grid {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.recommendation-card {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    gap: 1rem;
+    transition: all 0.3s ease;
+}
+
+.recommendation-card:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: var(--neon-blue);
+}
+
+.recommendation-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--neon-gradient);
+    border-radius: 12px;
+    font-size: 1.5rem;
+}
+
+.recommendation-content h5 {
+    color: #fff;
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+}
+
+.recommendation-content p {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .profile-result-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .result-icon {
+        margin: 0 auto;
+    }
+    
+    .recommendation-card {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .recommendation-icon {
+        margin: 0 auto;
+    }
+}
+</style>
+{% endblock %}

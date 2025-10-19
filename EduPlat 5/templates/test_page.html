@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тест личности - Виртуозо</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        .test-container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            margin: 2rem 0;
+        }
+        
+        .test-header {
+            text-align: center;
+            padding: 3rem 2rem 2rem;
+        }
+        
+        .test-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 1rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .test-subtitle {
+            font-size: 1.2rem;
+            color: #e5e7eb;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+        
+        .test-benefits {
+            margin: 2rem 0;
+        }
+        
+        .benefit-card {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .benefit-card:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+        
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .benefit-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+        
+        .benefit-description {
+            color: #e5e7eb;
+            font-size: 1rem;
+        }
+        
+        .start-test-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            border-radius: 50px;
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .start-test-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+            color: white;
+        }
+        
+        .back-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            padding: 0.8rem 2rem;
+            font-size: 1rem;
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+        
+        .back-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .test-info {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .test-info h4 {
+            color: #ffffff;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+        
+        .test-info p {
+            color: #e5e7eb;
+            margin-bottom: 0.5rem;
+        }
+        
+        .test-info ul {
+            color: #e5e7eb;
+            padding-left: 1.5rem;
+        }
+        
+        .test-info li {
+            margin-bottom: 0.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .test-title {
+                font-size: 2rem;
+            }
+            
+            .test-subtitle {
+                font-size: 1.1rem;
+            }
+            
+            .benefit-card {
+                padding: 1.5rem;
+            }
+            
+            .benefit-icon {
+                font-size: 2.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-12 col-lg-10">
+                <div class="test-container">
+                    <div class="test-header">
+                        <h1 class="test-title">Тест личности</h1>
+                        <p class="test-subtitle">
+                            Пройдите 10-минутный тест, и мы найдем тот самый подход к эффективному обучению вашего ребенка без стресса и потери концентрации
+                        </p>
+                    </div>
+                    
+                    <div class="test-benefits">
+                        <div class="row">
+                            <div class="col-md-4 mb-4">
+                                <div class="benefit-card">
+                                    <div class="benefit-icon text-primary">
+                                        <i class="fas fa-clock"></i>
+                                    </div>
+                                    <h5 class="benefit-title">Быстро</h5>
+                                    <p class="benefit-description">Всего 10 минут для полного анализа</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="benefit-card">
+                                    <div class="benefit-icon text-info">
+                                        <i class="fas fa-brain"></i>
+                                    </div>
+                                    <h5 class="benefit-title">Точно</h5>
+                                    <p class="benefit-description">Научно обоснованные методики</p>
+                                </div>
+                            </div>
+                            <div class="col-md-4 mb-4">
+                                <div class="benefit-card">
+                                    <div class="benefit-icon text-success">
+                                        <i class="fas fa-target"></i>
+                                    </div>
+                                    <h5 class="benefit-title">Персонально</h5>
+                                    <p class="benefit-description">Индивидуальный подход к вашему ребенку</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="test-info">
+                        <h4><i class="fas fa-info-circle me-2"></i>Что включает тест:</h4>
+                        <ul>
+                            <li>Анализ стиля обучения (визуальный, аудиальный, кинестетический)</li>
+                            <li>Определение типа внимания и концентрации</li>
+                            <li>Оценка эмоционального состояния</li>
+                            <li>Анализ мотивации и интересов</li>
+                            <li>Определение оптимального темпа обучения</li>
+                        </ul>
+                        <p><strong>Результат:</strong> Персональный профиль с рекомендациями по обучению</p>
+                    </div>
+                    
+                    <div class="text-center">
+                        <a href="/adaptive-tests" class="start-test-btn me-3">
+                            <i class="fas fa-play me-2"></i>Начать тест
+                        </a>
+                        <a href="/" class="back-btn">
+                            <i class="fas fa-arrow-left me-2"></i>Вернуться на главную
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+

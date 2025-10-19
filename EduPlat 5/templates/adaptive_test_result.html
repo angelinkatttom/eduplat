@@ -1,0 +1,516 @@
+{% extends "base.html" %}
+
+{% block title %}Результат теста - Виртуозо{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="text-center mb-4">
+        <h1 class="gradient-title mb-3">🎉 Отличная работа!</h1>
+        <p class="lead">Вот твой результат теста: {{ result.title }}</p>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="glass-card p-4 mb-4">
+                {% if result.type == 'teaching_style' %}
+                    <div class="text-center mb-4">
+                        <div class="result-icon mb-3">
+                            <i class="fas fa-chalkboard-teacher fa-4x neon-icon"></i>
+                        </div>
+                        <h2 class="mb-3">Твой идеальный учитель:</h2>
+                        <h3 class="gradient-text">{{ result.label }}</h3>
+                    </div>
+                    
+                    <div class="scores-display mt-4">
+                        <h5 class="mb-3">Детальные результаты:</h5>
+                        {% for style, score in result.scores.items() %}
+                        <div class="score-item mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>
+                                    {% if style == 'energetic' %}⚡ Энергичный
+                                    {% elif style == 'calm' %}🧘 Спокойный
+                                    {% elif style == 'supportive' %}💪 Поддерживающий
+                                    {% elif style == 'strict' %}📏 Строгий
+                                    {% elif style == 'humorous' %}😄 С юмором
+                                    {% endif %}
+                                </span>
+                                <span class="fw-bold">{{ score }}</span>
+                            </div>
+                            <div class="progress" style="height: 10px;">
+                                <div class="progress-bar neon-gradient" style="width: {{ (score / 15 * 100)|int }}%"></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+
+                {% elif result.type == 'cognitive' %}
+                    <div class="text-center mb-4">
+                        <div class="result-icon mb-3">
+                            <i class="fas fa-brain fa-4x neon-icon"></i>
+                        </div>
+                        <h2 class="mb-3">Твой когнитивный профиль:</h2>
+                        <h3 class="gradient-text">
+                            {% if result.profile == 'memory_strong' %}🧠 Сильная память
+                            {% elif result.profile == 'logic_strong' %}🔬 Сильная логика
+                            {% elif result.profile == 'speed_strong' %}⚡ Высокая скорость
+                            {% elif result.profile == 'balanced' %}⚖️ Сбалансированный
+                            {% endif %}
+                        </h3>
+                    </div>
+                    
+                    <div class="cognitive-chart mt-4">
+                        <div class="row text-center">
+                            <div class="col-4">
+                                <div class="cognitive-stat">
+                                    <div class="stat-icon mb-2">🧠</div>
+                                    <div class="stat-value gradient-text">{{ result.memory }}%</div>
+                                    <div class="stat-label">Память</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="cognitive-stat">
+                                    <div class="stat-icon mb-2">🔬</div>
+                                    <div class="stat-value gradient-text">{{ result.logic }}%</div>
+                                    <div class="stat-label">Логика</div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="cognitive-stat">
+                                    <div class="stat-icon mb-2">⚡</div>
+                                    <div class="stat-value gradient-text">{{ result.speed }}%</div>
+                                    <div class="stat-label">Скорость</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                {% elif result.type == 'vark' %}
+                    <div class="text-center mb-4">
+                        <div class="result-icon mb-3">
+                            <i class="fas fa-graduation-cap fa-4x neon-icon"></i>
+                        </div>
+                        <h2 class="mb-3">Твой стиль обучения:</h2>
+                        <h3 class="gradient-text">
+                            {% if result.dominant == 'V' %}👁️ Визуал ({{ result.scores.V }}%)
+                            {% elif result.dominant == 'A' %}🎧 Аудиал ({{ result.scores.A }}%)
+                            {% elif result.dominant == 'R' %}📚 Чтение/Письмо ({{ result.scores.R }}%)
+                            {% elif result.dominant == 'K' %}🎯 Кинестетик ({{ result.scores.K }}%)
+                            {% endif %}
+                        </h3>
+                    </div>
+
+                {% elif result.type == 'attention' %}
+                    <div class="text-center mb-4">
+                        <div class="result-icon mb-3">
+                            <i class="fas fa-eye fa-4x neon-icon"></i>
+                        </div>
+                        <h2 class="mb-3">Твой тип внимания:</h2>
+                        <h3 class="gradient-text">
+                            {% if result.attention_type == 'alternating' %}⚡ Переключаемое
+                            {% elif result.attention_type == 'selective' %}🎯 Избирательное
+                            {% elif result.attention_type == 'sustained' %}📖 Устойчивое
+                            {% elif result.attention_type == 'divided' %}🌪️ Распределённое
+                            {% endif %}
+                            ({{ result.percentage }}%)
+                        </h3>
+                    </div>
+
+                {% elif result.type == 'personality' %}
+                    <div class="text-center mb-4">
+                        <div class="result-icon mb-3">
+                            <i class="fas fa-user fa-4x neon-icon"></i>
+                        </div>
+                        <h2 class="mb-3">Твой психотип:</h2>
+                        <h3 class="gradient-text">{{ result.personality_type }}</h3>
+                    </div>
+
+                {% elif result.type == 'motivation' %}
+                    <div class="text-center mb-4">
+                        <div class="result-icon mb-3">
+                            <i class="fas fa-rocket fa-4x neon-icon"></i>
+                        </div>
+                        <h2 class="mb-3">Твоя мотивация:</h2>
+                        <h3 class="gradient-text">
+                            {% if result.motivation_type == 'intrinsic' %}💪 Внутренняя
+                            {% elif result.motivation_type == 'extrinsic' %}🏆 Внешняя
+                            {% endif %}
+                        </h3>
+                    </div>
+
+                {% elif result.type == 'locus' %}
+                    <div class="text-center mb-4">
+                        <div class="result-icon mb-3">
+                            <i class="fas fa-compass fa-4x neon-icon"></i>
+                        </div>
+                        <h2 class="mb-3">Твой локус контроля:</h2>
+                        <h3 class="gradient-text">
+                            {% if result.locus_type == 'internal' %}🎯 Внутренний
+                            {% elif result.locus_type == 'external' %}🌍 Внешний
+                            {% elif result.locus_type == 'balanced' %}⚖️ Сбалансированный
+                            {% endif %}
+                            ({{ result.internal_percentage }}% внутренний)
+                        </h3>
+                    </div>
+
+                {% elif result.type == 'temperament' %}
+                    <div class="text-center mb-4">
+                        <div class="result-icon mb-3">
+                            <div class="temperament-icon-large">{{ result.icon }}</div>
+                        </div>
+                        <h2 class="mb-3">Твой темперамент:</h2>
+                        <h3 class="gradient-text mb-4">
+                            {% if result.temperament_type == 'sanguine' %}{{ result.icon }} Сангвиник
+                            {% elif result.temperament_type == 'choleric' %}{{ result.icon }} Холерик
+                            {% elif result.temperament_type == 'phlegmatic' %}{{ result.icon }} Флегматик
+                            {% elif result.temperament_type == 'melancholic' %}{{ result.icon }} Меланхолик
+                            {% endif %}
+                        </h3>
+                        <p class="lead mb-4">{{ result.description }}</p>
+                    </div>
+                    
+                    <div class="temperament-chart mt-4">
+                        <div class="row">
+                            <div class="col-6 mb-3">
+                                <div class="temperament-axis">
+                                    <div class="axis-label mb-2">🔥 Экстраверсия</div>
+                                    <div class="axis-bar">
+                                        <div class="axis-fill neon-gradient" style="width: {{ result.extraversion }}%"></div>
+                                    </div>
+                                    <div class="axis-value">{{ result.extraversion }}%</div>
+                                </div>
+                            </div>
+                            <div class="col-6 mb-3">
+                                <div class="temperament-axis">
+                                    <div class="axis-label mb-2">⚖️ Стабильность</div>
+                                    <div class="axis-bar">
+                                        <div class="axis-fill neon-gradient" style="width: {{ result.stability }}%"></div>
+                                    </div>
+                                    <div class="axis-value">{{ result.stability }}%</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                
+                {% elif result.type == 'smeshariki' %}
+                    <div class="text-center mb-4">
+                        <div class="smeshariki-result">
+                            <div class="character-icon mb-3 animate-bounce">{{ result.icon }}</div>
+                            <h2 class="mb-3">Ты похож на персонажа:</h2>
+                            <h3 class="gradient-text mb-3">{{ result.name }}</h3>
+                            <p class="lead character-description">{{ result.description }}</p>
+                        </div>
+                    </div>
+                    
+                    <div class="character-traits mt-4">
+                        <h5 class="text-center mb-3">Твои особенности:</h5>
+                        <div class="traits-grid">
+                            {% for trait in result.traits %}
+                            <div class="trait-card animate-float">
+                                <i class="fas fa-star trait-star"></i>
+                                <span>{{ trait }}</span>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                {% elif result.type == 'emotional' %}
+                    <div class="text-center mb-4">
+                        <div class="result-icon mb-3">
+                            <i class="fas fa-smile fa-4x neon-icon"></i>
+                        </div>
+                        <h2 class="mb-3">Твоё текущее состояние:</h2>
+                        <h3 class="gradient-text">
+                            {% if result.state == 'optimal' %}🚀 Отлично!
+                            {% elif result.state == 'good' %}😊 Хорошо
+                            {% elif result.state == 'moderate' %}🙂 Нормально
+                            {% elif result.state == 'low_energy' %}😴 Нужен отдых
+                            {% endif %}
+                        </h3>
+                        <p class="mt-3">Энергия: {{ result.energy_level }}/5 | Нагрузка: {{ result.cognitive_load }}/5</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <div class="text-center mt-4">
+                {% if return_destination and result.type == 'emotional' %}
+                    {% if return_destination.type == 'start_avatar_lesson' %}
+                        <form method="POST" action="{{ url_for('launch_avatar_lesson') }}" class="d-inline">
+                            <input type="hidden" name="class_num" value="{{ return_destination.lesson_data.class_num }}">
+                            <input type="hidden" name="section_id" value="{{ return_destination.lesson_data.section_id }}">
+                            <input type="hidden" name="lesson_id" value="{{ return_destination.lesson_data.lesson_id }}">
+                            <input type="hidden" name="avatar_id" value="{{ return_destination.lesson_data.avatar_id }}">
+                            <button type="submit" class="btn btn-lg btn-neon pulse-btn">
+                                <i class="fas fa-rocket me-2"></i>Погнали
+                            </button>
+                        </form>
+                        <p class="mt-3 text-muted">Твоё состояние учтено! Начинаем урок 🎯</p>
+                    {% elif return_destination.type == 'avatar_selection' %}
+                        <a href="{{ url_for('avatar_selection', class_num=return_destination.class_num, topic_id=return_destination.topic_id) }}" class="btn btn-lg btn-neon pulse-btn">
+                            <i class="fas fa-rocket me-2"></i>Погнали
+                        </a>
+                        <p class="mt-3 text-muted">Твоё состояние учтено! Выбери наставника 🎯</p>
+                    {% elif return_destination.type == 'lesson' %}
+                        <a href="{{ url_for('lesson', class_num=return_destination.class_num, topic_id=return_destination.topic_id) }}" class="btn btn-lg btn-neon pulse-btn">
+                            <i class="fas fa-rocket me-2"></i>Погнали
+                        </a>
+                        <p class="mt-3 text-muted">Твоё состояние учтено! Урок адаптирован под тебя 🎯</p>
+                    {% endif %}
+                {% else %}
+                    <a href="{{ url_for('avatar_page') }}" class="btn btn-lg btn-neon me-3">
+                        <i class="fas fa-arrow-left me-2"></i>Назад к тестам
+                    </a>
+                    <a href="{{ url_for('index') }}" class="btn btn-lg btn-outline-light">
+                        <i class="fas fa-home me-2"></i>На главную
+                    </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.result-icon {
+    animation: scaleIn 0.6s ease-out;
+}
+
+@keyframes scaleIn {
+    from {
+        transform: scale(0);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.neon-icon {
+    background: var(--neon-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.neon-gradient {
+    background: var(--neon-gradient);
+}
+
+.cognitive-stat {
+    padding: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.cognitive-stat:hover {
+    transform: translateY(-5px);
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.stat-icon {
+    font-size: 2rem;
+}
+
+.stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.stat-label {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+.scores-display {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1.5rem;
+    border-radius: 15px;
+}
+
+.score-item {
+    animation: slideIn 0.5s ease-out backwards;
+}
+
+.score-item:nth-child(1) { animation-delay: 0.1s; }
+.score-item:nth-child(2) { animation-delay: 0.2s; }
+.score-item:nth-child(3) { animation-delay: 0.3s; }
+.score-item:nth-child(4) { animation-delay: 0.4s; }
+.score-item:nth-child(5) { animation-delay: 0.5s; }
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.progress {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    transition: width 1s ease-out;
+}
+
+.temperament-icon-large {
+    font-size: 6rem;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+}
+
+.temperament-chart {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 2rem;
+    border-radius: 15px;
+}
+
+.temperament-axis {
+    text-align: center;
+}
+
+.axis-label {
+    font-weight: 600;
+    color: rgba(255, 255, 255, 0.9);
+}
+
+.axis-bar {
+    height: 20px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 0.5rem 0;
+}
+
+.axis-fill {
+    height: 100%;
+    transition: width 1.5s ease-out;
+    border-radius: 10px;
+}
+
+.axis-value {
+    font-size: 1.2rem;
+    font-weight: 700;
+    background: var(--neon-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.character-icon {
+    font-size: 8rem;
+    filter: drop-shadow(0 0 20px rgba(13, 202, 240, 0.5));
+}
+
+.animate-bounce {
+    animation: bounce 1s ease-in-out infinite;
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+.character-description {
+    background: rgba(13, 202, 240, 0.1);
+    border-left: 4px solid var(--neon-cyan);
+    padding: 1rem 1.5rem;
+    border-radius: 10px;
+    margin: 1.5rem 0;
+}
+
+.traits-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+}
+
+.trait-card {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 1rem;
+    border-radius: 12px;
+    border: 2px solid rgba(13, 202, 240, 0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.trait-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--neon-cyan);
+    background: rgba(13, 202, 240, 0.15);
+    box-shadow: 0 5px 20px rgba(13, 202, 240, 0.3);
+}
+
+.animate-float {
+    animation: float 3s ease-in-out infinite;
+}
+
+.animate-float:nth-child(1) { animation-delay: 0s; }
+.animate-float:nth-child(2) { animation-delay: 0.3s; }
+.animate-float:nth-child(3) { animation-delay: 0.6s; }
+.animate-float:nth-child(4) { animation-delay: 0.9s; }
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+.trait-star {
+    color: var(--neon-cyan);
+    font-size: 1.2rem;
+}
+
+.smeshariki-result {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pulse-btn {
+    animation: pulse-glow 2s ease-in-out infinite;
+}
+
+@keyframes pulse-glow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(13, 202, 240, 0.5);
+    }
+    50% {
+        box-shadow: 0 0 40px rgba(13, 202, 240, 0.8);
+    }
+}
+</style>
+{% endblock %}

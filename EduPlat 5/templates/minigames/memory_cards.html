@@ -1,0 +1,514 @@
+{% extends "base.html" %}
+
+{% block title %}{{ game.name }} - Виртуозо{% endblock %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Header -->
+    <div class="row mb-4">
+        <div class="col-12">
+            <div class="card bg-gradient-warning text-white">
+                <div class="card-body p-4">
+                    <div class="row align-items-center">
+                        <div class="col-md-8">
+                            <h1 class="mb-0">
+                                <i class="{{ game.icon }} me-3"></i>
+                                {{ game.name }}
+                            </h1>
+                            <p class="h6 mt-2 mb-0 opacity-8">{{ game.description }}</p>
+                        </div>
+                        <div class="col-md-4 text-end">
+                            {% if best_score > 0 %}
+                            <div class="text-white-50">
+                                <small>Лучший результат: {{ best_score }}</small>
+                            </div>
+                            {% endif %}
+                            <a href="{{ url_for('lesson_minigames', class_num=class_num, lesson_id=lesson_id) }}" 
+                               class="btn btn-light">
+                                <i class="fas fa-arrow-left me-2"></i>
+                                Назад
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Game Interface -->
+    <div id="game-container">
+        <!-- Start Screen -->
+        <div id="start-screen" class="row">
+            <div class="col-lg-8 mx-auto">
+                <div class="card">
+                    <div class="card-body text-center py-5">
+                        <i class="fas fa-brain fa-4x text-warning mb-4"></i>
+                        <h3>Проверь свою память!</h3>
+                        <p class="text-muted mb-4">
+                            Найди все пары карточек. Нажимай на карточки, чтобы перевернуть их и найти пары.<br>
+                            Пар: {{ game.data.pairs|length }} | Время: {{ game.estimated_time }}
+                        </p>
+                        <button class="btn btn-warning btn-lg text-dark" onclick="startGame()">
+                            <i class="fas fa-play me-2"></i>
+                            Начать игру
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div id="game-screen" class="row" style="display: none;">
+            <div class="col-12">
+                <!-- Game Info -->
+                <div class="card mb-3">
+                    <div class="card-body p-3">
+                        <div class="row align-items-center">
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <h5 class="mb-0 text-success" id="pairs-found">0</h5>
+                                    <small class="text-muted">пар найдено</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <h5 class="mb-0 text-primary" id="attempts">0</h5>
+                                    <small class="text-muted">попыток</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <h5 class="mb-0 text-info" id="accuracy">100%</h5>
+                                    <small class="text-muted">точность</small>
+                                </div>
+                            </div>
+                            <div class="col-md-3">
+                                <div class="text-center">
+                                    <div id="timer" class="text-warning fw-bold">
+                                        <i class="fas fa-clock me-1"></i>
+                                        <span id="time-display">0:00</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cards Grid -->
+                <div class="card">
+                    <div class="card-body">
+                        <div id="cards-grid" class="row justify-content-center">
+                            <!-- Cards will be generated here -->
+                        </div>
+                        
+                        <div class="text-center mt-3">
+                            <button id="restart-btn" class="btn btn-outline-warning" onclick="restartCurrentGame()">
+                                <i class="fas fa-undo me-2"></i>
+                                Начать заново
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="row" style="display: none;">
+            <div class="col-lg-8 mx-auto">
+                <div class="card">
+                    <div class="card-body text-center py-5">
+                        <div id="result-icon" class="mb-4"></div>
+                        <h3 id="result-title" class="mb-3"></h3>
+                        <div class="row mb-4">
+                            <div class="col-md-3">
+                                <h4 id="final-pairs" class="text-success">0</h4>
+                                <p class="text-muted mb-0">Пар найдено</p>
+                            </div>
+                            <div class="col-md-3">
+                                <h4 id="final-attempts" class="text-primary">0</h4>
+                                <p class="text-muted mb-0">Попыток</p>
+                            </div>
+                            <div class="col-md-3">
+                                <h4 id="final-accuracy" class="text-info">0%</h4>
+                                <p class="text-muted mb-0">Точность</p>
+                            </div>
+                            <div class="col-md-3">
+                                <h4 id="final-time" class="text-warning">0:00</h4>
+                                <p class="text-muted mb-0">Время</p>
+                            </div>
+                        </div>
+                        
+                        <div class="d-flex justify-content-center gap-3">
+                            <button class="btn btn-warning text-dark" onclick="restartGame()">
+                                <i class="fas fa-redo me-2"></i>
+                                Играть снова
+                            </button>
+                            <a href="{{ url_for('lesson_minigames', class_num=class_num, lesson_id=lesson_id) }}" 
+                               class="btn btn-primary">
+                                <i class="fas fa-gamepad me-2"></i>
+                                Другие игры
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+const gameData = {{ game.data|tojson }};
+let cards = [];
+let flippedCards = [];
+let matchedPairs = 0;
+let attempts = 0;
+let startTime = null;
+let timerInterval = null;
+let isGameActive = false;
+
+function startGame() {
+    document.getElementById('start-screen').style.display = 'none';
+    document.getElementById('game-screen').style.display = 'block';
+    
+    initializeGame();
+    startTime = Date.now();
+    startTimer();
+    isGameActive = true;
+}
+
+function startTimer() {
+    timerInterval = setInterval(() => {
+        const elapsed = Date.now() - startTime;
+        const minutes = Math.floor(elapsed / 60000);
+        const seconds = Math.floor((elapsed % 60000) / 1000);
+        document.getElementById('time-display').textContent = 
+            `${minutes}:${seconds.toString().padStart(2, '0')}`;
+    }, 1000);
+}
+
+function initializeGame() {
+    // Create card pairs
+    cards = [];
+    const pairs = gameData.pairs;
+    
+    // Add each pair twice (item1 and item2)
+    pairs.forEach((pair, pairIndex) => {
+        cards.push({
+            id: pairIndex * 2,
+            pairId: pairIndex,
+            content: pair.item1,
+            type: 'item1'
+        });
+        cards.push({
+            id: pairIndex * 2 + 1,
+            pairId: pairIndex,
+            content: pair.item2,
+            type: 'item2'
+        });
+    });
+    
+    // Shuffle cards
+    cards = cards.sort(() => Math.random() - 0.5);
+    
+    // Reset game state
+    flippedCards = [];
+    matchedPairs = 0;
+    attempts = 0;
+    
+    updateStats();
+    renderCards();
+}
+
+function renderCards() {
+    const grid = document.getElementById('cards-grid');
+    grid.innerHTML = '';
+    
+    // Calculate columns based on number of cards
+    const totalCards = cards.length;
+    const cols = totalCards <= 8 ? 4 : totalCards <= 12 ? 4 : 6;
+    const colClass = `col-${12/cols}`;
+    
+    cards.forEach(card => {
+        const cardElement = document.createElement('div');
+        cardElement.className = `${colClass} mb-3`;
+        
+        cardElement.innerHTML = `
+            <div class="memory-card" data-card-id="${card.id}" onclick="flipCard(${card.id})">
+                <div class="card-inner">
+                    <div class="card-front">
+                        <i class="fas fa-question fa-2x text-white"></i>
+                    </div>
+                    <div class="card-back">
+                        <div class="card-content">
+                            ${card.content}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        grid.appendChild(cardElement);
+    });
+}
+
+function flipCard(cardId) {
+    if (!isGameActive) return;
+    
+    const card = cards.find(c => c.id === cardId);
+    const cardElement = document.querySelector(`[data-card-id="${cardId}"]`);
+    
+    // Don't flip if already flipped or matched
+    if (flippedCards.includes(cardId) || cardElement.classList.contains('matched')) {
+        return;
+    }
+    
+    // Don't flip if two cards are already flipped
+    if (flippedCards.length >= 2) {
+        return;
+    }
+    
+    // Flip the card
+    cardElement.classList.add('flipped');
+    flippedCards.push(cardId);
+    
+    // Check for match when two cards are flipped
+    if (flippedCards.length === 2) {
+        attempts++;
+        updateStats();
+        
+        setTimeout(() => {
+            checkForMatch();
+        }, 1000);
+    }
+}
+
+function checkForMatch() {
+    const [card1Id, card2Id] = flippedCards;
+    const card1 = cards.find(c => c.id === card1Id);
+    const card2 = cards.find(c => c.id === card2Id);
+    
+    const card1Element = document.querySelector(`[data-card-id="${card1Id}"]`);
+    const card2Element = document.querySelector(`[data-card-id="${card2Id}"]`);
+    
+    if (card1.pairId === card2.pairId) {
+        // Match found!
+        card1Element.classList.add('matched');
+        card2Element.classList.add('matched');
+        matchedPairs++;
+        
+        // Add success animation
+        card1Element.classList.add('bounce');
+        card2Element.classList.add('bounce');
+        
+        setTimeout(() => {
+            card1Element.classList.remove('bounce');
+            card2Element.classList.remove('bounce');
+        }, 600);
+        
+        // Check if game is complete
+        if (matchedPairs === gameData.pairs.length) {
+            setTimeout(finishGame, 500);
+        }
+    } else {
+        // No match, flip back
+        card1Element.classList.remove('flipped');
+        card2Element.classList.remove('flipped');
+    }
+    
+    flippedCards = [];
+    updateStats();
+}
+
+function updateStats() {
+    document.getElementById('pairs-found').textContent = matchedPairs;
+    document.getElementById('attempts').textContent = attempts;
+    
+    const accuracy = attempts > 0 ? Math.round((matchedPairs / attempts) * 100) : 100;
+    document.getElementById('accuracy').textContent = accuracy + '%';
+}
+
+function restartCurrentGame() {
+    // Clear any flipped cards
+    document.querySelectorAll('.memory-card').forEach(card => {
+        card.classList.remove('flipped', 'matched', 'bounce');
+    });
+    
+    initializeGame();
+}
+
+function finishGame() {
+    isGameActive = false;
+    clearInterval(timerInterval);
+    
+    const endTime = Date.now();
+    const totalTime = Math.floor((endTime - startTime) / 1000);
+    
+    // Hide game screen, show results
+    document.getElementById('game-screen').style.display = 'none';
+    document.getElementById('results-screen').style.display = 'block';
+    
+    // Calculate results
+    const accuracy = attempts > 0 ? Math.round((matchedPairs / attempts) * 100) : 100;
+    const minutes = Math.floor(totalTime / 60);
+    const seconds = totalTime % 60;
+    
+    // Score based on accuracy and time
+    const baseScore = matchedPairs * 10;
+    const timeBonus = Math.max(0, 60 - totalTime); // Bonus for finishing quickly
+    const accuracyBonus = Math.round(accuracy * 0.5);
+    const finalScore = baseScore + timeBonus + accuracyBonus;
+    
+    // Update results
+    document.getElementById('final-pairs').textContent = matchedPairs + '/' + gameData.pairs.length;
+    document.getElementById('final-attempts').textContent = attempts;
+    document.getElementById('final-accuracy').textContent = accuracy + '%';
+    document.getElementById('final-time').textContent = 
+        `${minutes}:${seconds.toString().padStart(2, '0')}`;
+    
+    // Set result icon and title
+    const resultIcon = document.getElementById('result-icon');
+    const resultTitle = document.getElementById('result-title');
+    
+    if (accuracy >= 90 && totalTime <= 60) {
+        resultIcon.innerHTML = '<i class="fas fa-trophy fa-4x text-warning"></i>';
+        resultTitle.textContent = 'Феноменальная память!';
+        resultTitle.className = 'mb-3 text-warning';
+    } else if (accuracy >= 75) {
+        resultIcon.innerHTML = '<i class="fas fa-medal fa-4x text-success"></i>';
+        resultTitle.textContent = 'Отличная память!';
+        resultTitle.className = 'mb-3 text-success';
+    } else if (accuracy >= 50) {
+        resultIcon.innerHTML = '<i class="fas fa-thumbs-up fa-4x text-primary"></i>';
+        resultTitle.textContent = 'Хорошо помнишь!';
+        resultTitle.className = 'mb-3 text-primary';
+    } else {
+        resultIcon.innerHTML = '<i class="fas fa-brain fa-4x text-info"></i>';
+        resultTitle.textContent = 'Тренируй память!';
+        resultTitle.className = 'mb-3 text-info';
+    }
+    
+    // Save result
+    saveResult(finalScore, 100, totalTime);
+}
+
+function restartGame() {
+    document.getElementById('results-screen').style.display = 'none';
+    document.getElementById('start-screen').style.display = 'block';
+}
+
+function saveResult(score, maxScore, timeInSeconds) {
+    fetch(`/minigame/{{ class_num }}/{{ lesson_id }}/memory_cards/submit`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            score: score,
+            max_score: maxScore,
+            time_taken: timeInSeconds
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            console.log('Result saved successfully');
+        }
+    })
+    .catch(error => {
+        console.error('Error saving result:', error);
+    });
+}
+</script>
+
+<style>
+.memory-card {
+    height: 120px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.memory-card.flipped .card-inner {
+    transform: rotateY(180deg);
+}
+
+.card-front, .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.card-front {
+    background: linear-gradient(135deg, #ffc107 0%, #ff8f00 100%);
+    color: white;
+}
+
+.card-back {
+    background: white;
+    color: #495057;
+    border: 2px solid #dee2e6;
+    transform: rotateY(180deg);
+    padding: 10px;
+}
+
+.card-content {
+    font-size: 13px;
+    text-align: center;
+    word-break: break-word;
+}
+
+.memory-card.matched .card-front {
+    background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+}
+
+.memory-card.matched .card-back {
+    border-color: #28a745;
+    background: #f8fff9;
+}
+
+.memory-card:hover:not(.matched) .card-inner {
+    transform: scale(1.05);
+}
+
+.memory-card.bounce {
+    animation: bounce 0.6s ease-in-out;
+}
+
+@keyframes bounce {
+    0%, 20%, 60%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-10px);
+    }
+    80% {
+        transform: translateY(-5px);
+    }
+}
+
+@media (max-width: 768px) {
+    .memory-card {
+        height: 100px;
+    }
+    
+    .card-content {
+        font-size: 11px;
+    }
+}
+</style>
+{% endblock %}

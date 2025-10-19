@@ -1,0 +1,282 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль {{ friend.username }} - Виртуозо{% endblock %}
+
+{% block content %}
+<!-- Floating Particles Background -->
+<div class="particles-bg">
+    <div class="particle" style="left: 18%; width: 5px; height: 5px; animation-delay: 0.7s;"></div>
+    <div class="particle" style="left: 28%; width: 7px; height: 7px; animation-delay: 1.7s;"></div>
+    <div class="particle" style="left: 38%; width: 4px; height: 4px; animation-delay: 2.7s;"></div>
+    <div class="particle" style="left: 48%; width: 6px; height: 6px; animation-delay: 3.7s;"></div>
+    <div class="particle" style="left: 58%; width: 8px; height: 8px; animation-delay: 0.9s;"></div>
+    <div class="particle" style="left: 68%; width: 5px; height: 5px; animation-delay: 1.9s;"></div>
+    <div class="particle" style="left: 78%; width: 6px; height: 6px; animation-delay: 2.9s;"></div>
+</div>
+
+<div class="container py-5">
+    <!-- Header Section -->
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-10">
+            <h1 class="display-4 fw-bold mb-3 hero-text">
+                <span class="hero-emoji">👤</span> Профиль {{ friend.username }}
+            </h1>
+            <p class="lead mb-4 float-up">
+                📊 Достижения и прогресс вашего друга
+            </p>
+            <div class="d-flex justify-content-center gap-3 mb-4 float-up">
+                <a href="{{ url_for('social_dashboard') }}" class="btn btn-outline-primary">
+                    <i class="fas fa-users"></i> Социальная панель
+                </a>
+                <a href="{{ url_for('leaderboard') }}" class="btn btn-outline-info">
+                    <i class="fas fa-trophy"></i> Рейтинг
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Left Column: Profile Info -->
+        <div class="col-lg-4">
+            <!-- User Card -->
+            <div class="glass-effect p-4 mb-4 text-center">
+                <div class="profile-avatar mb-3">
+                    <i class="fas fa-user-circle fa-5x text-gradient"></i>
+                </div>
+                <h3 class="text-gradient mb-2">{{ friend.username }}</h3>
+                <p class="text-muted mb-3">
+                    <i class="fas fa-calendar-alt"></i> 
+                    Присоединился {{ friend.created_at[:10] }}
+                </p>
+                
+                <!-- Level Badge -->
+                <div class="level-badge mb-3">
+                    <span class="badge fs-5 
+                        {% if friend_progress.level == 'Gold' %}bg-warning
+                        {% elif friend_progress.level == 'Silver' %}bg-info
+                        {% else %}bg-secondary{% endif %}">
+                        {% if friend_progress.level == 'Gold' %}
+                            <i class="fas fa-crown"></i>
+                        {% elif friend_progress.level == 'Silver' %}
+                            <i class="fas fa-medal"></i>
+                        {% else %}
+                            <i class="fas fa-award"></i>
+                        {% endif %}
+                        {{ friend_progress.level }}
+                    </span>
+                </div>
+            </div>
+
+            <!-- Badges -->
+            {% if friend_badges %}
+            <div class="glass-effect p-4">
+                <h4 class="text-gradient mb-3">
+                    <i class="fas fa-trophy"></i> Достижения
+                    <span class="badge bg-primary">{{ friend_badges|length }}</span>
+                </h4>
+                <div class="badges-grid">
+                    {% for badge_id in friend_badges %}
+                        <div class="badge-item">
+                            <span class="badge-icon">
+                                {% if badge_id == 'quiz_master' %}🧠
+                                {% elif badge_id == 'week_streak' %}🔥
+                                {% elif badge_id == 'perfect_student' %}⭐
+                                {% elif badge_id == 'speed_learner' %}⚡
+                                {% else %}🏆{% endif %}
+                            </span>
+                            <div class="badge-name">
+                                {% if badge_id == 'quiz_master' %}Мастер квизов
+                                {% elif badge_id == 'week_streak' %}Недельная серия
+                                {% elif badge_id == 'perfect_student' %}Отличник
+                                {% elif badge_id == 'speed_learner' %}Быстрый ученик
+                                {% else %}Достижение{% endif %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Right Column: Progress & Stats -->
+        <div class="col-lg-8">
+            <!-- Progress Overview -->
+            <div class="glass-effect p-4 mb-4">
+                <h4 class="text-gradient mb-3">
+                    <i class="fas fa-chart-line"></i> Общая статистика
+                </h4>
+                <div class="row text-center">
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-value text-gradient">{{ friend_progress.total_score }}</div>
+                            <div class="stat-label">Очки</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-value text-gradient">{{ friend_progress.completed_topics|length }}</div>
+                            <div class="stat-label">Уроки</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-value text-gradient">{{ friend_badges|length if friend_badges else 0 }}</div>
+                            <div class="stat-label">Достижения</div>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-card">
+                            <div class="stat-value text-gradient">
+                                {% if recent_results %}
+                                    {{ ((recent_results|map(attribute='score')|sum / recent_results|map(attribute='total_questions')|sum) * 100)|round|int }}%
+                                {% else %}
+                                    0%
+                                {% endif %}
+                            </div>
+                            <div class="stat-label">Точность</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Recent Quiz Results -->
+            <div class="glass-effect p-4">
+                <h4 class="text-gradient mb-3">
+                    <i class="fas fa-history"></i> Последние результаты
+                </h4>
+                {% if recent_results %}
+                    <div class="quiz-results-list">
+                        {% for result in recent_results[-5:] %}
+                        <div class="quiz-result-item mb-3 p-3 rounded" style="background: rgba(255,255,255,0.05);">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="fw-bold">Урок {{ result.topic_id }}</div>
+                                    <div class="text-muted small">
+                                        <i class="fas fa-calendar"></i> {{ result.completed_at[:10] }}
+                                    </div>
+                                </div>
+                                <div class="text-end">
+                                    <div class="score-badge">
+                                        <span class="badge 
+                                            {% if result.score == result.total_questions %}bg-success
+                                            {% elif result.score >= result.total_questions * 0.8 %}bg-warning
+                                            {% elif result.score >= result.total_questions * 0.6 %}bg-info
+                                            {% else %}bg-secondary{% endif %}">
+                                            {{ result.score }}/{{ result.total_questions }}
+                                        </span>
+                                    </div>
+                                    <div class="percentage text-muted small">
+                                        {{ ((result.score / result.total_questions) * 100)|round|int }}%
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="progress mt-2" style="height: 4px;">
+                                <div class="progress-bar 
+                                    {% if result.score == result.total_questions %}bg-success
+                                    {% elif result.score >= result.total_questions * 0.8 %}bg-warning
+                                    {% elif result.score >= result.total_questions * 0.6 %}bg-info
+                                    {% else %}bg-secondary{% endif %}"
+                                    style="width: {{ ((result.score / result.total_questions) * 100)|round|int }}%"></div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="text-center text-muted py-3">
+                        <i class="fas fa-clipboard-list fa-2x mb-2"></i>
+                        <p>Нет данных о прохождении квизов</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Profile Styles -->
+<style>
+    .profile-avatar {
+        animation: float 3s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+    }
+    
+    .stat-card {
+        background: rgba(255,255,255,0.05);
+        border-radius: 10px;
+        padding: 1.5rem 1rem;
+        margin: 0.5rem 0;
+        transition: all 0.3s ease;
+    }
+    
+    .stat-card:hover {
+        background: rgba(255,255,255,0.1);
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(100,255,218,0.2);
+    }
+    
+    .stat-value {
+        font-size: 2rem;
+        font-weight: bold;
+        background: linear-gradient(45deg, #64ffda, #00bcd4);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    
+    .stat-label {
+        color: #888;
+        font-size: 0.9rem;
+        margin-top: 0.5rem;
+    }
+    
+    .badge-item {
+        display: inline-block;
+        background: rgba(255,255,255,0.05);
+        border-radius: 8px;
+        padding: 0.8rem;
+        margin: 0.3rem;
+        text-align: center;
+        transition: all 0.3s ease;
+        min-width: 80px;
+    }
+    
+    .badge-item:hover {
+        background: rgba(255,255,255,0.1);
+        transform: translateY(-2px);
+    }
+    
+    .badge-icon {
+        font-size: 1.5rem;
+        display: block;
+        margin-bottom: 0.3rem;
+    }
+    
+    .badge-name {
+        font-size: 0.7rem;
+        color: #ccc;
+    }
+    
+    .quiz-result-item {
+        border-left: 3px solid rgba(100,255,218,0.3);
+        transition: all 0.3s ease;
+    }
+    
+    .quiz-result-item:hover {
+        border-left-color: rgba(100,255,218,0.7);
+        transform: translateX(5px);
+    }
+    
+    .level-badge {
+        animation: pulse 2s infinite;
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.05); }
+        100% { transform: scale(1); }
+    }
+</style>
+{% endblock %}

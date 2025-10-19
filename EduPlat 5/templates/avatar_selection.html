@@ -1,0 +1,295 @@
+{% extends "base.html" %}
+
+{% block title %}Выбор аватара - {{ lesson_title }}{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+            <div class="avatar-selection-header">
+                <h1 class="display-5 fw-bold mb-3 text-gradient">
+                    🎭 Выбери своего наставника
+                </h1>
+                <p class="lead">Кто будет рассказывать тебе урок "{{ lesson_title }}"?</p>
+                <div class="suggested-avatar mt-3">
+                    <small class="text-info">
+                        <i class="fas fa-magic me-1"></i>
+                        Мы предлагаем: <strong>{{ suggested_avatar.name }}</strong>
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Suggested Avatar -->
+    <div class="row justify-content-center mb-5">
+        <div class="col-lg-6">
+            <div class="suggested-avatar-card" data-avatar="{{ suggested_avatar_id }}">
+                <div class="avatar-badge">Рекомендуем</div>
+                <div class="avatar-image-container">
+                    {% if suggested_avatar.image.startswith('http') %}
+                    <img src="{{ suggested_avatar.image }}" 
+                         alt="{{ suggested_avatar.name }}" 
+                         class="avatar-image">
+                    {% else %}
+                    <img src="{{ url_for('static', filename='images/avatars/' + suggested_avatar.image) }}" 
+                         alt="{{ suggested_avatar.name }}" 
+                         class="avatar-image">
+                    {% endif %}
+                    <div class="avatar-glow"></div>
+                </div>
+                <div class="avatar-info">
+                    <h3 class="avatar-name">{{ suggested_avatar.name }}</h3>
+                    <p class="avatar-description">{{ suggested_avatar.description }}</p>
+                    <p class="avatar-personality">{{ suggested_avatar.personality }}</p>
+                </div>
+                <div class="avatar-actions">
+                    <form method="POST" action="{{ url_for('start_avatar_lesson') }}" class="d-inline">
+                        <input type="hidden" name="class_num" value="{{ class_num }}">
+                        <input type="hidden" name="section_id" value="{{ section_id }}">
+                        <input type="hidden" name="lesson_id" value="{{ lesson_id }}">
+                        <input type="hidden" name="avatar_id" value="{{ suggested_avatar_id }}">
+                        <button type="submit" class="btn btn-neon btn-lg">
+                            <i class="fas fa-rocket me-2"></i>Погнали
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alternative Avatars -->
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <h3 class="text-center mb-4 text-gradient">
+                <i class="fas fa-users me-2"></i>
+                Или выбери другого наставника
+            </h3>
+            
+            <div class="row g-4">
+                {% for avatar_id, avatar in available_avatars.items() %}
+                {% if avatar_id != suggested_avatar_id %}
+                <div class="col-lg-3 col-md-6">
+                    <div class="alternative-avatar-card" data-avatar="{{ avatar_id }}">
+                        <div class="avatar-image-container">
+                            {% if avatar.image.startswith('http') %}
+                            <img src="{{ avatar.image }}" 
+                                 alt="{{ avatar.name }}" 
+                                 class="avatar-image">
+                            {% else %}
+                            <img src="{{ url_for('static', filename='images/avatars/' + avatar.image) }}" 
+                                 alt="{{ avatar.name }}" 
+                                 class="avatar-image">
+                            {% endif %}
+                        </div>
+                        <div class="avatar-info">
+                            <h5 class="avatar-name">{{ avatar.name }}</h5>
+                            <p class="avatar-description">{{ avatar.description }}</p>
+                        </div>
+                        <div class="avatar-actions">
+                            <form method="POST" action="{{ url_for('start_avatar_lesson') }}" class="d-inline">
+                                <input type="hidden" name="class_num" value="{{ class_num }}">
+                                <input type="hidden" name="section_id" value="{{ section_id }}">
+                                <input type="hidden" name="lesson_id" value="{{ lesson_id }}">
+                                <input type="hidden" name="avatar_id" value="{{ avatar_id }}">
+                                <button type="submit" class="btn btn-outline-light">
+                                    <i class="fas fa-hand-pointer me-2"></i>Выбрать
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Back Button -->
+    <div class="row justify-content-center mt-5">
+        <div class="col-lg-6 text-center">
+            <a href="{{ url_for('section_lessons', class_num=class_num, section_id=section_id) }}" 
+               class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Назад к урокам
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+.avatar-selection-header {
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 2rem;
+}
+
+.suggested-avatar-card {
+    background: linear-gradient(145deg, var(--dark-card), #16213e);
+    border: 2px solid var(--neon-blue);
+    border-radius: 25px;
+    padding: 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: var(--neon-glow), 0 20px 40px rgba(0,0,0,0.3);
+    transition: all 0.3s ease;
+}
+
+.suggested-avatar-card:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: var(--neon-glow), 0 30px 60px rgba(0,0,0,0.4);
+}
+
+.avatar-badge {
+    position: absolute;
+    top: -10px;
+    right: 20px;
+    background: linear-gradient(45deg, var(--neon-pink), var(--neon-blue));
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    z-index: 10;
+}
+
+.avatar-image-container {
+    position: relative;
+    margin-bottom: 1.5rem;
+}
+
+.avatar-image {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--neon-blue);
+    position: relative;
+    z-index: 2;
+}
+
+.avatar-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--neon-blue) 0%, transparent 70%);
+    opacity: 0.3;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.3; }
+    50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.5; }
+}
+
+.avatar-name {
+    color: var(--neon-blue);
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 0.5rem;
+}
+
+.avatar-description {
+    color: #ddd;
+    margin-bottom: 1rem;
+}
+
+.avatar-personality {
+    color: var(--neon-pink);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+}
+
+.alternative-avatar-card {
+    background: linear-gradient(145deg, var(--dark-card), #1a1a2e);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 1.5rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.alternative-avatar-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--neon-pink);
+    box-shadow: 0 15px 30px rgba(236, 72, 153, 0.2);
+}
+
+.alternative-avatar-card .avatar-image {
+    width: 80px;
+    height: 80px;
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.alternative-avatar-card .avatar-name {
+    font-size: 1.1rem;
+}
+
+.alternative-avatar-card .avatar-description {
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.avatar-actions {
+    margin-top: auto;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .suggested-avatar-card {
+        margin-bottom: 2rem;
+    }
+    
+    .alternative-avatar-card {
+        margin-bottom: 1rem;
+    }
+    
+    .avatar-image {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .alternative-avatar-card .avatar-image {
+        width: 70px;
+        height: 70px;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    // Add hover effects
+    const avatarCards = document.querySelectorAll('.alternative-avatar-card');
+    
+    avatarCards.forEach(card => {
+        card.addEventListener('mouseenter', function() {
+            this.style.transform = 'translateY(-8px) scale(1.02)';
+        });
+        
+        card.addEventListener('mouseleave', function() {
+            this.style.transform = 'translateY(0) scale(1)';
+        });
+    });
+    
+    // Add click selection feedback
+    const selectButtons = document.querySelectorAll('.alternative-avatar-card button');
+    
+    selectButtons.forEach(button => {
+        button.addEventListener('click', function(e) {
+            // Add loading state
+            this.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Загрузка...';
+            this.disabled = true;
+        });
+    });
+});
+</script>
+{% endblock %}

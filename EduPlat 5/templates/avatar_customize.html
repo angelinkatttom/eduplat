@@ -1,0 +1,400 @@
+{% extends "base.html" %}
+
+{% block title %}Настройка аватара - Внешность{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <!-- Header -->
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+            <h1 class="display-5 fw-bold mb-3 text-gradient">
+                🎨 Настройка внешности аватара
+            </h1>
+            <p class="lead">Создай уникальный образ для своего цифрового двойника!</p>
+        </div>
+    </div>
+
+    <div class="row">
+        <!-- Avatar Preview -->
+        <div class="col-lg-6">
+            <div class="avatar-preview-card">
+                <h3 class="preview-title">Предпросмотр</h3>
+                <div class="avatar-preview" id="avatarPreview">
+                    <div class="avatar-character">
+                        <div class="avatar-head">
+                            <div class="avatar-hair"></div>
+                            <div class="avatar-face"></div>
+                            <div class="avatar-eyes"></div>
+                        </div>
+                        <div class="avatar-body">
+                            <div class="avatar-clothes"></div>
+                        </div>
+                        <div class="avatar-accessories"></div>
+                    </div>
+                </div>
+                <div class="avatar-background" id="avatarBackground"></div>
+            </div>
+        </div>
+
+        <!-- Customization Form -->
+        <div class="col-lg-6">
+            <form method="POST" action="{{ url_for('save_avatar_customization') }}" 
+                  class="customization-form">
+                
+                <!-- Hair Color -->
+                <div class="custom-section">
+                    <h4 class="section-title">👱 Цвет волос</h4>
+                    <div class="color-options">
+                        {% for color, name in [('#8B4513', 'Коричневый'), ('#000000', 'Чёрный'), ('#FFD700', 'Блондин'), ('#FF4500', 'Рыжий'), ('#4B0082', 'Фиолетовый')] %}
+                        <label class="color-option">
+                            <input type="radio" name="hair_color" value="{{ color }}" 
+                                   {% if (profile.avatar_appearance and profile.avatar_appearance.hair_color == color) or (not profile.avatar_appearance and color == '#8B4513') %}checked{% endif %}>
+                            <div class="color-swatch" style="background-color: {{ color }};"></div>
+                            <span class="color-name">{{ name }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Skin Tone -->
+                <div class="custom-section">
+                    <h4 class="section-title">👤 Тон кожи</h4>
+                    <div class="color-options">
+                        {% for color, name in [('#FDBCB4', 'Светлый'), ('#F1C27D', 'Средний'), ('#E0AC69', 'Оливковый'), ('#C68642', 'Смуглый'), ('#8D5524', 'Тёмный')] %}
+                        <label class="color-option">
+                            <input type="radio" name="skin_tone" value="{{ color }}"
+                                   {% if (profile.avatar_appearance and profile.avatar_appearance.skin_tone == color) or (not profile.avatar_appearance and color == '#FDBCB4') %}checked{% endif %}>
+                            <div class="color-swatch" style="background-color: {{ color }};"></div>
+                            <span class="color-name">{{ name }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Eye Color -->
+                <div class="custom-section">
+                    <h4 class="section-title">👁️ Цвет глаз</h4>
+                    <div class="color-options">
+                        {% for color, name in [('#4A90E2', 'Голубые'), ('#228B22', 'Зелёные'), ('#8B4513', 'Карие'), ('#2F4F4F', 'Серые'), ('#800080', 'Фиолетовые')] %}
+                        <label class="color-option">
+                            <input type="radio" name="eye_color" value="{{ color }}"
+                                   {% if (profile.avatar_appearance and profile.avatar_appearance.eye_color == color) or (not profile.avatar_appearance and color == '#4A90E2') %}checked{% endif %}>
+                            <div class="color-swatch" style="background-color: {{ color }};"></div>
+                            <span class="color-name">{{ name }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Clothing Style -->
+                <div class="custom-section">
+                    <h4 class="section-title">👔 Стиль одежды</h4>
+                    <div class="style-options">
+                        {% for style, name in [('casual', 'Повседневный'), ('formal', 'Деловой'), ('creative', 'Творческий'), ('sport', 'Спортивный')] %}
+                        <label class="style-option">
+                            <input type="radio" name="clothing_style" value="{{ style }}"
+                                   {% if (profile.avatar_appearance and profile.avatar_appearance.clothing_style == style) or (not profile.avatar_appearance and style == 'casual') %}checked{% endif %}>
+                            <div class="style-preview" data-style="{{ style }}">
+                                <i class="fas fa-{{ 'tshirt' if style == 'casual' else 'user-tie' if style == 'formal' else 'palette' if style == 'creative' else 'running' }}"></i>
+                            </div>
+                            <span class="style-name">{{ name }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Accessories -->
+                <div class="custom-section">
+                    <h4 class="section-title">✨ Аксессуары</h4>
+                    <div class="accessory-options">
+                        {% for accessory, name in [('glasses', 'Очки'), ('hat', 'Шляпа'), ('scarf', 'Шарф'), ('watch', 'Часы')] %}
+                        <label class="accessory-option">
+                            <input type="checkbox" name="accessories" value="{{ accessory }}"
+                                   {% if profile.avatar_appearance and accessory in profile.avatar_appearance.accessories %}checked{% endif %}>
+                            <div class="accessory-icon">
+                                <i class="fas fa-{{ 'glasses' if accessory == 'glasses' else 'hat-cowboy' if accessory == 'hat' else 'user-graduate' if accessory == 'scarf' else 'clock' }}"></i>
+                            </div>
+                            <span class="accessory-name">{{ name }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Background -->
+                <div class="custom-section">
+                    <h4 class="section-title">🌄 Фон</h4>
+                    <div class="background-options">
+                        {% for bg, name in [('library', 'Библиотека'), ('nature', 'Природа'), ('city', 'Город'), ('space', 'Космос')] %}
+                        <label class="background-option">
+                            <input type="radio" name="background" value="{{ bg }}"
+                                   {% if (profile.avatar_appearance and profile.avatar_appearance.background == bg) or (not profile.avatar_appearance and bg == 'library') %}checked{% endif %}>
+                            <div class="background-preview" data-background="{{ bg }}">
+                                <i class="fas fa-{{ 'book' if bg == 'library' else 'tree' if bg == 'nature' else 'city' if bg == 'city' else 'rocket' }}"></i>
+                            </div>
+                            <span class="background-name">{{ name }}</span>
+                        </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Save Button -->
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-neon btn-lg w-100">
+                        <i class="fas fa-save me-2"></i>Сохранить аватар
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Back to Avatar -->
+    <div class="row justify-content-center mt-4">
+        <div class="col-lg-6 text-center">
+            <a href="{{ url_for('avatar') }}" class="btn btn-secondary">
+                <i class="fas fa-arrow-left me-2"></i>Вернуться к аватару
+            </a>
+        </div>
+    </div>
+</div>
+
+<style>
+.avatar-preview-card {
+    background: linear-gradient(145deg, var(--dark-card), #16213e);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 20px;
+    padding: 2rem;
+    text-align: center;
+    position: sticky;
+    top: 2rem;
+}
+
+.preview-title {
+    color: var(--neon-blue);
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 2rem;
+}
+
+.avatar-preview {
+    width: 250px;
+    height: 300px;
+    margin: 0 auto;
+    position: relative;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(236, 72, 153, 0.1));
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.avatar-character {
+    position: relative;
+    z-index: 2;
+}
+
+.avatar-head {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: var(--skin-tone, #FDBCB4);
+    position: relative;
+    margin: 0 auto 20px;
+}
+
+.avatar-hair {
+    position: absolute;
+    top: -10px;
+    left: -5px;
+    right: -5px;
+    height: 50px;
+    background: var(--hair-color, #8B4513);
+    border-radius: 40px 40px 20px 20px;
+}
+
+.avatar-eyes {
+    position: absolute;
+    top: 25px;
+    left: 20px;
+    right: 20px;
+    height: 10px;
+    background: var(--eye-color, #4A90E2);
+    border-radius: 50px;
+}
+
+.avatar-body {
+    width: 60px;
+    height: 80px;
+    margin: 0 auto;
+    background: var(--clothing-color, #2c5aa0);
+    border-radius: 10px;
+}
+
+.customization-form {
+    background: linear-gradient(145deg, var(--dark-card), #16213e);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+    border-radius: 20px;
+    padding: 2rem;
+}
+
+.custom-section {
+    margin-bottom: 2rem;
+}
+
+.section-title {
+    color: var(--neon-blue);
+    font-size: 1.2rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+}
+
+.color-options, .style-options, .accessory-options, .background-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.color-option, .style-option, .accessory-option, .background-option {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    cursor: pointer;
+    padding: 0.5rem;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+}
+
+.color-option:hover, .style-option:hover, .accessory-option:hover, .background-option:hover {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.color-option input, .style-option input, .accessory-option input, .background-option input {
+    display: none;
+}
+
+.color-swatch {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid transparent;
+    transition: all 0.3s ease;
+    margin-bottom: 0.5rem;
+}
+
+.color-option input:checked + .color-swatch {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+}
+
+.style-preview, .accessory-icon, .background-preview {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid transparent;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0.5rem;
+    transition: all 0.3s ease;
+}
+
+.style-option input:checked + .style-preview,
+.accessory-option input:checked + .accessory-icon,
+.background-option input:checked + .background-preview {
+    border-color: var(--neon-blue);
+    background: rgba(99, 102, 241, 0.2);
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.3);
+}
+
+.style-preview i, .accessory-icon i, .background-preview i {
+    font-size: 1.5rem;
+    color: var(--neon-blue);
+}
+
+.color-name, .style-name, .accessory-name, .background-name {
+    color: #ddd;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-align: center;
+}
+
+.form-actions {
+    margin-top: 2rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .avatar-preview {
+        width: 200px;
+        height: 250px;
+    }
+    
+    .avatar-head {
+        width: 60px;
+        height: 60px;
+    }
+    
+    .avatar-body {
+        width: 45px;
+        height: 60px;
+    }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const avatarPreview = document.getElementById('avatarPreview');
+    const character = avatarPreview.querySelector('.avatar-character');
+    
+    function updateAvatar() {
+        const hairColor = document.querySelector('input[name="hair_color"]:checked')?.value || '#8B4513';
+        const skinTone = document.querySelector('input[name="skin_tone"]:checked')?.value || '#FDBCB4';
+        const eyeColor = document.querySelector('input[name="eye_color"]:checked')?.value || '#4A90E2';
+        const clothingStyle = document.querySelector('input[name="clothing_style"]:checked')?.value || 'casual';
+        const background = document.querySelector('input[name="background"]:checked')?.value || 'library';
+        
+        // Update CSS variables
+        document.documentElement.style.setProperty('--hair-color', hairColor);
+        document.documentElement.style.setProperty('--skin-tone', skinTone);
+        document.documentElement.style.setProperty('--eye-color', eyeColor);
+        
+        // Update clothing colors based on style
+        const clothingColors = {
+            'casual': '#4a90e2',
+            'formal': '#2c3e50',
+            'creative': '#e74c3c',
+            'sport': '#27ae60'
+        };
+        document.documentElement.style.setProperty('--clothing-color', clothingColors[clothingStyle]);
+        
+        // Update background
+        const backgroundColors = {
+            'library': 'linear-gradient(135deg, #8B4513, #D2691E)',
+            'nature': 'linear-gradient(135deg, #228B22, #32CD32)',
+            'city': 'linear-gradient(135deg, #2F4F4F, #708090)',
+            'space': 'linear-gradient(135deg, #191970, #4B0082)'
+        };
+        avatarPreview.style.background = backgroundColors[background];
+    }
+    
+    // Listen for changes
+    const inputs = document.querySelectorAll('input[type="radio"], input[type="checkbox"]');
+    inputs.forEach(input => {
+        input.addEventListener('change', updateAvatar);
+    });
+    
+    // Initial update
+    updateAvatar();
+    
+    // Add animation to avatar on form changes
+    inputs.forEach(input => {
+        input.addEventListener('change', function() {
+            character.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                character.style.transform = 'scale(1)';
+            }, 200);
+        });
+    });
+});
+</script>
+{% endblock %}

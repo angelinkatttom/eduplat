@@ -1,0 +1,691 @@
+/* Interactive History Games - Gen Z Style */
+.history-games-wrapper {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 400px;
+    max-height: 70vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border-radius: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.history-games-wrapper:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+}
+
+.game-header {
+    background: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.game-stats {
+    display: flex;
+    gap: 15px;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.stat-item i {
+    color: #ffd700;
+}
+
+.btn-minimize {
+    background: none;
+    border: none;
+    color: #ffffff;
+    font-size: 16px;
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 50%;
+    transition: background 0.3s;
+}
+
+.btn-minimize:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.games-content {
+    padding: 20px;
+    max-height: 60vh;
+    overflow-y: auto;
+    transition: max-height 0.3s ease;
+}
+
+.games-content.minimized {
+    max-height: 0;
+    padding: 0 20px;
+}
+
+.game-selector h4 {
+    color: #ffffff;
+    margin-bottom: 15px;
+    font-size: 18px;
+    text-align: center;
+}
+
+.game-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.game-btn {
+    background: rgba(255, 255, 255, 0.1);
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 15px 10px;
+    color: #ffffff;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.game-btn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    transform: scale(1.05);
+    border-color: #ffd700;
+}
+
+.game-btn i {
+    font-size: 24px;
+    color: #ffd700;
+}
+
+.game-btn span {
+    font-weight: 600;
+    font-size: 12px;
+}
+
+.game-btn small {
+    font-size: 10px;
+    opacity: 0.8;
+}
+
+.game-area {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 15px;
+    padding: 20px;
+    color: #333;
+    margin-top: 15px;
+    min-height: 300px;
+}
+
+/* Subway Quiz Game */
+.subway-quiz-game {
+    text-align: center;
+}
+
+.subway-track {
+    position: relative;
+    height: 150px;
+    background: linear-gradient(90deg, #ff6b6b, #4ecdc4, #45b7d1);
+    border-radius: 10px;
+    margin: 20px 0;
+    overflow: hidden;
+}
+
+.runner {
+    position: absolute;
+    bottom: 10px;
+    left: 33.33%;
+    width: 40px;
+    height: 40px;
+    background: #ffd700;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    transition: left 0.3s ease;
+    z-index: 10;
+}
+
+.answer-options {
+    display: flex;
+    justify-content: space-between;
+    margin: 15px 0;
+}
+
+.answer-lane {
+    flex: 1;
+    padding: 10px;
+    margin: 0 5px;
+    background: #e3f2fd;
+    border: 2px solid #2196f3;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 12px;
+}
+
+.answer-lane:hover {
+    background: #bbdefb;
+    transform: translateY(-2px);
+}
+
+.answer-lane[data-answer="correct"] {
+    border-color: #4caf50;
+    background: #e8f5e8;
+}
+
+.game-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Memory Game */
+.memory-board {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.memory-card {
+    aspect-ratio: 1;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.memory-card .card-front,
+.memory-card .card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+    transition: transform 0.6s;
+    border: 2px solid #ddd;
+}
+
+.memory-card .card-front {
+    background: #4ecdc4;
+    color: white;
+    font-size: 24px;
+}
+
+.memory-card .card-back {
+    background: #ffffff;
+    color: #333;
+    transform: rotateY(180deg);
+    text-align: center;
+    padding: 5px;
+}
+
+.memory-card.flipped .card-front {
+    transform: rotateY(180deg);
+}
+
+.memory-card.flipped .card-back {
+    transform: rotateY(0deg);
+}
+
+.memory-card.matched {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.memory-card.matched .card-front {
+    background: #4caf50;
+}
+
+.memory-stats {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Timeline Battle */
+.timeline-container {
+    display: flex;
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.events-pool,
+.timeline-slots {
+    flex: 1;
+    min-height: 200px;
+    border: 2px dashed #ddd;
+    border-radius: 10px;
+    padding: 10px;
+}
+
+.events-pool {
+    background: #f8f9fa;
+}
+
+.timeline-slots {
+    background: #e3f2fd;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.event-card {
+    background: #ffffff;
+    border: 2px solid #4ecdc4;
+    border-radius: 8px;
+    padding: 10px;
+    margin: 5px 0;
+    cursor: grab;
+    transition: all 0.3s;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.event-card:active {
+    cursor: grabbing;
+}
+
+.event-card:hover {
+    transform: scale(1.02);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.event-title {
+    font-weight: 600;
+    font-size: 14px;
+    color: #333;
+}
+
+.event-year {
+    font-size: 12px;
+    color: #666;
+    margin-top: 5px;
+}
+
+.timeline-slot {
+    min-height: 60px;
+    border: 2px dashed #4ecdc4;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    background: rgba(255, 255, 255, 0.5);
+    transition: all 0.3s;
+}
+
+.timeline-slot:hover {
+    background: rgba(255, 255, 255, 0.8);
+}
+
+.timeline-slot.correct {
+    background: #c8e6c9;
+    border-color: #4caf50;
+}
+
+.timeline-slot.incorrect {
+    background: #ffcdd2;
+    border-color: #f44336;
+}
+
+.slot-number {
+    position: absolute;
+    top: 5px;
+    left: 5px;
+    background: #4ecdc4;
+    color: white;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.timeline-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Culture Match */
+.match-area {
+    display: flex;
+    gap: 30px;
+    margin: 20px 0;
+    justify-content: space-between;
+}
+
+.cultures-column,
+.artifacts-column {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.culture-item,
+.artifact-item {
+    background: #ffffff;
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 15px;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.culture-item:hover,
+.artifact-item:hover {
+    border-color: #4ecdc4;
+    transform: scale(1.02);
+}
+
+.culture-item.selected {
+    border-color: #ff6b6b;
+    background: #ffe5e5;
+}
+
+.culture-item.connected,
+.artifact-item.connected {
+    border-color: #4caf50;
+    background: #e8f5e8;
+}
+
+.connection-point {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: #ddd;
+    transition: background 0.3s;
+}
+
+.culture-item.selected .connection-point,
+.artifact-item.connected .connection-point {
+    background: #4caf50;
+}
+
+.culture-name {
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+.artifact-info {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.artifact-icon {
+    font-size: 20px;
+}
+
+.artifact-name {
+    font-weight: 600;
+    color: #333;
+    font-size: 14px;
+}
+
+.culture-controls {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* Mobile-first responsive design for interactive games */
+
+/* Extra small devices (phones in portrait, < 576px) */
+@media (max-width: 575.98px) {
+    .history-games-wrapper {
+        position: fixed;
+        bottom: 10px;
+        left: 5px;
+        right: 5px;
+        width: calc(100vw - 10px);
+        max-height: 60vh;
+        border-radius: 15px;
+    }
+    
+    .game-header {
+        padding: 10px 15px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .game-stats {
+        gap: 10px;
+        flex-wrap: wrap;
+    }
+    
+    .stat-item {
+        font-size: 12px;
+    }
+    
+    .games-content {
+        padding: 15px;
+        max-height: 50vh;
+    }
+    
+    /* Game grid mobile optimization */
+    .game-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+    
+    .game-card {
+        padding: 15px;
+        border-radius: 12px;
+    }
+    
+    /* Timeline mobile optimization */
+    .timeline-container {
+        flex-direction: column;
+        gap: 10px;
+        padding: 15px;
+    }
+    
+    .timeline-item {
+        padding: 12px;
+        margin-bottom: 8px;
+        border-radius: 10px;
+        text-align: center;
+    }
+    
+    /* Memory game mobile optimization */
+    .memory-board {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+        padding: 10px;
+    }
+    
+    .memory-card {
+        aspect-ratio: 1;
+        min-height: 60px;
+        border-radius: 8px;
+        font-size: 1.2rem;
+    }
+    
+    /* Match game mobile optimization */
+    .match-area {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+    
+    .match-column {
+        width: 100%;
+    }
+    
+    .match-item {
+        padding: 12px;
+        margin-bottom: 8px;
+        border-radius: 8px;
+        text-align: center;
+        min-height: 50px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Game controls mobile optimization */
+    .game-controls {
+        padding: 10px 15px;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    
+    .game-btn {
+        padding: 10px 16px;
+        font-size: 14px;
+        border-radius: 8px;
+        min-height: 44px;
+        flex: 1;
+        min-width: 100px;
+    }
+    
+    /* Quiz mobile optimization */
+    .quiz-question {
+        padding: 15px;
+        font-size: 16px;
+        line-height: 1.4;
+    }
+    
+    .quiz-options {
+        gap: 8px;
+    }
+    
+    .quiz-option {
+        padding: 12px 15px;
+        border-radius: 8px;
+        min-height: 50px;
+        text-align: center;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    
+    /* Score and feedback mobile */
+    .game-score {
+        font-size: 18px;
+        padding: 8px 12px;
+        border-radius: 8px;
+    }
+    
+    .game-feedback {
+        padding: 10px;
+        font-size: 14px;
+        border-radius: 8px;
+        text-align: center;
+    }
+}
+
+/* Small devices (landscape phones, 576px and up) */
+@media (min-width: 576px) and (max-width: 767.98px) {
+    .history-games-wrapper {
+        width: 90vw;
+        right: 5vw;
+        bottom: 15px;
+        max-height: 65vh;
+    }
+    
+    .memory-board {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+    
+    .memory-card {
+        min-height: 70px;
+        font-size: 1.4rem;
+    }
+    
+    .game-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+}
+
+/* Medium devices (tablets, 768px and up) */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .history-games-wrapper {
+        width: 450px;
+        right: 20px;
+        bottom: 20px;
+        max-height: 70vh;
+    }
+    
+    .game-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .timeline-container,
+    .match-area {
+        flex-direction: column;
+    }
+    
+    .memory-board {
+        grid-template-columns: repeat(4, 1fr);
+    }
+    
+    .game-area {
+        padding: 18px;
+    }
+}
+
+/* Animation Effects */
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+.score-popup {
+    animation: pulse 0.5s ease;
+}
+
+@keyframes slideInUp {
+    from {
+        transform: translateY(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.history-games-wrapper {
+    animation: slideInUp 0.5s ease-out;
+}

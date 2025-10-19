@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+
+{% block title %}Страница не найдена - Виртуозо{% endblock %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center text-center">
+        <div class="col-lg-6">
+            <div class="glass-effect p-5">
+                <div class="mb-4">
+                    <div style="font-size: 8rem;">🤔</div>
+                </div>
+                
+                <h1 class="display-5 fw-bold text-gradient mb-3">404</h1>
+                <h2 class="text-gradient mb-4">Упс! Страница не найдена</h2>
+                
+                <p class="lead mb-4">
+                    Похоже, ты заблудился в нашей образовательной вселенной! 🌌<br>
+                    Но не переживай — мы поможем тебе найти дорогу.
+                </p>
+                
+                <div class="d-grid gap-2 d-md-flex justify-content-md-center">
+                    <a href="{{ url_for('index') }}" class="btn btn-neon btn-lg me-md-2">
+                        <i class="fas fa-home me-2"></i>На главную
+                    </a>
+                    <a href="{{ url_for('select_class') }}" class="btn btn-secondary btn-lg">
+                        <i class="fas fa-book me-2"></i>К урокам
+                    </a>
+                </div>
+                
+                <div class="mt-4">
+                    <small class="text-muted">
+                        💡 Совет: Проверь адрес страницы или воспользуйся навигацией
+                    </small>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Fun suggestions -->
+    <div class="row justify-content-center mt-5">
+        <div class="col-lg-8">
+            <h4 class="text-center text-gradient mb-4">🎯 А пока, вот что можно изучить:</h4>
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <div class="achievement-badge">
+                        <div class="achievement-icon">📜</div>
+                        <h6>Древний Египет</h6>
+                        <small class="text-muted">Загадки фараонов ждут!</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="achievement-badge">
+                        <div class="achievement-icon">🏛️</div>
+                        <h6>Древняя Греция</h6>
+                        <small class="text-muted">Родина демократии!</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="achievement-badge">
+                        <div class="achievement-icon">⚔️</div>
+                        <h6>Средневековье</h6>
+                        <small class="text-muted">Эпоха рыцарей!</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

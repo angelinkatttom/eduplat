@@ -1,0 +1,202 @@
+#!/usr/bin/env python3
+"""
+Демонстрация оригинального дизайна главной страницы EduPlat
+"""
+
+import webbrowser
+import time
+
+def show_original_landing_info():
+    """Показывает информацию об оригинальном дизайне"""
+    print("🌙 ОРИГИНАЛЬНЫЙ ДИЗАЙН ГЛАВНОЙ СТРАНИЦЫ EDUPLAT")
+    print("="*60)
+    print()
+    print("🌐 АДРЕС: http://localhost:5001")
+    print()
+    print("🎯 ЧТО ВОССТАНОВЛЕНО:")
+    print("   • Темный фон как в оригинале")
+    print("   • Неоновые кнопки и эффекты")
+    print("   • Стеклянные карточки")
+    print("   • Анимированные иконки")
+    print("   • Классический дизайн")
+    print()
+    print("🌙 ЦВЕТОВАЯ ПАЛИТРА:")
+    print("   • #0f0f23 - темный фон")
+    print("   • #1a1a2e - темные карточки")
+    print("   • #6366f1 - неоновый синий")
+    print("   • #ec4899 - неоновый розовый")
+    print("   • #06b6d4 - неоновый голубой")
+    print()
+
+def show_background_restoration():
+    """Показывает восстановление фона"""
+    print("🌙 ВОССТАНОВЛЕНИЕ ФОНА:")
+    print("="*30)
+    print()
+    print("🎨 ТЕМНЫЙ ФОН:")
+    print("   • radial-gradient с двумя точками")
+    print("   • #0f0f23 - основной цвет")
+    print("   • rgba(99, 102, 241, 0.1) - синий акцент")
+    print("   • rgba(236, 72, 153, 0.1) - розовый акцент")
+    print()
+    print("💫 ЧАСТИЦЫ:")
+    print("   • Прозрачность 0.3")
+    print("   • Анимация 8 секунд")
+    print("   • Мягкие белые частицы")
+    print("   • Спокойное движение")
+    print()
+    print("🔮 СТЕКЛЯННЫЕ ЭФФЕКТЫ:")
+    print("   • linear-gradient(145deg, #1a1a2e, #16213e)")
+    print("   • border: 1px solid rgba(99, 102, 241, 0.3)")
+    print("   • box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3)")
+    print("   • Темные карточки")
+    print()
+
+def show_card_restoration():
+    """Показывает восстановление карточек"""
+    print("💎 ВОССТАНОВЛЕНИЕ КАРТОЧЕК:")
+    print("="*35)
+    print()
+    print("🎨 СТИЛИ КАРТОЧЕК:")
+    print("   • background: linear-gradient(145deg, #1a1a2e, #16213e)")
+    print("   • border: 1px solid rgba(99, 102, 241, 0.3)")
+    print("   • box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3)")
+    print("   • Темные градиенты")
+    print()
+    print("🌟 АНИМАЦИИ:")
+    print("   • sparkle - мерцание иконок")
+    print("   • bounce - подпрыгивание")
+    print("   • float - плавание")
+    print("   • rotate - вращение")
+    print()
+    print("🎯 HOVER ЭФФЕКТЫ:")
+    print("   • translateY(-5px) - подъем")
+    print("   • box-shadow - тени")
+    print("   • transform - масштабирование")
+    print("   • transition - плавные переходы")
+    print()
+
+def show_button_restoration():
+    """Показывает восстановление кнопок"""
+    print("✨ ВОССТАНОВЛЕНИЕ КНОПОК:")
+    print("="*30)
+    print()
+    print("🎯 CTA КНОПКА:")
+    print("   • Неоновый градиент")
+    print("   • Цвета: #6366f1, #ec4899, #06b6d4")
+    print("   • box-shadow: 0 0 15px")
+    print("   • font-weight: 700")
+    print()
+    print("💎 HOVER ЭФФЕКТЫ:")
+    print("   • Неоновое свечение")
+    print("   • Множественные тени")
+    print("   • pulseGlow анимация")
+    print("   • 3D трансформации")
+    print()
+    print("🌟 АНИМАЦИИ:")
+    print("   • sparkle - мерцание")
+    print("   • bounce - подпрыгивание")
+    print("   • float - плавание")
+    print("   • rotate - вращение")
+    print()
+
+def show_consistency():
+    """Показывает согласованность с оригиналом"""
+    print("🎯 СОГЛАСОВАННОСТЬ С ОРИГИНАЛОМ:")
+    print("="*40)
+    print()
+    print("🌙 ТЕМНАЯ ТЕМА:")
+    print("   • Темный фон")
+    print("   • Темные карточки")
+    print("   • Неоновые акценты")
+    print("   • Классический стиль")
+    print()
+    print("💫 НЕОНОВЫЕ ЭФФЕКТЫ:")
+    print("   • Яркие кнопки")
+    print("   • Неоновое свечение")
+    print("   • Градиентные фоны")
+    print("   • Анимированные элементы")
+    print()
+    print("🎨 ВИЗУАЛЬНАЯ ГАРМОНИЯ:")
+    print("   • Единый стиль")
+    print("   • Согласованные цвета")
+    print("   • Похожие эффекты")
+    print("   • Плавные переходы")
+    print()
+
+def show_technical_details():
+    """Показывает технические детали"""
+    print("🔧 ТЕХНИЧЕСКИЕ ДЕТАЛИ:")
+    print("="*30)
+    print()
+    print("📁 ИЗМЕНЕННЫЕ ФАЙЛЫ:")
+    print("   • templates/landing.html - восстановлен оригинальный дизайн")
+    print("   • Обновлены стили карточек")
+    print("   • Восстановлены неоновые эффекты")
+    print()
+    print("🎨 CSS СВОЙСТВА:")
+    print("   • background: radial-gradient")
+    print("   • linear-gradient для карточек")
+    print("   • box-shadow: темные тени")
+    print("   • border: неоновые границы")
+    print()
+    print("⚡ ПРОИЗВОДИТЕЛЬНОСТЬ:")
+    print("   • Темные анимации")
+    print("   • GPU ускорение")
+    print("   • Плавные переходы")
+    print("   • Оптимизированные эффекты")
+    print()
+
+def show_benefits():
+    """Показывает преимущества оригинального дизайна"""
+    print("✨ ПРЕИМУЩЕСТВА ОРИГИНАЛЬНОГО ДИЗАЙНА:")
+    print("="*50)
+    print()
+    print("🌙 ВИЗУАЛЬНЫЙ КОМФОРТ:")
+    print("   • Темный фон не утомляет глаза")
+    print("   • Классический стиль")
+    print("   • Лучшая читаемость")
+    print("   • Профессиональный вид")
+    print()
+    print("🎯 ФОКУС НА КОНТЕНТЕ:")
+    print("   • Неоновые кнопки привлекают внимание")
+    print("   • Четкие призывы к действию")
+    print("   • Важные элементы выделяются")
+    print("   • Удобная навигация")
+    print()
+    print("📱 UX/UI:")
+    print("   • Классический дизайн")
+    print("   • Четкая иерархия")
+    print("   • Удобство использования")
+    print("   • Профессиональный вид")
+    print()
+
+def main():
+    """Главная функция"""
+    print("🌙 Демонстрация оригинального дизайна главной страницы EduPlat")
+    print("Версия 1.6 - Оригинальный темный дизайн")
+    print()
+    
+    # Показываем информацию
+    show_original_landing_info()
+    show_background_restoration()
+    show_card_restoration()
+    show_button_restoration()
+    show_consistency()
+    show_technical_details()
+    show_benefits()
+    
+    print("🌐 ОТКРЫТИЕ ОРИГИНАЛЬНОЙ ГЛАВНОЙ СТРАНИЦЫ...")
+    webbrowser.open("http://localhost:5001")
+    print("✅ Оригинальная главная страница открыта в браузере")
+    
+    print("\n🎉 ГОТОВО! Оригинальная главная страница работает!")
+    print("📱 Проверьте http://localhost:5001 в браузере")
+    print("🌙 Наслаждайтесь темным фоном и неоновыми кнопками!")
+    print("✨ Классический дизайн как в оригинале!")
+    print("🚀 Нажмите 'Начать обучение прямо сейчас' для перехода к функциональной части")
+
+if __name__ == "__main__":
+    main()
+
+
